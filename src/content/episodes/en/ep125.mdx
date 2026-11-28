@@ -1,0 +1,523 @@
+---
+episodeNumber: 125
+title: "Will AI Scaling Continue Through 2030? The Numbers Behind Power, Chips, Data, and Capital"
+description: "Following Jonghyun Park's calculations, we check whether training compute can keep growing fivefold a year through 2030 across power, chips, data, and capital. We cover power for 25 Seouls, 46 million H100s, RL overtaking pre-training, and the gap between revenue and planned investment, concluding that chips are the near-term bottleneck and power the long-term one."
+publishedAt: 2026-11-28
+duration: "1:04:35"
+youtubeId: ""
+articles:
+  - frontier-scaling-2030
+hosts:
+  - Chester Roh
+  - Jonghyun Park
+chapters:
+  - time: "0:00"
+    title: "AI Bubble Concerns and Breakthroughs in Mathematical Proof"
+  - time: "3:55"
+    title: "Fivefold Annual Scaling and the 2030 Power Question"
+  - time: "6:15"
+    title: "Epoch AI Trends and FLOP Calculations"
+  - time: "10:57"
+    title: "A Model 625 Times the Scale of GPT-6 Astra and the Power for 25 Seouls"
+  - time: "13:10"
+    title: "Electricity Generation, Chip Efficiency, and the US-China Gap"
+  - time: "17:52"
+    title: "The Training Chip Lead, Huawei’s Pursuit, and a Distorted Time Horizon"
+  - time: "22:19"
+    title: "Spare Power Capacity and Data Center Depreciation"
+  - time: "25:06"
+    title: "Data Center Plans for 2030 and Big Tech’s Prisoner’s Dilemma"
+  - time: "27:06"
+    title: "GPU Shortages and the Limits of 46 Million H100s"
+  - time: "31:51"
+    title: "The Shift Beyond Chinchilla and RL’s Growing Share of Training"
+  - time: "35:50"
+    title: "Preparing for the Final Battle and the Agent Economy in Bot Traffic"
+  - time: "41:05"
+    title: "Pickle’s Phone Agent and the Bay Area Experience Gap"
+  - time: "43:55"
+    title: "The $1 Billion Annual RL Data Market and Domain-by-Domain Progress"
+  - time: "46:21"
+    title: "The Gap Between 100 Trillion Won in Revenue and 7,000 Trillion Won in Data Center Investment"
+  - time: "50:12"
+    title: "Big Tech at the Scale of National Economies and Conflicting Views"
+  - time: "52:57"
+    title: "An Opus 5.5 Video Editing Example and Surging Token Use"
+  - time: "54:30"
+    title: "AI Slop, Extra Compute Demand, and Memory Shortages"
+  - time: "58:59"
+    title: "The Four Resources: Chips as the Near-Term Bottleneck, Power as the Long-Term Constraint"
+  - time: "61:54"
+    title: "Neoclouds as a Weak Link and the Prospect of Biology Breakthroughs"
+lang: "en"
+alternateSlug: null
+series: "main"
+---
+
+## AI Bubble Concerns and Breakthroughs in Mathematical Proof    *0:00*
+
+<span class="paragraph-timestamp" data-ts="0:00">0:00</span> **Chester Roh** Today, as we record, is November 28, 2026, a Saturday morning. The argument that the AI investment boom that began in October is a bubble about to burst seems to be reaching a peak. The market rises one day, falls the next, then rises and falls again. With that pattern repeating, there seem to be many different views on whether AI investment will continue and whether it's sustainable.
+
+<span class="paragraph-timestamp" data-ts="0:29">0:29</span> There was also the episode involving NVIDIA's Jensen Huang, and the U.S. midterm elections happened in the meantime. However you run the numbers, AI does seem to be humanity's next source of growth and the way forward. Even so, isn't this overinvestment? And can all the compute being poured in now actually be turned into profits and revenue?
+
+<span class="paragraph-timestamp" data-ts="0:53">0:53</span> OpenAI and Anthropic are spending astronomical sums on training and providing services, but the money those services bring in is still far smaller than the money going into them. Would their revenue have to grow tenfold or a hundredfold for their investments to be justified? There are figures suggesting that won't happen, and I think we're hearing a lot of that talk, especially from Wall Street.
+
+<span class="paragraph-timestamp" data-ts="1:25">1:25</span> On the other hand, when you look at what AI is achieving, it's astonishing. It was only a month or two ago that we heard the Navier–Stokes equations had been solved. And just the other day, a problem Terence Tao had said probably wouldn't be solved until 2050 was proved about a month after he said that. Of course, it hasn't yet been fully verified as a proof, but the Lean and mathematics communities seem to think that if those pieces fit together, then the problem is solved.
+
+<span class="paragraph-timestamp" data-ts="1:57">1:57</span> So now there's just one question. It seems clear that AI could usher in a knowledge revolution far bigger than the Industrial Revolution, taking humanity to the next stage, and that it's a new tool. But then there's what's called TAM: Total Addressable Market. People's views now differ depending on how large they think TAM can grow.
+
+<span class="paragraph-timestamp" data-ts="2:20">2:20</span> The people actively using AI, as we've discussed in previous episodes, are still a tiny minority. It hasn't spread to the general public yet. But once everyone starts getting agents like Grok Bot or Muse Spark, and begins using them, people will delegate tasks across their work and all aspects of their lives to those agents. As for the idea that an agent economy will emerge, we're already seeing plenty of examples in our small community.
+
+<span class="paragraph-timestamp" data-ts="2:55">2:55</span> The question is how far that will spread and how large a multiplier effect it will have. Views on those questions are swinging back and forth right now.
+
+<span class="paragraph-timestamp" data-ts="3:10">3:10</span> So, Jonghyun has brought a great many figures today. How many GPUs does it actually take to train today's models? How many GPUs must run, and for how long, to produce a single model?
+
+<span class="paragraph-timestamp" data-ts="3:25">3:25</span> That's what today's models require. How much more compute will models in 2028, 2029, and 2030 need? And if those models arrive, how much more compute will we use? Can the power plants we have on Earth and the capacity of chip producers handle all of that?
+
+<span class="paragraph-timestamp" data-ts="3:46">3:46</span> We'd like to lay out these figures and talk through them. So, Jonghyun, Shall we kick off today's number fest?
+
+## Fivefold Annual Scaling and the 2030 Power Question    *3:55*
+
+<span class="paragraph-timestamp" data-ts="3:58">3:58</span> **Jonghyun Park** We all think the reason AI keeps getting smarter is scaling, right? It keeps getting bigger. But how fast is it growing, and can that growth continue? I ran the numbers on those questions and thought they looked a bit odd, so I brought those figures to share.
+
+<span class="paragraph-timestamp" data-ts="4:16">4:16</span> Claude came up with my title, by the way: If the current trend continues, the electricity needed to build a model in 2030 will be more than twice what Seoul uses in 300 days. That's what it would take to build one model. With an extremely rough, simple calculation, that's the figure you get. Is investment on that scale possible? That was my first question.
+
+<span class="paragraph-timestamp" data-ts="4:39">4:39</span> **Chester Roh** That yellow dot on the grid on the right shows what it took to train GPT-6 Astra, and you're showing how much more it would take by 2030, right?
+
+<span class="paragraph-timestamp" data-ts="4:47">4:47</span> **Jonghyun Park** Yes. If it were possible, the total energy input would be twice Seoul's, used over a year to build one AI model. What couldn't a model like that do? We talked a lot about RSI last week. Could RSI happen with that much energy? That thought occurred to me. Setting aside whether it's actually feasible.
+
+<span class="paragraph-timestamp" data-ts="5:10">5:10</span> **Chester Roh** You took the historical trend of fivefold growth each year and applied it as-is. For example, even with the capacity available now, in 2026, it solved Riemann. Of course, that was possible less because the model had become vastly smarter and more because a capable model used enormous test-time compute. That's what made it possible.
+
+<span class="paragraph-timestamp" data-ts="5:34">5:34</span> For a model to solve it in one go, it would need far more pre-training, and the model itself would need to be larger. Even then, there's some doubt about whether it will keep growing fivefold every year.
+
+<span class="paragraph-timestamp" data-ts="5:46">5:46</span> **Jonghyun Park** Right.
+
+<span class="paragraph-timestamp" data-ts="5:47">5:47</span> **Chester Roh** If it suddenly becomes superintelligent in 2027, it might not need to grow fivefold every year. Wow, and that's it. It could turn out that way.
+
+<span class="paragraph-timestamp" data-ts="6:01">6:01</span> But that fivefold annual growth has continued for several years as a multiplier for compute growth. SemiAnalysis looked at what happens if you project that trend forward, and you drew heavily on that work, Jonghyun Park, and benchmarked against it to build this model. Is that right?
+
+## Epoch AI Trends and FLOP Calculations    *6:15*
+
+<span class="paragraph-timestamp" data-ts="6:17">6:17</span> **Jonghyun Park** Yes, that's right. The biggest data source, which many of you have probably seen, is Epoch AI. It analyzes benchmarks and trends like these. I drew most heavily on its many data points.
+
+<span class="paragraph-timestamp" data-ts="6:32">6:32</span> That fivefold figure comes from 2020 to 2025. The data points here track models up through Grok 4, and show that the amount of compute used to build models grew about fivefold a year for five years. So I simply projected that trend forward.
+
+<span class="paragraph-timestamp" data-ts="6:52">6:52</span> Before getting into that projection, we measure computation in FLOPs. As many of you know, FLOP stands for floating-point operation: basically, multiplying or adding decimal numbers.
+
+<span class="paragraph-timestamp" data-ts="7:04">7:04</span> So we counted how many multiplications and additions went into building those models. That number has been growing fivefold each year.
+
+<span class="paragraph-timestamp" data-ts="7:16">7:16</span> **Chester Roh** So a FLOP is one operation on a real number. “Floating” means a real number, right? Multiplying or adding those numbers once counts as one operation, and FLOPs are a unit for how many times those operations were performed. Is that right?
+
+<span class="paragraph-timestamp" data-ts="7:30">7:30</span> **Jonghyun Park** Yes. The number of floating-point operations is usually determined by the model's size.
+
+<span class="paragraph-timestamp" data-ts="7:36">7:36</span> These days, models use an MoE architecture, so with MoE, we look at the number of activated parameters: the parameters actually used when the model is thinking. Then we take that parameter count and the number of tokens we train it on. The compute required is proportional to those figures.
+
+<span class="paragraph-timestamp" data-ts="7:57">7:57</span> **Chester Roh** To put it simply, multiply the model size by the dataset size to get the total FLOPs. But because MoE reduces the active model size, you use that reduced model size times the dataset size. That gives you the number of FLOPs needed to run the entire dataset through the model once. Training includes both pre-training and post-training, and even during pre-training, it takes more FLOPs than you get from simply multiplying model size by dataset size. Why is that, Jonghyun?
+
+<span class="paragraph-timestamp" data-ts="8:32">8:32</span> **Jonghyun Park** First, we do pre-training using backpropagation. If you work through the multiplications and additions, the compute goes up severalfold. It takes about six times as much.
+
+<span class="paragraph-timestamp" data-ts="8:48">8:48</span> **Chester Roh** So, for example, OpenAI and Anthropic don't disclose these figures, but DeepSeek and Kimi do. When they disclose their model size and the size of the dataset they used, we can roughly estimate how much compute their pre-training took.
+
+<span class="paragraph-timestamp" data-ts="9:05">9:05</span> **Jonghyun Park** Yes, that's right. Recently, though, this pattern hasn't always held. As we discussed last week and the week before, with the arrival of the Looped Transformer, that proportional relationship seems to have changed quite a bit. So the calculations are getting harder as models become more complex.
+
+<span class="paragraph-timestamp" data-ts="9:25">9:25</span> And that's just pre-training. With RL, we put those models into the Hyperbolic Time Chamber to try problems and learn when they get them right, and go through that kind of process. The compute used in that process is even harder to track.
+
+<span class="paragraph-timestamp" data-ts="9:44">9:44</span> **Chester Roh** Exactly. Looking at recent trends, the compute used for post-training has been growing relative to pre-training compute. It used to be much smaller, but now we're seeing it grow substantially.
+
+<span class="paragraph-timestamp" data-ts="9:58">9:58</span> Taking all this into account, once we have a model size and dataset, and although the model size isn't fully public, there are estimates of roughly how large it is. Using those figures, we can roughly calculate how much it cost to train the model. Then we can express that cost in more concrete terms: for example, if you had around 100,000 B300 GPUs, how many months you'd need to run them.
+
+<span class="paragraph-timestamp" data-ts="10:29">10:29</span> **Jonghyun Park** Right. The rough estimate is 0.23 GW for 90 days, something like that. That's around 100,000 GPUs running for three months.
+
+<span class="paragraph-timestamp" data-ts="10:40">10:40</span> Of course, it depends on how efficiently you can run those GPUs, whether training succeeded on the first R&D attempt, or whether you stopped partway through and tried different approaches. Those things can change the figure considerably, but that's roughly the scale we're talking about.
+
+## A Model 625 Times the Scale of GPT-6 Astra and the Power for 25 Seouls    *10:57*
+
+<span class="paragraph-timestamp" data-ts="11:02">11:02</span> **Chester Roh** It's hard to grasp numbers this large, but training Astra today takes about 9.4 × 10²⁶ FLOPs. Let's move on. By 2030, that enormous number, multiplied by 625, becomes the figure shown there.
+
+<span class="paragraph-timestamp" data-ts="11:15">11:15</span> **Jonghyun Park** In any case, training compute— the actual computation required for training—has grown fivefold. I showed those data points briefly earlier. If we assume things keep going as they are, calculate the compute needed in 2030, then convert that into GPUs and required power, how much would it take? If we train that model in three months, Seoul reportedly uses about 5.7 GW.
+
+<span class="paragraph-timestamp" data-ts="11:43">11:43</span> And even that is enormous compared with other cities. Since that report is from the U.S., it gives a figure for San Diego, which reportedly uses less than 1 GW.
+
+<span class="paragraph-timestamp" data-ts="11:54">11:54</span> **Chester Roh** But you probably can't compare San Diego with Seoul. Seoul is an enormous metropolis.
+
+<span class="paragraph-timestamp" data-ts="12:02">12:02</span> **Jonghyun Park** Anyway, it would take enough power to run about 25 cities the size of Seoul to train this model within 90 days. That's what the calculation shows.
+
+<span class="paragraph-timestamp" data-ts="12:11">12:11</span> **Chester Roh** For one model, a frontier model in 2030.
+
+<span class="paragraph-timestamp" data-ts="12:14">12:14</span> **Jonghyun Park** But given that N models are being produced each year now, though some resources may be shared and others may not, if one model takes this much, producing N of them would mean needing even more power. So, thinking about it in common-sense terms, can we generate that much energy by 2030? Probably not. The thought that this may be impossible if we keep going as we are is what prompted me to prepare this episode.
+
+<span class="paragraph-timestamp" data-ts="12:47">12:47</span> **Chester Roh** Let's take a tour through these numbers. As subscribers listen to this, it'll be hard to follow all those powers of ten up there. For a rough sense of scale, set the current GPT-6 Astra at 1 and look at the multiples shown for the others. That should make them easier to grasp.
+
+## Electricity Generation, Chip Efficiency, and the US-China Gap    *13:10*
+
+<span class="paragraph-timestamp" data-ts="13:12">13:12</span> **Jonghyun Park** I had it make a simple calculator so I could try a few different assumptions. I set FLOPS growth at fivefold, based on the five-year trend, but I doubt that fivefold rate can be sustained. It could fall to threefold, which would push those milestones back by several years.
+
+<span class="paragraph-timestamp" data-ts="13:31">13:31</span> So for anyone curious, I added a way to try out the numbers.
+
+<span class="paragraph-timestamp" data-ts="13:34">13:34</span> As FLOPS increase, a lot of other things improve alongside them. For example, when NVIDIA releases a new GPU chip, power efficiency improves. And companies like OpenAI and Anthropic have continued to grow, at least so far.
+
+<span class="paragraph-timestamp" data-ts="13:58">13:58</span> They're investing more money, and countries' total power generation is growing too. I've briefly summarized the figures for these trends, and I'll point out just a few. Compute is currently increasing fivefold, but training costs, or what Anthropic and OpenAI spend on compute, are rising threefold to fourfold per year. That's the trend we're seeing.
+
+<span class="paragraph-timestamp" data-ts="14:19">14:19</span> **Chester Roh** In other words, the chips and infrastructure being used have gradually improved. The fivefold increase is holding steady, while the cost is growing more slowly. So you can think of compute per dollar as being on the rise by about 20% to 30%.
+
+<span class="paragraph-timestamp" data-ts="14:43">14:43</span> **Jonghyun Park** With each new chip generation, performance improves 2.5-fold, while data center power capacity reportedly increases 2.3-fold. That's because data centers keep expanding. And chip power efficiency is improving too.
+
+<span class="paragraph-timestamp" data-ts="14:52">14:52</span> The problem is that compute keeps climbing rapidly, and spending keeps growing too, by threefold or fivefold, but when it comes to power generation, the increase is much smaller. That tells us power generation can't easily be expanded. So power may be what holds us back.
+
+<span class="paragraph-timestamp" data-ts="15:18">15:18</span> Then how much power generation capacity do we have available now, and how much more is expected? How much would that be? If we track figures like these, we could estimate around what year that growth might stop.
+
+<span class="paragraph-timestamp" data-ts="15:32">15:32</span> And when it comes to power, we keep talking about gigawatts, but it’s hard to get a feel for what that means. I don’t normally encounter numbers like these either.
+
+<span class="paragraph-timestamp" data-ts="15:45">15:45</span> So how much power does it take to build the model we’re discussing? For perspective, the figure I showed earlier was that Seoul uses an average of 5.7 GW throughout the year. It varies by season, of course.
+
+<span class="paragraph-timestamp" data-ts="16:02">16:02</span> GPT-6 Astra, meanwhile, is at about 0.23 GW. The largest data center today is said to be around 1 GW. It may be around 1.2 GW this quarter, as SpaceX’s Colossus has probably expanded a little further. That’s the general scale. So the largest data center uses about one-fifth as much power as Seoul.
+
+<span class="paragraph-timestamp" data-ts="16:22">16:22</span> All the data centers combined have around 30 GW of capacity, I’m told. Countries like the U.S. and China use around 500 or 1,000 GW. That’s their current national power demand.
+
+<span class="paragraph-timestamp" data-ts="16:37">16:37</span> At this rate, you’d need 100 GW to produce a model within 90 days, assuming compute keeps growing exactly fivefold. That would take a third of the electricity the U.S. generates. Even the arithmetic alone tells you that makes no sense. There’s probably no way to divert that much power.
+
+<span class="paragraph-timestamp" data-ts="16:57">16:57</span> I was also curious about the trend in power generation, so I brought this along. I think this is a graph we showed you a few weeks ago.
+
+<span class="paragraph-timestamp" data-ts="17:07">17:07</span> Back in 2000, the U.S. generated far more electricity than China, but the lines began to cross around 2010. U.S. generation hasn’t grown much, while China’s has kept climbing. Now China generates more than twice as much.
+
+<span class="paragraph-timestamp" data-ts="17:25">17:25</span> Jensen Huang has talked about this a lot, too. Because China generates so much electricity, even with less efficient chips and export controls, it may still succeed. It may be hard to stop. Jensen Huang has often made that point.
+
+<span class="paragraph-timestamp" data-ts="17:40">17:40</span> Everyone seems to think the real bottleneck will probably be electricity. That suggests China currently has a bigger advantage than we might think in that respect.
+
+## The Training Chip Lead, Huawei’s Pursuit, and a Distorted Time Horizon    *17:52*
+
+<span class="paragraph-timestamp" data-ts="17:52">17:52</span> **Chester Roh** Right. We talked about this in our group chat recently. China’s frontier labs are now training on Huawei Ascend chips, but because their quality is so inconsistent, apparently a lot of those training runs fail.
+
+<span class="paragraph-timestamp" data-ts="18:09">18:09</span> NVIDIA has been doing this for a long time, so when it comes to providing consistent compute, no one can match NVIDIA right now. Considering the quality for the price, I remember Jeongkyu Shin saying, “NVIDIA is the clear number one.” That stuck with me.
+
+<span class="paragraph-timestamp" data-ts="18:31">18:31</span> Even so, this is ultimately becoming a contest of sheer scale. If China keeps producing chips and has far more power to support them, then in total usable compute, it may only be a matter of time before it overtakes the U.S. I think we have to acknowledge that.
+
+<span class="paragraph-timestamp" data-ts="18:45">18:45</span> **Jonghyun Park** If this trend continues, electricity will probably be the bottleneck. That’s how I see it. To talk a little more about chips, so many different chips are coming out these days. Take Cerebras, for example. When we use Codex, we can use GPT running on Cerebras. But most of those chips are actually inference chips.
+
+<span class="paragraph-timestamp" data-ts="19:11">19:11</span> We're talking about training first, and the chips used for training at a truly large scale are basically NVIDIA's and Google's TPUs. Nothing else really stands out right now. The rest are all inference chips. So there still seems to be a gap in chip capabilities when it comes to training. China seems to be using chips like Huawei's to keep trying new approaches.
+
+<span class="paragraph-timestamp" data-ts="19:42">19:42</span> As for when that might change, I think that within a few years, even if it's less efficient, China will certainly have a chip capable of training models. That's what I expect.
+
+<span class="paragraph-timestamp" data-ts="19:49">19:49</span> **Chester Roh** We say "within a few years," but we live in a world where our sense of time is distorted. A year's worth of change happens in a month. But making chips and everything that goes with it takes time in the physical world, so things won't change as quickly as they do in software. Even so, two years isn't what it used to be. These are accelerated years, so we may see changes before our eyes much sooner than we expected.
+
+<span class="paragraph-timestamp" data-ts="20:20">20:20</span> Change is accelerating so much right now that everyone is struggling to keep up.
+
+<span class="paragraph-timestamp" data-ts="20:29">20:29</span> **Jonghyun Park** I recently saw something about matrix multiplication. They've apparently found a new mathematical Big O bound for the computation required and how it scales with the dimensions. When you look at developments like that, these computations are basically all matrix multiplication. So if AI finds a more efficient way to compute, perhaps chips could change to match it. That's something I've been thinking about.
+
+<span class="paragraph-timestamp" data-ts="21:01">21:01</span> **Chester Roh** Right. In the past, there were separate specialties like chemistry, physics, and materials engineering. You could pursue one of those fields, learn its domain, and spend your life mastering it. Now all those domains are coming together, and fundamentally, everything comes down to compute. The world is becoming reducible to computation. And in a sense, that's fundamentally true.
+
+<span class="paragraph-timestamp" data-ts="21:21">21:21</span> There's a related discussion in physics, too. This is a slight digression, but take unified field theory. People tried to figure out how to unite quantum mechanics and classical mechanics, and spent their whole lives trying. The most recent candidate was superstring theory, or string theory, but even string theory seems to be losing ground now.
+
+<span class="paragraph-timestamp" data-ts="21:41">21:41</span> Another idea many people are pursuing these days is that the universe is simply a computer and everything can be reduced to computation. That's the kind of discussion we're hearing. In that view, time is just a clock, and all we're seeing are the results of calculations. That kind of reductionism is gaining traction. In that view, classical mechanics and quantum mechanics come together as one.
+
+<span class="paragraph-timestamp" data-ts="22:10">22:10</span> **Jonghyun Park** That suddenly reminds me of what Elon Musk said about living in a simulation.
+
+<span class="paragraph-timestamp" data-ts="22:13">22:13</span> **Chester Roh** So you've explained China's much greater advantage in electricity generation.
+
+## Spare Power Capacity and Data Center Depreciation    *22:19*
+
+<span class="paragraph-timestamp" data-ts="22:19">22:19</span> **Jonghyun Park** I don't know the details of electricity generation that well myself, so if anyone who knows more spots a mistake, I'd appreciate a correction in the comments.
+
+<span class="paragraph-timestamp" data-ts="22:34">22:34</span> Apparently, there's the amount of electricity that installed facilities can theoretically generate, and then there's the average amount they actually generate when they're running.
+
+<span class="paragraph-timestamp" data-ts="22:43">22:43</span> In Korea, for example, we use much more electricity in summer because of air conditioning in homes and elsewhere. So installed generation capacity is apparently much greater than average output.
+
+<span class="paragraph-timestamp" data-ts="22:52">22:52</span> Generation can increase if those facilities run more, and looking at installed capacity alone, there's much more available. So as more data centers are built, if they draw on that capacity, the current trend might continue for a few more years. That's what I was thinking.
+
+<span class="paragraph-timestamp" data-ts="23:14">23:14</span> **Chester Roh** Usually, when you build a data center, you use NVIDIA GPUs, switches, and other equipment, 70% goes toward chips, while facilities, power, cooling, and the like account for about 25% to 28%. Construction and real estate make up about 5%. That’s roughly how the spending breaks down, I’ve heard.
+
+<span class="paragraph-timestamp" data-ts="23:35">23:35</span> **Jonghyun Park** Yes, I saw that somewhere too, and it showed exactly that breakdown. The proportions were just as you said. I was surprised how much goes into facilities as well as chips. I found that interesting too.
+
+<span class="paragraph-timestamp" data-ts="23:48">23:48</span> **Chester Roh** But if you look at the calculations, facilities have a very long depreciation period. Once you install power infrastructure or cooling towers, you can use them for 20 or 30 years, so they’re depreciated over that kind of period. Chips, on the other hand, keep getting better, and the technology advances quickly, so they’re depreciated over four to seven years. And 60% to 70% of the money spent goes into those chips. If you have to depreciate them over just four to seven years, the resulting cost is enormous.
+
+<span class="paragraph-timestamp" data-ts="24:21">24:21</span> Can they recoup that cost within that period? That’s what the market is asking Nebius and other neocloud companies right now. The prevailing view in capital markets seems to be that they can’t.
+
+<span class="paragraph-timestamp" data-ts="24:41">24:41</span> **Jonghyun Park** Anyway, when it comes to power, let’s look at just the key figures. The U.S. currently generates about 500 GW, and its data centers now use about 20 GW of that. That could rise to around 74 GW,
+
+<span class="paragraph-timestamp" data-ts="24:52">24:52</span> or about one-seventh of all U.S. power generation? That much could go to data centers. So data centers will become an industry that consumes an enormous amount of power.
+
+<span class="paragraph-timestamp" data-ts="25:05">25:05</span> **Chester Roh** All right, let’s move on.
+
+## Data Center Plans for 2030 and Big Tech’s Prisoner’s Dilemma    *25:06*
+
+<span class="paragraph-timestamp" data-ts="25:06">25:06</span> **Jonghyun Park** So, data centers today. This graph shows the current situation.
+
+<span class="paragraph-timestamp" data-ts="25:09">25:09</span> SpaceX’s Colossus has about 1.2 GW, I think? That makes it the largest data center.
+
+<span class="paragraph-timestamp" data-ts="25:19">25:19</span> Data center investments and construction are planned out in advance, so there are projections almost through 2030.
+
+<span class="paragraph-timestamp" data-ts="25:28">25:28</span> This is what’s planned so far, though projects could be added or canceled.
+
+<span class="paragraph-timestamp" data-ts="25:32">25:32</span> **Chester Roh** Assuming they’re built as planned.
+
+<span class="paragraph-timestamp" data-ts="25:38">25:38</span> **Jonghyun Park** If they are, Microsoft, Meta, Anthropic, Amazon, SpaceX, and OpenAI will all have data centers ranging from just over 1 GW to about 2 GW completed. So that much capacity is already planned, and that’s the future compute currently on the books.
+
+<span class="paragraph-timestamp" data-ts="25:59">25:59</span> **Chester Roh** As you showed in the earlier graph, almost all the companies at the top are what we call Big Tech or hyperscalers. They’re locked in an arms race. They believe compute will determine their competitiveness, that it’s the key measure of competitive strength. In the past, a key measure was how many excellent software engineers a company had. That was what mattered. Now it’s, “Wait, the model does that too?” So all those measures come down to compute, which you can quantify. They can’t help increasing their investment in compute.
+
+<span class="paragraph-timestamp" data-ts="26:37">26:37</span> It’s like a prisoner’s dilemma: if I don’t move first, someone else will, and they’ll wipe me out. So perhaps they’re overinvesting right now. But each of them seems to expect we’ll live in a world with far more compute than this. That seems to be their forecast. With capital markets wobbling right now, they’re just keeping quiet about it. I haven’t seen anyone argue that this trend won’t continue.
+
+## GPU Shortages and the Limits of 46 Million H100s    *27:06*
+
+<span class="paragraph-timestamp" data-ts="27:08">27:08</span> **Jonghyun Park** There may be doubts in the short term, but these multiyear plans are already in place, and the spending is already underway.
+
+<span class="paragraph-timestamp" data-ts="27:18">27:18</span> Next, the chips that go into those data centers. With chips, we've all watched NVIDIA's stock price climb, so you're probably familiar with this. Demand is currently growing fivefold each year, but supply isn't keeping up. Chip prices keep rising. Even in my case,
+
+<span class="paragraph-timestamp" data-ts="27:41">27:41</span> the one running right behind me now— it's a 5090, running as we speak— I bought it a year ago for Isaac Sim, and its price has more than doubled. I could list it on Karrot right now and sell it for twice the price of a new one. That model is even slated to be discontinued.
+
+<span class="paragraph-timestamp" data-ts="27:54">27:54</span> **Chester Roh** Yes, there's also talk that NVIDIA is no longer focusing on the consumer GPU market, which is sad news for gamers. I heard PlayStation prices have gone up too.
+
+<span class="paragraph-timestamp" data-ts="28:07">28:07</span> **Jonghyun Park** People need compute for gaming too, but it's going to AI instead of ordinary consumers.
+
+<span class="paragraph-timestamp" data-ts="28:18">28:18</span> Anyway, building future models will require more and more compute. By that earlier calculation, in H100 equivalent terms— that is, converted into H100 GPUs— a single run at the power level we discussed would require about 46 million GPUs on hand. You'd need that much compute to do it, which exceeds the current worldwide stock of compute.
+
+<span class="paragraph-timestamp" data-ts="28:47">28:47</span> **Chester Roh** So training a single model would require more compute than currently exists on Earth— about 1.45 times as much. Assuming fivefold growth each year, of course.
+
+<span class="paragraph-timestamp" data-ts="28:59">28:59</span> **Jonghyun Park** Demand is rising that fast, but chip shipments aren't keeping pace.
+
+<span class="paragraph-timestamp" data-ts="29:04">29:04</span> And as you mentioned earlier, Huawei has a fairly substantial share. It continues to ship chips. So the supply of these chips needs to grow, and we need more kinds of chips. That would help us keep up with demand.
+
+<span class="paragraph-timestamp" data-ts="29:16">29:16</span> For the time being, we'll continue to depend on NVIDIA's chips, of course.
+
+<span class="paragraph-timestamp" data-ts="29:22">29:22</span> Still, Google has worked on TPUs for about 10 years, so it seems to be playing a meaningful part. And I've heard TPUs are incredibly efficient for training, according to people who use them.
+
+<span class="paragraph-timestamp" data-ts="29:35">29:35</span> **Chester Roh** Even from this graph, NVIDIA's market share looks to be around 60 to 70%.
+
+<span class="paragraph-timestamp" data-ts="29:44">29:44</span> **Jonghyun Park** And as for these chips, the hyperscalers we mentioned earlier— Google, Microsoft, Amazon, and companies like them—currently hold most of the compute capacity. They probably want to keep it that way. If we look at a single Astra run, it reportedly used less than 1% of the world's total stock.
+
+<span class="paragraph-timestamp" data-ts="30:03">30:03</span> It reportedly used 240,000 H100 equivalent GPUs, which converts neatly into B200 terms to about 100,000 chips. OpenAI has disclosed some models like this, and I think one was GPT-4.5.
+
+<span class="paragraph-timestamp" data-ts="30:18">30:18</span> Users weren't very satisfied with that model, but it was reportedly built with a cluster of probably around 100,000 H100s, assembled before the Blackwell series came out. Anyway, they're pooling chips to build models, but with GPUs, there's one more thing to consider.
+
+<span class="paragraph-timestamp" data-ts="30:43">30:43</span> Earlier, we talked about a 2 GW data center. To connect that to this, inside a data center, GPUs are physically packed together. That forms a cluster, but training one model across multiple clusters is apparently very difficult.
+
+<span class="paragraph-timestamp" data-ts="31:03">31:03</span> They've tried it, but network cables caused repeated communication failures. "Even network cables turned out to be consumables," they said, as training runs failed and had to be restored. They say they've solved many of these technical problems, but for now, they seem to be trying to train as much as possible within a single cluster.
+
+<span class="paragraph-timestamp" data-ts="31:21">31:21</span> I don't know whether they've actually used multiple clusters. Anyway, they seem to be trying to use one cluster. But then they'd apparently need more than the world's entire current chip inventory to train, which makes no sense.
+
+<span class="paragraph-timestamp" data-ts="31:40">31:40</span> The chips are spread across clusters, so if you try to train within a single cluster, the physical limits on chip availability would make fivefold annual growth hard to achieve, I think.
+
+<span class="paragraph-timestamp" data-ts="31:50">31:50</span> **Chester Roh** Let's move on.
+
+## The Shift Beyond Chinchilla and RL’s Growing Share of Training    *31:51*
+
+<span class="paragraph-timestamp" data-ts="31:54">31:54</span> **Jonghyun Park** Next, let's talk about data. Chinchilla came out in 2022 along with a research paper. The idea was that as models grew, training data should grow in proportion. That was the argument. And the research demonstrated that scaling trend.
+
+<span class="paragraph-timestamp" data-ts="32:12">32:12</span> But has it held up? That trend already no longer holds. Models today keep getting bigger, but the number of training tokens hasn't grown at the same rate. There are various reasons for this: perhaps they couldn't keep increasing high-quality data, or perhaps doing so wasn't efficient enough.
+
+<span class="paragraph-timestamp" data-ts="32:36">32:36</span> So the trend we mentioned earlier, that compute would increase fivefold, isn't necessarily an exact prediction. It may not happen. Just as training data isn't growing at the same rate now.
+
+<span class="paragraph-timestamp" data-ts="32:52">32:52</span> So what's happening instead? Training data isn't increasing in proportion to active parameter counts. If it were following that trend, they would have used far more training tokens than they have.
+
+<span class="paragraph-timestamp" data-ts="33:08">33:08</span> **Chester Roh** So compared with the growth in model size, the size of the required dataset hasn't kept pace. That does seem only natural. New datasets don't just keep appearing.
+
+<span class="paragraph-timestamp" data-ts="33:19">33:19</span> **Jonghyun Park** Even two or three years ago, people were saying that training couldn't keep scaling like this. The argument was that once we'd trained on all the text on the web, there would be nothing left to train on. That was largely true, at least for text.
+
+<span class="paragraph-timestamp" data-ts="33:35">33:35</span> So how did they train instead? RL grew enormously. The “training” they're talking about there is pre-training—learning by reading text. That hasn't grown as much, but instead, we give the model problems through RL, let it try solving them on its own, let it work through the full inference process, and have it solve vastly more practice problems.
+
+<span class="paragraph-timestamp" data-ts="33:59">33:59</span> So the share of post-training, or RL, has shifted. In the past, compared with pre-training, RL had a smaller share, but confirmed figures so far suggest RL now accounts for more than pre-training. For some models, the figures are public; for others, they aren't, and some figures are estimates, so I wouldn't put too much faith in the exact numbers.
+
+<span class="paragraph-timestamp" data-ts="34:17">34:17</span> To look at just a few recent models, Grok, for example, reported that pre-training and post-training were roughly split 50–50. That's one published example. Then there's the model we discussed two or three weeks ago, Inkling Small. It finished pre-training in just three days, which we thought was surprising, but did it spend nine days on RL? That's what they said. So it spent more time on RL than on pre-training. That's how the balance of training is shifting.
+
+<span class="paragraph-timestamp" data-ts="34:52">34:52</span> Next, if we look at the share of total compute, The share of inference hadn't grown as much as I'd expected. I'd thought it would, since even during RL, there's a lot of inference. And companies need to sell products and generate revenue, so I thought inference's share would grow enormously. That was my expectation. But when I gathered the publicly available data points, I found that R&D spending had grown just as much. Inference's share hadn't surged while training fell by the wayside.
+
+<span class="paragraph-timestamp" data-ts="35:23">35:23</span> That also suggests another scenario: We could pause R&D for a while. Suppose we've pulled far ahead of Anthropic, OpenAI, and our other competitors. We could pause training and focus on inference, just doing business for a while. We might make a lot of money that way. Looking at this made me think about that possibility.
+
+## Preparing for the Final Battle and the Agent Economy in Bot Traffic    *35:50*
+
+<span class="paragraph-timestamp" data-ts="35:54">35:54</span> **Chester Roh** If you look at the metrics OpenRouter releases from time to time, or Ramp's token usage figures, they keep climbing. So the number of tokens used for inference continues to rise. But in this chart of relative shares, inference's share hasn't grown much, while training's share— including pre-training and post-training— has held steady or even increased. That means the compute used to develop models is increasing even more dramatically. As you said earlier, fivefold per year.
+
+<span class="paragraph-timestamp" data-ts="36:30">36:30</span> Why is this happening? Because without a top-tier model, you risk losing even the market share you already have. It's a prisoner's dilemma. Unless OpenAI, Anthropic, Google, and Meta all build models at that top level, they may have no share of the market when it eventually arrives. That's what's at stake, so everyone has to go all in right now.
+
+<span class="paragraph-timestamp" data-ts="37:04">37:04</span> Someday, there will be a final battle, and whoever has nuclear weapons will win, won't they? You could say everyone is building nuclear weapons now to prepare for that battle.
+
+<span class="paragraph-timestamp" data-ts="37:14">37:14</span> We can't tell yet whether this is excessive. Some believe that once these models are built, demand will grow without limit. An analogy might help explain that. If only humans traded in the stock market, trading volume would probably fall to a quarter or less. Nearly three quarters of the traffic is so-called bot traffic. Automated trading programs provide liquidity and carry out arbitrage.
+
+<span class="paragraph-timestamp" data-ts="37:50">37:50</span> So when we talk about the stock market, should we count only human-generated activity in its total trading volume, or include trades made by programs? We currently include all those program trades in the total. Together, that's what we call the market.
+
+<span class="paragraph-timestamp" data-ts="38:14">38:14</span> So when we talk about the economy, should we count only contracts people sign and conversations between people as economic activity? Or should we include activity carried out on people's behalf? After all, we already have companies that act on people's behalf as legal entities. Now suppose an agent acts for a company and generates a stream of transactions. Should those count toward the total economy? That's a fundamental question we need to ask.
+
+<span class="paragraph-timestamp" data-ts="38:40">38:40</span> Under current methods of calculating taxes, we'd have to count the activity agents generate, just as we do in the stock market. If so, compared with today, the number of transactions could rise enormously, which would mean a much larger economy.
+
+<span class="paragraph-timestamp" data-ts="38:55">38:55</span> Then, for people making these calculations, Wealth will clearly become heavily concentrated. The share left for everyone else may shrink to far less than the trading volume of retail investors in today's stock market. Even so, the total size of the economy could grow substantially.
+
+<span class="paragraph-timestamp" data-ts="39:23">39:23</span> If you consider a world like that, the expected value is so large that the money hyperscalers are investing now is justified. Why? Because the payoff from winning is enormous. And if they lose, the opportunity cost is enormous, so they can't afford to sit this out.
+
+<span class="paragraph-timestamp" data-ts="39:39">39:39</span> This competition has grown so large that it's drawing in virtually all the money on Earth. Capital is scarce right now. As Jonghyun said at the beginning, all our money is in the stock market. All our money is going to Anthropic or is tied up in NVIDIA or Tesla. Even though we've reached that point, we're now running short of capital.
+
+<span class="paragraph-timestamp" data-ts="40:06">40:06</span> **Jonghyun Park** And everyone thinks that when that market arrives, the winner takes all, so no one feels they can sit it out.
+
+<span class="paragraph-timestamp" data-ts="40:12">40:12</span> **Chester Roh** Exactly. In the short term, the market may look like it's swinging wildly, but if you step back and look at the big picture, this is a market that has to keep growing.
+
+<span class="paragraph-timestamp" data-ts="40:30">40:30</span> I'm not arguing that it's a bubble. I'm just looking at the numbers. And if we assume demand keeps being created that way— demand coming not just from people, but also from agents creating demand among themselves— we'll need far more compute than we're using now.
+
+<span class="paragraph-timestamp" data-ts="40:45">40:45</span> Imagine a world population of seven or eight billion, with 10% actually participating in the economy—around 700 to 800 million people. If that many people are taking part, and each runs 20 or 30 agents in the economy, it suddenly grows much larger.
+
+## Pickle’s Phone Agent and the Bay Area Experience Gap    *41:05*
+
+<span class="paragraph-timestamp" data-ts="41:08">41:08</span> **Jonghyun Park** Now that you mention it, agents aren't yet participating all that actively in markets, so this might be hard to picture. There's an AI agent service called Pickle that makes phone calls for you. We talked about this too. Pickle called about Seungjoon's kindergarten consultation.
+
+<span class="paragraph-timestamp" data-ts="41:24">41:24</span> **Chester Roh** Pickle called on behalf of a parent.
+
+<span class="paragraph-timestamp" data-ts="41:29">41:29</span> **Jonghyun Park** I recently heard that Korail—or was it somewhere else?— kept getting calls from people using Pickle, so they blocked those calls.
+
+<span class="paragraph-timestamp" data-ts="41:39">41:39</span> If you think of economic activity in terms of phone calls, people hand calls they would have made to AI agents, which make the calls for them. And these days, customer service calls are answered by AI first. The AI tries to avoid connecting callers to human agents.
+
+<span class="paragraph-timestamp" data-ts="41:54">41:54</span> So AI agents are calling other AI agents. That boosts the number of calls and expands the telecom market. The same thing could happen in the economy. That makes it click for me.
+
+<span class="paragraph-timestamp" data-ts="42:03">42:03</span> **Chester Roh** Exactly. Our familiar, traditional view of the economy needs a new dimension of calculation, but nobody has explored it yet. So I think markets still lack a framework for understanding that added dimension.
+
+<span class="paragraph-timestamp" data-ts="42:23">42:23</span> Think of a market where things had always been moved by horse, by people, or by ship. When railroads first arrived, people thought, "Wow, that's fast," but the economic effects a rail network could generate unfolded over the following decades. They probably couldn't have imagined refrigerated railcars transporting dairy cows, given how they understood the economy back then.
+
+<span class="paragraph-timestamp" data-ts="42:58">42:58</span> But those things happened. But back then, that conceptual shift in all forms of manual or physical labor It's coming to knowledge work now.
+
+<span class="paragraph-timestamp" data-ts="43:05">43:05</span> A lot of memes have been circulating on X in the U.S. about AI engineers in the Bay Area and the shock they feel when they get home. They're thinking, "The Riemann Hypothesis has been solved. What do we do? What do we do?" Meanwhile, their families calmly ask, "How's your girlfriend?" "How was the basketball game?" Nothing has changed for the people around them. There are lots of memes poking fun at that.
+
+<span class="paragraph-timestamp" data-ts="43:29">43:29</span> **Jonghyun Park** Right, right.
+
+<span class="paragraph-timestamp" data-ts="43:30">43:30</span> **Chester Roh** So the people caught up in this rapid change are still a small minority. And within that minority, those at the very forefront are the hyperscalers. They have far more information than we do. Even so, I think the reason they're making those choices is clear. Now, let's get back to reality.
+
+## The $1 Billion Annual RL Data Market and Domain-by-Domain Progress    *43:55*
+
+<span class="paragraph-timestamp" data-ts="43:57">43:57</span> **Jonghyun Park** Anyway, we were talking about RL. RL is taking up a growing share of training.
+
+<span class="paragraph-timestamp" data-ts="44:03">44:03</span> What surprised me a bit was this: I'd been hearing rumors about it, about RL data from companies like Mercor— we've talked about them a lot. They sell environments, data, problem sets, answers, and so on. Their revenue has been growing so fast that we figured companies must be spending a lot on this. That's what we'd been discussing. But I heard Anthropic is talking about spending over a billion dollars a year on it. I couldn't find exactly how much it actually spends, but the scale made me realize how much they're spending on RL data.
+
+<span class="paragraph-timestamp" data-ts="44:41">44:41</span> **Chester Roh** In fact, the compute required for RL could be even greater than for pretraining. You first have to run inference, and run it multiple times, then calculate rewards for the results. So it can require far more compute. And as Matthew Kim told us last week, there are still a lot of messy parts, so the effort involved is substantial too.
+
+<span class="paragraph-timestamp" data-ts="45:01">45:01</span> Even so, why does the amount going into RL keep increasing? Because there's a real economic return.
+
+<span class="paragraph-timestamp" data-ts="45:13">45:13</span> Recently, we've seen Opus get good at video editing, making 3D models, making games, and more. Its usefulness—or should I say versatility? Those capabilities are expanding one domain at a time.
+
+<span class="paragraph-timestamp" data-ts="45:24">45:24</span> I keep saying this half-jokingly, but it's like adding new features to a car: models keep gaining capabilities in new domains, and most of those come from RL. "This time, we'll make tax accountants obsolete. Next, lawyers. Then we'll tackle game development. Then video editing." That's how these capabilities are arriving, one by one.
+
+<span class="paragraph-timestamp" data-ts="45:53">45:53</span> Is "we'll solve math" also because of RL? I can't say for sure, but it's the easiest domain, actually. It's already done.
+
+<span class="paragraph-timestamp" data-ts="45:56">45:56</span> **Jonghyun Park** That's probably why.
+
+<span class="paragraph-timestamp" data-ts="46:01">46:01</span> **Chester Roh** It's probably because of RL. So that's the world we're in. We keep running into trouble when we view these exponential advances through the linear lens of the past. And how we view them shapes how we approach the market today. I'll leave it there and turn back to Jonghyun Park.
+
+## The Gap Between 100 Trillion Won in Revenue and 7,000 Trillion Won in Data Center Investment    *46:21*
+
+<span class="paragraph-timestamp" data-ts="46:21">46:21</span> **Jonghyun Park** Anyway, as RL conquers one domain after another, inference in those domains increases, and that becomes a business. After all, it's taking on work people used to do, creating value at much lower cost and with better results.
+
+<span class="paragraph-timestamp" data-ts="46:35">46:35</span> So finally, I'd like to talk about money. Ultimately, they need money to keep investing and moving forward. Could funding dry up and stop them? I think this ties back to the stock market volatility we discussed at the start. So let’s take a quick look at the numbers. Anthropic’s annualized revenue is now close to $100 billion.
+
+<span class="paragraph-timestamp" data-ts="47:02">47:02</span> **Chester Roh** That’s about 130 trillion won.
+
+<span class="paragraph-timestamp" data-ts="47:09">47:09</span> **Jonghyun Park** And its valuation at the IPO was one point something trillion dollars. Think of it as over 1,000 trillion won, around 1,500 trillion. So its revenue is about one tenth of its market capitalization.
+
+<span class="paragraph-timestamp" data-ts="47:19">47:19</span> That’s around 100 trillion won in annual revenue, and it went public at a valuation in the thousands of trillions of won, raising another hundred or so trillion won— an injection of around 100 to 200 trillion won. That’s how much funding it secured.
+
+<span class="paragraph-timestamp" data-ts="47:32">47:32</span> **Chester Roh** It had already raised over $100 billion before the IPO. So, as I understand it, its cash on hand now exceeds $200 billion.
+
+<span class="paragraph-timestamp" data-ts="47:44">47:44</span> **Jonghyun Park** It raised $100 billion before, and another $100 billion this time, so I understand it now has somewhere between $200 billion and $300 billion. I briefly mixed up market capitalization and revenue, but I think the figure was several hundred trillion won. Anyway, Anthropic is already bringing in this much revenue, and it’s growing rapidly. Just a year ago, its revenue was only a tenth, or even a hundredth, of what it is now.
+
+<span class="paragraph-timestamp" data-ts="48:10">48:10</span> And OpenAI, though now smaller than Anthropic in revenue, also brings in tens of billions of dollars, or tens of trillions of won. Those are the two big companies. But how much are they investing? We looked at Anthropic’s IPO documents before. Over the next few years— about three to five— it has contracted to buy $900 billion worth of compute. That’s roughly 1,000 trillion won. And investment in AI data centers totals $5 trillion, or about 7,000 trillion won.
+
+<span class="paragraph-timestamp" data-ts="48:46">48:46</span> **Chester Roh** That’s the total of announced plans for investment through 2030. But these figures also involve some guesswork, so they aren’t exact. They do give you a sense of the scale, though. That’s an enormous amount through 2030.
+
+<span class="paragraph-timestamp" data-ts="49:07">49:07</span> **Jonghyun Park** When I looked into these estimates, I found more variation than I expected. Still, they all point to several trillion dollars. In any case, cumulative investment in data centers is reaching thousands of trillions of won, and Anthropic has already signed contracts worth around 1,000 trillion won.
+
+<span class="paragraph-timestamp" data-ts="49:27">49:27</span> But what these companies earn, or what they’ve secured through the IPO, is only in the hundreds of trillions of won. Looking at these figures, what struck me was this: they’re earning on the order of 100 trillion won now, but they’ll need to earn several thousand trillion won. At their current rate, they obviously can’t cover that. I think that’s why the stock market is unsettled.
+
+<span class="paragraph-timestamp" data-ts="49:57">49:57</span> On the other hand, they’ve grown incredibly fast so far. If Anthropic’s revenue keeps growing at this pace and reaches 500 trillion won next year, then 1,000 trillion won the year after, if it can hit those revenue figures, the numbers would work out. Those figures are hard to believe, though.
+
+## Big Tech at the Scale of National Economies and Conflicting Views    *50:12*
+
+<span class="paragraph-timestamp" data-ts="50:12">50:12</span> **Chester Roh** Traditionally, comparisons on this scale were made at the level of entire countries. We’d project our country’s economic growth for next year, decide what fiscal deficit or surplus to maintain, and estimate the shares of exports and domestic demand. That’s why we expect this to happen. So we need to set interest rates and decide what else to do. And given what the U.S. is doing, we need to manage capital outflows and inflows accordingly. We used to look at these figures when making national macroeconomic plans.
+
+<span class="paragraph-timestamp" data-ts="50:44">50:44</span> The U.S. Treasury, the Fed, the Bank of Korea, and the finance ministry used to deal with numbers like these. Now we’re seeing them at the company level. What will Anthropic’s burn be next year? Google’s?
+
+<span class="paragraph-timestamp" data-ts="51:00">51:00</span> And if you add up the hyperscalers in this race, the top companies Jonghyun showed earlier that said they would build those data centers, their combined scale approaches that of a country. It even exceeds that of many countries. We’re reaching a point where governments may have to get involved in these companies’ policies.
+
+<span class="paragraph-timestamp" data-ts="51:30">51:30</span> Even in Korea, just two companies have a growing impact on the government’s budget and tax revenue—an enormous one, assuming this boom continues. We really are entering an era of a new scale, and people’s views are completely divided.
+
+<span class="paragraph-timestamp" data-ts="51:52">51:52</span> One group believes this is possible and imagines the new economy it could bring. They think the scale of what it creates will be far greater than it is today. That’s one side. The other says, “Hey, do the math. This isn’t sustainable. It’s a bubble.” Those groups are arguing fiercely, and I think that defines the market right now.
+
+<span class="paragraph-timestamp" data-ts="52:16">52:16</span> As for me, however I look at it, I think it has a lot further to grow. Because even looking at a few examples from companies around me and my own company, people who hadn’t used it before start working with agents. They say “wow,” and their token usage really shoots up.
+
+<span class="paragraph-timestamp" data-ts="52:40">52:40</span> For some companies, that future is already here, but they probably account for less than 1%. Even without considering the time it takes to reach 90% adoption, even if we only consider 50% adoption, there’s still a long way to go.
+
+## An Opus 5.5 Video Editing Example and Surging Token Use    *52:57*
+
+<span class="paragraph-timestamp" data-ts="52:58">52:58</span> **Jonghyun Park** I feel the same way. Take the simplest example: ChatGPT. People who just use it to chat on the web probably make up the largest share of the public. When they realize, “Oh, so this is how you use AI,” and start using it that way, how many times does their token usage increase? I’ve watched people around me for about a year to see what happens. And their usage can surge within just a week or a month once something prompts them to switch how they use it.
+
+<span class="paragraph-timestamp" data-ts="53:32">53:32</span> Their token usage seems to jump ten thousandfold in a single week. Recently, with the release of Opus 5.5, as it got better at video, people who edited by hand started letting AI edit their videos. People doing that work suddenly had a reason to switch completely. Now they don’t even open a video editing app, like Adobe Premiere Pro or Final Cut Pro.
+
+<span class="paragraph-timestamp" data-ts="54:01">54:01</span> But how many tokens does editing that way use? When you’re editing hours of footage and doing a lot of work, at API prices, we use up the entire $200 subscription plan, the largest one. That comes to about 10 million won a month at API prices.
+
+<span class="paragraph-timestamp" data-ts="54:19">54:19</span> After seeing usage surge like that again and again, I talked about run-rate revenue in those terms. Revenue of around 100 trillion won could grow tenfold.
+
+## AI Slop, Extra Compute Demand, and Memory Shortages    *54:30*
+
+<span class="paragraph-timestamp" data-ts="54:30">54:30</span> **Chester Roh** And there’s something many people overlook. Look at large companies. Growing companies are constantly asking to hire more people. But think about those requests for more hires. If five people do what one person used to do, does productivity increase fivefold? Probably not. It might double. Still, the workload grows so quickly that each person’s individual power—or competence, you might say— their capability and intelligence, gets combined with the effort of coordinating everyone. It all gets aggregated. So if one person’s output is 1, five people might produce 2. With ten people, it might be 4, not 7. Even so, they keep adding people to meet the demand. That’s what successful companies do. That’s why they invest in HR and everything else.
+
+<span class="paragraph-timestamp" data-ts="55:35">55:35</span> And in the world of agents, the same thing is happening right now. We talk about how AI slop keeps piling up, don’t we?
+
+<span class="paragraph-timestamp" data-ts="55:47">55:47</span> When you take on a big project, many people, including Jonghyun Park and me, have probably experienced this: You end up with 50,000 lines of code and 50,000 lines of test code.
+
+<span class="paragraph-timestamp" data-ts="55:54">55:54</span> **Jonghyun Park** Right.
+
+<span class="paragraph-timestamp" data-ts="55:57">55:57</span> **Chester Roh** Why does that happen? As the codebase grows to 50,000 lines, I just define the goal and say, “I need a service that can do this.” Then it’s “Do it, do it, do it,” and I keep clicking Yes along the way.
+
+<span class="paragraph-timestamp" data-ts="56:10">56:10</span> Meanwhile, the model piles on specs we never wanted and adds huge amounts of testing and other things. It all grows. In the end, I get what I wanted, but when I look at what it took to get there, I think, “Of everything it made, I only needed 10, but there’s 90 worth of useless stuff piled up.”
+
+<span class="paragraph-timestamp" data-ts="56:33">56:33</span> So I try to strip it out by refactoring. But I can’t refactor it.
+
+<span class="paragraph-timestamp" data-ts="56:37">56:37</span> **Jonghyun Park** You end up building it again.
+
+<span class="paragraph-timestamp" data-ts="56:39">56:39</span> **Chester Roh** Building it from scratch is much cheaper than refactoring it. That’s the era we’re in. So why can’t you refactor it? By the time you get the result, so much crap has built up beneath it that there’s just too much to deal with.
+
+<span class="paragraph-timestamp" data-ts="56:52">56:52</span> My point is, even when AI slop piles up, if it completes a task you wanted done, the rational choice for most people is to ignore the slop, keep piling it on, and get the result. The same thing happens in most companies. In the past, highly skilled software engineers would describe banking or government projects as SI—System Integration—and say, “Sure, the work gets done, but there’s an enormous amount of slop code underneath.”
+
+<span class="paragraph-timestamp" data-ts="57:30">57:30</span> The people on those projects just need things to work. They finish the project and leave without considering the complexity or anything like that. So what happens? If a bank can still transfer money between accounts, the banking project is considered a success. As long as the money moves back and forth, that’s enough.
+
+<span class="paragraph-timestamp" data-ts="57:52">57:52</span> So in the age of agents, too, just as we keep hiring people to achieve our goals, Many people will use more compute to try to get what they want. And that will produce an enormous amount of so-called surplus compute. Compute spent on slop will increase too.
+
+<span class="paragraph-timestamp" data-ts="58:11">58:11</span> If you count all that, how many tokens from OpenAI or Anthropic actually produced useful results? Probably not even a few percent of the tokens they've sold. But this will grow. This inefficiency, the cost of coordination, will grow too. Yet the rational choice for people is to keep paying for more compute.
+
+<span class="paragraph-timestamp" data-ts="58:36">58:36</span> So the amount of compute used will increase enormously. Honestly, my view is fairly close to what Jeongkyu Shin has been saying. It isn't just GPUs that are in short supply. CPUs and memory too. Even if everything SK hynix, Samsung Electronics, and ChangXin Memory are building comes onto the market, I think there still won't be enough. That's where I stand.
+
+## The Four Resources: Chips as the Near-Term Bottleneck, Power as the Long-Term Constraint    *58:59*
+
+<span class="paragraph-timestamp" data-ts="59:03">59:03</span> **Jonghyun Park** Shall I try to sum this up? Can this scale-up continue? To explore that, I've organized a few different perspectives. Broadly, I looked at power, hardware, capital, data, and so on. Let me go through them one by one. Starting with what I know best, I don't think data will run short.
+
+<span class="paragraph-timestamp" data-ts="59:20">59:20</span> For one thing, even for pre-training, we still have an enormous amount of video data that we haven't trained on yet. Of course, video has a low information density, so it's hard to train on efficiently. I don't know how to convert that into a number we can calculate with, but I get the sense that our pre-trained models have been trained on video since the second half of this year. You can see it in how well they handle robots and video.
+
+<span class="paragraph-timestamp" data-ts="59:48">59:48</span> With RL, people will keep creating problems and solving them too. And after a little more time, if RSI becomes possible, as we discussed last week, models might create and solve problems on their own before long. So I don't think data will be the bottleneck.
+
+<span class="paragraph-timestamp" data-ts="1:00:11">1:00:11</span> As for capital, people seem to have very different views. But as Chester Roh said, if this growth trend continues and people use AI more and more, funding may seem to lag tenfold now, but it could grow tenfold too. Then capital won't hold it back.
+
+<span class="paragraph-timestamp" data-ts="1:00:29">1:00:29</span> I'm betting on that kind of growth myself, and I'm already living my life accordingly. So even if the industry earns around ₩100 trillion now while several thousand trillion won has been invested, I think revenue could eventually catch up with all of that.
+
+<span class="paragraph-timestamp" data-ts="1:00:48">1:00:48</span> Next, if this trend continues with chips and demand rises enormously, as I expect, then chips will be in short supply. You can't ramp up chip production overnight.
+
+<span class="paragraph-timestamp" data-ts="1:01:01">1:01:01</span> Even with NVIDIA, every GPU sells as soon as it's made, and prices are doubling right now. I think that will keep happening. Any chips supplied will get used. So in the short term, the chip shortage will probably be the bottleneck.
+
+<span class="paragraph-timestamp" data-ts="1:01:18">1:01:18</span> As for power, there's still electricity we can draw from elsewhere, but rapidly increasing the supply is hard. As we saw from the increases in the U.S. and China, Electricity supply can only grow a few percent a year. So in the long run, power will hold us back.
+
+<span class="paragraph-timestamp" data-ts="1:01:32">1:01:32</span> Over a three-year span, as more chips are produced, compute capacity will grow right along with them, and models will scale up to match. But over ten or twenty years, model scale will be limited by how much power we can supply. That's the thought I had while preparing this material.
+
+## Neoclouds as a Weak Link and the Prospect of Biology Breakthroughs    *1:01:54*
+
+<span class="paragraph-timestamp" data-ts="1:01:54">1:01:54</span> **Chester Roh** There's talk of Earth's power supply being insufficient, so data centers would be put in space. That's what Elon Musk has been talking about. On the chip side, there's been a lot of back and forth involving Micron, SK hynix, Samsung Electronics, Intel, and NVIDIA. Things have been shifting among them. Capital markets don't seem to see hyperscalers' data center commitments as risky right now.
+
+<span class="paragraph-timestamp" data-ts="1:02:24">1:02:24</span> They see the weak links as operators like Nebius and CoreWeave, which rely on debt to bundle GPUs, data centers, and demand and seek arbitrage margins. Those are the businesses seen as the weak links. Most of us don't really know what it would mean for the Riemann hypothesis to be solved.
+
+<span class="paragraph-timestamp" data-ts="1:02:47">1:02:47</span> Suppose Anthropic goes beyond building office tools and coding agents. It's already saying its next step is to become a pharmaceutical company. Demis Hassabis at Isomorphic sees coding as trivial and wants to solve questions like how we might live forever. That's the kind of problem he's focused on.
+
+<span class="paragraph-timestamp" data-ts="1:03:15">1:03:15</span> Now imagine remarkable results coming out of that, even solving every problem within a cell. That could happen. What's happening in biology now feels just like 2015 or 2016, when we were using convolutional neural networks and supervised learning, and ResNet and VGG were emerging. That's exactly what it feels like.
+
+<span class="paragraph-timestamp" data-ts="1:03:36">1:03:36</span> With supervised datasets, we're seeing what trained models can do. That's the stage we're at. If even one remarkable result comes out of that, we'll be back in an endless cycle of pouring in resources.
+
+<span class="paragraph-timestamp" data-ts="1:03:54">1:03:54</span> Then all those so-called pessimists saying, “This won't make money”— that whole dynamic will end. I think that's very likely.
+
+<span class="paragraph-timestamp" data-ts="1:04:02">1:04:02</span> **Jonghyun Park** I think so too.
+
+<span class="paragraph-timestamp" data-ts="1:04:11">1:04:11</span> **Chester Roh** I suppose that's why we're doing this. These were just thought experiments, and we tried to organize them today. Jonghyun Park provided the numbers and perspectives, and I added some context to flesh out today's discussion. So we'll conclude that we're still optimistic, and wrap up here for today.
+
+<span class="paragraph-timestamp" data-ts="1:04:31">1:04:31</span> **Jonghyun Park** Thanks for your hard work.
+
+<span class="paragraph-timestamp" data-ts="1:04:32">1:04:32</span> **Chester Roh** Thank you.
+
+<span class="paragraph-timestamp" data-ts="1:04:33">1:04:33</span> **Jonghyun Park** Sounds good.
