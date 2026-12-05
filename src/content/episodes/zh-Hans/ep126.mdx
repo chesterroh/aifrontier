@@ -1,0 +1,596 @@
+---
+episodeNumber: 126
+title: "如果 RSA 被攻破？密码破解传闻、困惑度与前沿 AI 发展放缓"
+description: "传闻前沿实验室可能已破解RSA，这一周市场为之动荡。卢正石通俗讲解对称密钥、公钥、RSA 2048与椭圆曲线密码学。随后我们讨论Jakub Pachocki的困惑度图表、Jared Kaplan与Dario Amodei关于放缓发展步调的讨论、预测与压缩的关系，以及矩阵乘法指数2.25的证明，并分享2026年末略显疲惫的感想。"
+publishedAt: 2026-12-05
+duration: "1:09:37"
+youtubeId: "REPLACE_ME"
+thumbnail: "https://i.ytimg.com/vi/REPLACE_ME/maxresdefault.jpg"
+hosts:
+  - 卢正石
+  - 崔胜准
+chapters:
+  - time: "0:00"
+    title: "2026 年 12 月首次录制与密码破解传闻"
+  - time: "2:08"
+    title: "回望 Opus 4.5 发布后一年的个人成长"
+  - time: "4:53"
+    title: "AI 取代人类独有智力能力的本质"
+  - time: "7:35"
+    title: "被推向更高抽象层的人类与逐渐变淡的乐趣"
+  - time: "10:10"
+    title: "从安全业务经验看建立在计算复杂度之上的密码体系"
+  - time: "13:06"
+    title: "用数字 7 理解对称密钥加密与密钥泄露风险"
+  - time: "15:20"
+    title: "用钥匙和锁比喻公钥密码"
+  - time: "17:00"
+    title: "依赖质因数分解难题的 RSA 2048"
+  - time: "22:17"
+    title: "椭圆曲线密码学与量子计算机的 Shor 算法"
+  - time: "25:31"
+    title: "数字签名与 TLS、SSH 的密钥交换结构"
+  - time: "28:13"
+    title: "RSA 2048 破解传闻与动荡的加密货币市场"
+  - time: "31:17"
+    title: "Satoshi 钱包转移传闻与 Bitcoin 安全疑虑"
+  - time: "33:27"
+    title: "Jakub Pachocki 的《困惑度与智能》"
+  - time: "35:30"
+    title: "随困惑度下降而涌现的模型能力"
+  - time: "37:53"
+    title: "持续下降的预训练损失与 GPT-4 计算量估算"
+  - time: "40:43"
+    title: "Dario Amodei 与 Jared Kaplan 关于放缓前沿 AI 发展步调的提议"
+  - time: "42:47"
+    title: "算法创新不断累积的 Compute Multiplier"
+  - time: "44:37"
+    title: "从 ECI 看超越预训练损失的模型能力"
+  - time: "46:46"
+    title: "放缓发展步调讨论背后的商业压力与 OpenAI 收入停滞"
+  - time: "50:22"
+    title: "泡沫与革命之间不断贬值的人类资产组合"
+  - time: "54:19"
+    title: "困惑度的下限与预测、压缩的关系"
+  - time: "57:30"
+    title: "矩阵乘法指数 2.25 的上下界证明"
+  - time: "61:32"
+    title: "从 Opus 5.6 热潮与 Codevember 看创作的变化"
+  - time: "63:11"
+    title: "编程之后运用 AI 的新范式"
+  - time: "64:40"
+    title: "能够与无法进行回声定位的领域之间的差距"
+  - time: "66:30"
+    title: "无休止试验中的疲惫与迷失感"
+  - time: "67:51"
+    title: "AI 在各领域的应用与不断增长的 token 需求"
+lang: "zh-Hans"
+alternateSlug: null
+series: "main"
+---
+
+## 2026 年 12 月首次录制与密码破解传闻    *0:00*
+
+<span class="paragraph-timestamp" data-ts="00:00">00:00</span> **卢正石** 今天录制节目，是2026年12月5日，星期六早上。这是2026年12月的首次录制。我原本就觉得2026年会发生很多事，到了夏天之后，新模型发布的周期缩短到了这种程度，性能也不断提升。再加上强化学习的RL environment越来越多，数据集也不断增加，看着每推出一个模型，能力就像新增功能一样一项项增长，我曾觉得有些可怕。到了下半年，
+
+<span class="paragraph-timestamp" data-ts="00:38">00:38</span> AI在数学领域，真的有点像是快要攻克难题了。我不知道这样说是否合适，从纳维—斯托克斯到黎曼猜想都有进展。最近还有一家前沿实验室似乎破解了现有加密算法的传言。当然，现在没人知道传言究竟是怎么回事。
+
+<span class="paragraph-timestamp" data-ts="00:59">00:59</span> 但Cloudflare的负责人反应有些夸张，Elon Musk也多少表示了认同。随后市场上各种说法纷纷出现，现在加密货币市场跌得很厉害。当然，AI相关股票也在下跌，所以也可以说，这是财务方面的资金供需造成的。但市场对这条消息确实反应非常强烈。
+
+<span class="paragraph-timestamp" data-ts="01:31">01:31</span> 也就是说，虽然目前可以说是安全的，但接下来胜准今天也会谈到：某种降低计算复杂度的算法突破，似乎正在由所谓的超级智能实现。我觉得市场或许正在判断，加密算法确实有被破解的风险。
+
+<span class="paragraph-timestamp" data-ts="01:50">01:50</span> 所以今天我们也会稍微聊聊这些事。2026年已经快要结束了。到了年底，不管AI发展得多快，我们也有必须处理的人间事务，会忙起来。胜准，回顾2026年，您有什么感想？
+
+
+## 回望 Opus 4.5 发布后一年的个人成长    *2:08*
+
+<span class="paragraph-timestamp" data-ts="02:11">02:11</span> **崔胜准** 说起2025年12月初，那时我们办了逃亡者联盟聚会。那已经是一年前的事了。当时促成聚会的契机，也是Jakub说的一番话。一年前那时的模型是Opus 4.5。我记得今年春天和Hashed的负责人聊天时，他说去年11月接触Opus 4.5后，就开始全力冲刺了。
+
+<span class="paragraph-timestamp" data-ts="02:36">02:36</span> **卢正石** 那时Claude Code也正火起来。
+
+<span class="paragraph-timestamp" data-ts="02:44">02:44</span> **崔胜准** 所以这一切发展得太快了。我在这里写下的这些感想，是个人感受：今年我学到了什么，成长了多少？到了年底，我一直在思考这个问题。模型的能力增长得惊人，可我个人成长了多少？我正在回头审视这件事。感觉脑子都快废了。虽然确实做了很多事。
+
+<span class="paragraph-timestamp" data-ts="03:03">03:03</span> **卢正石** 是啊。前沿模型带着人类一路狂奔，简直全靠它们带飞。一开始，对我们这些从事编程或软件业务的人来说，它是非常强大的生产工具。模型把那些东西都做出来后，起初人人都成了超人。
+
+<span class="paragraph-timestamp" data-ts="03:25">03:25</span> 可一旦人人都是超人，超人就成了常态，这种能力也就不再稀缺了。编程效率高、擅长使用工具、会做东西，如今都成了人人可以拥有的能力。
+
+<span class="paragraph-timestamp" data-ts="03:40">03:40</span> 于是人们开始追求更高一层的能力。可每当想要什么、刚掌握一项能力，前沿模型就像在说：“不用，这些我们来做。对，那些也交给我们。”感觉它们不断接过人类的工作。
+
+<span class="paragraph-timestamp" data-ts="03:58">03:58</span> **崔胜准** 所以我在后半部分也准备了些关于创作的话题，算是附录。最近参加黑客松或工作坊时，我发现自己不知不觉会这么说：“我是让它做的。”我现在会特意区分“我做的”和“我让它做的”，说话时都会这样讲。
+
+<span class="paragraph-timestamp" data-ts="04:18">04:18</span> 还有今年年初怎么试都做不成的事，不管用harness还是试其他办法，都做不成，现在却能做到了。我就想：这是我的能力吗？还是模型能力提升了，时机到了，问题自然就解决了？我更多地觉得是后者。
+
+<span class="paragraph-timestamp" data-ts="04:33">04:33</span> 归根结底，虽然是我让模型做，它才做了，但能做成，靠的是模型能力的提升。这些令人头疼的念头，甚至让我有些消沉。我有这样的感受，但还没理清楚。
+
+<span class="paragraph-timestamp" data-ts="04:47">04:47</span> 打算年底再好好想想。如果年底发布的东西少一点的话。
+
+
+## AI 取代人类独有智力能力的本质    *4:53*
+
+<span class="paragraph-timestamp" data-ts="04:56">04:56</span> **卢正石** 是啊，确实。我想，或许是因为AI本身的特性与我们迄今经历过的技术变革有些不同。从机械革命，到工业革命时期的蒸汽机，再到一路发展至今的我们现在使用的各类机器，它们都没有取代我们。虽然它们一直在取代人类的劳动，却没有取代人类特有的智力、自我意识和存在的意义这些东西。可AI在短短四五年里，把我们以为“只有人类才能做”的事一一攻破了。
+
+<span class="paragraph-timestamp" data-ts="05:33">05:33</span> 想想ChatGPT刚出现的时候吧。当时主流的说法是：“这个你们做不到，那个你们也做不到。”如今这些话都显得站不住脚了。假如受这些变化影响的人占全人类的80%左右，社会上大概就会形成“那是你们自己做得不对”的论调。而没有受到影响的那20%，大概会对其余80%的人说：“是你们不够努力。”
+
+<span class="paragraph-timestamp" data-ts="06:03">06:03</span> 但现在，几乎所有人拥有的那些智力能力，AI都具备了。我们曾因聪明、学识渊博、有能力而受到称赞，如今这些能力都被夺走了。当然，说“被夺走”也挺危险的，但这样的世界来得太快了。
+
+<span class="paragraph-timestamp" data-ts="06:23">06:23</span> 以前胜准也会想：“这种事能做到吗？”我从旁观者的角度看，也一直看着胜准做事，心想：“这能做成吗？”过去，他带着“能做到吗”的疑问去尝试新东西，写代码、展示成果，那本身就是一种能力。现在，胜准把想象过的东西都做出来给大家看了。
+
+<span class="paragraph-timestamp" data-ts="06:48">06:48</span> 以前，光是做出一个3D模型，再把模型拼接起来，胜准还说过：“这行好像做不到。”可没过多久，胜准又说：“这些现在都能做到了。”那也已经是很久以前的事了。
+
+<span class="paragraph-timestamp" data-ts="07:05">07:05</span> **崔胜准** 是啊。不过我苦恼的是这个。拿模型来做事，我倒不怎么担心，也没什么问题。是我练出来的本领没了。就像刚才说的：“脑子都锈了，什么也没记住。”我明明感觉自己学了很多，但似乎只是装作学会了。脑子里什么都没留下。对话记录之类的倒是多得惊人。但我真的充分理解了那些概念，练到能自己讲清楚了吗？从这个角度看，很多东西都被跳过、遗漏了。这就是我今年年末的感受。
+
+
+## 被推向更高抽象层的人类与逐渐变淡的乐趣    *7:35*
+
+<span class="paragraph-timestamp" data-ts="07:38">07:38</span> **卢正石** 不过，胜准这么说也可能是谦虚。这段时间积累下来的许多决策框架，以及看问题角度的变化，或许才是留下来的价值。我觉得也可以这么看。
+
+<span class="paragraph-timestamp" data-ts="07:49">07:49</span> 所以，如果让我安慰一下胜准，也安慰一下自己，即使我们不愿意，也有个词叫抽象层（abstraction layer）嘛。我们不断被迫进入更高的抽象层。就像从C语言被推到Perl，再被推到Ruby、Python一样，我们所处的抽象层也在不断提高。以前做的那些工程工作，或是处理具体事务，就连在这些事情上，我们也都被推向最高的抽象层次，所以我觉得才会出现这种现象。
+
+<span class="paragraph-timestamp" data-ts="08:27">08:27</span> 因此，层级越往上，在公司里也是一样，越要全面了解下层的情况，并在出现新情况时整合信息，迅速作出决策，或形成判断。这种能力在层级越高时就越重要。从这个角度看，胜准接触到新信息时，判断“这件事很重要，还是不重要”，以及它意味着什么、该如何解读的能力，已经提高了很多，不是吗？
+
+<span class="paragraph-timestamp" data-ts="08:59">08:59</span> 那我觉得，这不就是仍然保有的价值吗？
+
+<span class="paragraph-timestamp" data-ts="09:07">09:07</span> **崔胜准** 这多少给了我一点安慰，但我最近觉得，在那么高的抽象层次上处理重要的事、作出选择，比如写些提示词，做出很棒的成果，起初还挺有意思，现在却觉得乐趣淡了一些。写代码本身肯定也曾有乐趣，也许是因为现在处于转型期，我自己也有些迷茫，但做出很多东西这件事，最近对我来说没那么有意思了。
+
+<span class="paragraph-timestamp" data-ts="09:36">09:36</span> **卢正石** 这大概也是收益递减吧。能做的东西越来越多，而且做得太好，原本那种所谓的新奇感，还有自己赋予新鲜事物的价值，都降低了，乐趣也就随之减少。不过，更高层次的乐趣也在出现，不是吗？
+
+<span class="paragraph-timestamp" data-ts="09:56">09:56</span> **崔胜准** 是有，但眼下我还是很迷茫，我想应该不只我一个人这样。
+
+<span class="paragraph-timestamp" data-ts="09:59">09:59</span> **卢正石** 我也一样。
+
+<span class="paragraph-timestamp" data-ts="10:04">10:04</span> **崔胜准** 年末正好可以回顾一下这些事，今天就先当作预告，简单介绍一下，然后再慢慢聊。这件事正石似乎关注得挺多。
+
+
+## 从安全业务经验看建立在计算复杂度之上的密码体系    *10:10*
+
+<span class="paragraph-timestamp" data-ts="10:13">10:13</span> **卢正石** 毕竟我二十多岁时做过网络安全业务，对密码体系和证书如何运作，还有RSA算法和椭圆曲线算法是如何运作的，虽然那时学的东西现在记不太清了，但毕竟有过一些研究，所以会觉得：“这些东西也将受到威胁啊。”就是这种感觉。当时我还觉得：“哇，这些数学家真聪明。”密码体系竟然建立在这样的计算复杂度之上，这确实很有魅力。
+
+<span class="paragraph-timestamp" data-ts="10:55">10:55</span> 可是，曾以为永远解不开的黎曼猜想，像黎曼猜想、P=NP这样的问题，从某种角度看，都涉及无限的空间。也就是如何概括无限，并用它来做些什么。
+
+<span class="paragraph-timestamp" data-ts="11:14">11:14</span> 比如质数，就是2、3、5、7、11、13、17这样的数。只能被1和自身整除的数。小时候在学校里，只学到“质数，prime number”，然后就这么带过去了。后来才知道，密码体系之类的东西竟然建立在质数之上，当时我很震惊。
+
+<span class="paragraph-timestamp" data-ts="11:31">11:31</span> 现在看到连黎曼猜想都解开了，我感觉人们对“AI的能力似乎达到了超级智能级别”这件事，逐渐有了一些共识。所以，我不认为RSA 2048位或ECDSA 256位之类的体系现在已经被彻底破解了。说实话，毕竟计算极其复杂。
+
+<span class="paragraph-timestamp" data-ts="12:07">12:07</span> 但我觉得：“这恐怕只是时间问题。”而且所谓的“时间问题”，也许不需要量子计算等方法，单从算法上就可能找到破解之道。我有这种感觉。
+
+<span class="paragraph-timestamp" data-ts="12:18">12:18</span> 所以，当人们谈起RSA和椭圆曲线算法时，要一下子理解这些概念，其实非常难。我们一说到密码，想到的就是口令，只知道输入ID和密码，就能解开什么东西。我们在银行转账，或者通过 SSH连接自己在 Amazon 上的云服务器，查看加密邮件，或者购买 Ethereum 或 Bitcoin 时，这些过程背后到底发生了哪些数学运算，我们几乎都不了解，对吧？
+
+<span class="paragraph-timestamp" data-ts="12:55">12:55</span> **崔胜准** 我也不太了解。
+
+<span class="paragraph-timestamp" data-ts="13:00">13:00</span> **卢正石** 我以前知道的 RSA 和椭圆曲线算法的公式也全忘了。不过，说说最基本的直观理解，我们加密时，大体上有两种方法。对称加密和非对称加密。为什么会有这两种方法？想想其实很简单。
+
+
+## 用数字 7 理解对称密钥加密与密钥泄露风险    *13:06*
+
+<span class="paragraph-timestamp" data-ts="13:29">13:29</span> **卢正石** 比如，胜准和我拿数字 7，约定：“就用它当共同的密钥吧。”以后我们写“Hello, world”或“你好”时，就加三次 7，再乘三次、除三次，把得到的数字发给对方。这样，只有胜准和我知道数字 7，其他人不知道，对吧？所以，其他人即使截获胜准和我之间的邮件，知道内容经过了某种处理，也得知道数字 7，才能把整个过程完全逆转。这就是对称密钥加密。通信双方使用相同的密钥，也使用相同的算法。这种方法速度快。
+
+<span class="paragraph-timestamp" data-ts="14:18">14:18</span> 但仔细想想，这种方法有什么缺点呢？胜准和我相隔两地，一开始总得通过某种方式交换数字 7，对吧？可交换数字 7 时，如果有人窃听电话，或者有人坐在旁边，又或者有人在中途嗅探邮件数据包，就会知道这个数字密钥。密钥一旦泄露，我们之间的通信就全暴露了，对吧？
+
+<span class="paragraph-timestamp" data-ts="14:43">14:43</span> **崔胜准** 这是第二次世界大战时期的故事了。还有 Enigma。
+
+<span class="paragraph-timestamp" data-ts="14:54">14:54</span> **卢正石** 当时的密码体系主要围绕用什么作为密钥，以及拿到密钥后该怎样设计加密算法，在这些问题上不断摸索。这就是对称加密时代的加密方式。这种方式的一个缺点是，一旦有人在中途得知密钥，就可能通过推测算法破解加密内容，而且只需很少的运算量。
+
+<span class="paragraph-timestamp" data-ts="15:13">15:13</span> 第二个缺点是，双方交换密钥时存在泄露的风险。这就是它的缺点。
+
+
+## 用钥匙和锁比喻公钥密码    *15:20*
+
+<span class="paragraph-timestamp" data-ts="15:28">15:28</span> **卢正石** 后来，公钥加密解决了这个问题：它使用公钥和私钥两把密钥，私钥只由自己保管，公钥则交给别人。
+
+<span class="paragraph-timestamp" data-ts="15:32">15:32</span> **崔胜准** 韩国的公认认证书就是这个吧。
+
+<span class="paragraph-timestamp" data-ts="15:37">15:37</span> **卢正石** 没错。这就是非对称加密，RSA 正是按这种方式运作的。利用同样的算法，可以加密原始内容，也可以声明“这份内容确实是我创作的”，并用相同的结构完成签名。
+
+<span class="paragraph-timestamp" data-ts="15:56">15:56</span> 公钥和私钥的概念有点像锁和钥匙。于是我们会好奇，这究竟依赖什么数学性质？
+
+<span class="paragraph-timestamp" data-ts="16:13">16:13</span> 从概念上说，我制作一把锁和一把钥匙。钥匙是只有我持有的 private key，锁是发给别人的 public key。我把自己的 public key 发给外面的人后，别人想给我发东西时，可以说：“只有你能看。这只能让正石看，不能让胜准看。”那么，对方用的就不是胜准的锁，用卢正石发出的锁把内容锁起来，再发给我。胜准即使碰巧收到了，没有钥匙，也打不开；而有钥匙的我就能打开。整个结构就是这样。
+
+<span class="paragraph-timestamp" data-ts="16:51">16:51</span> 有意思的是，这套机制是怎么造出来的。仔细想想，RSA 算法用的公式其实很简单。比如，一个由两个质数相乘得到的数，我们把它叫作 n。如果把这两个质因数叫作 p 和 q，那么 p 乘以 q 就得到 n。
+
+
+## 依赖质因数分解难题的 RSA 2048    *17:00*
+
+<span class="paragraph-timestamp" data-ts="17:16">17:16</span> **卢正石** 如果 n 很小，比如把 13 和 19 相乘，得到的就是一个三位数，对吧？对这个三位数做质因数分解，用现有的计算机算法很容易。我们上学时学过的质因数分解算法，就是从 1 一直试除到那个数；如果找不到余数为 0 的数，它就是质因数了，对吧？就是这样计算的。但如果质因数大得惊人，大约有 2 的 1,024 次方那么大，换算成十进制，约是一个 300 位的整数。
+
+<span class="paragraph-timestamp" data-ts="17:55">17:55</span> 要对这个数做质因数分解，就非常难了。虽然已有算法可以判断它是不是质因数，但这件事很难。而把两个 1,024 比特的数相乘，就会得到一个约 2,048 比特的很长的整数。
+
+<span class="paragraph-timestamp" data-ts="18:14">18:14</span> 数学家把质数的这个特性用非常巧妙的方式做了一番变换。这叫费马小定理，也叫欧拉定理，不过时间太久，我也忘了。当有一个数 a 和一个质因数 p 时，计算 a 的 p−1 次方，再用 p 去除所得的值，余数一定是 1。
+
+<span class="paragraph-timestamp" data-ts="18:45">18:45</span> 所以 RSA 加密体系就建立在这个原理之上。所以最初设计 RSA 算法时，是怎么做的呢？接下来我只讲个大概。先选取两个非常大的数，叫作 p 和 q，再相乘得到 n。
+
+<span class="paragraph-timestamp" data-ts="18:59">18:59</span> 有了 p 和 q 之后，就用到所谓的欧拉函数：把 p−1 和 q−1 相乘，得到一个叫 φ 的数。然后再做一些处理，得到一个叫 e 的数，接着再做几步取模运算。因为计算 a 的 p−1 次方时，除以 p 的余数一定是 1，所以 φ 加 1 得到的数，再除以 n 时，一定能被整除。
+
+<span class="paragraph-timestamp" data-ts="19:40">19:40</span> 于是利用这个性质，从中求出一把私钥。看要取多少次方才能回到原来的 φ，然后求出这个数。这个数就用作秘密密钥，也就是私钥。
+
+<span class="paragraph-timestamp" data-ts="19:57">19:57</span> 接着向外公布 p 和 q相乘得到的数 n。所以在这种加密算法里，如果能对 n 做质因数分解，算出 p 和 q，私钥就能直接求出来。
+
+<span class="paragraph-timestamp" data-ts="20:10">20:10</span> 通过简单的除法和取模运算，以及这个小定理的性质，构建出了这套加密和解密算法。它的安全性只依赖于 p 和 q足够大。如果 p 和 q 各是 1,024 比特，两者相乘就得到一个 2,048 比特的大整数 n，这就是发给别人的公钥。
+
+<span class="paragraph-timestamp" data-ts="20:31">20:31</span> 相当于告诉别人：“p 和 q 相乘得到的 n 是这个。”然后还有一个在取模运算中作为基数的 e，那个是固定的。好像是65,537。大家都直接用这个六万多的质数。用上它之后，只有持有私钥的人才能解开，从而实现加密和解密。这就是RSA算法。
+
+<span class="paragraph-timestamp" data-ts="20:56">20:56</span> **崔胜准** RSA 2048说的就是这个吗？
+
+<span class="paragraph-timestamp" data-ts="20:58">20:58</span> **卢正石** 对。n是一个2,048比特的数。p和q则各是1,024比特。把2,048比特换算成十进制位数，大概是600到700位。是个大得惊人的数字。即使用现代计算机，采用最新的质因数分解算法，分解这个数也要花非常长的时间。所以这种算法认为私钥是安全的。
+
+<span class="paragraph-timestamp" data-ts="21:24">21:24</span> **崔胜准** RSA是三个人的名字吗？
+
+<span class="paragraph-timestamp" data-ts="21:28">21:28</span> **卢正石** 大概是吧。这个算法是20世纪70年代开发的，我第一次看到时，脑子都懵了。
+
+<span class="paragraph-timestamp" data-ts="21:34">21:34</span> **崔胜准** 我记得它不是术语的缩写，而是人名。
+
+<span class="paragraph-timestamp" data-ts="21:41">21:41</span> **卢正石** 对。所以它起初只用于国家级的高级加密领域。后来，在我上大学的90年代，有位叫Phil Zimmermann的人做出了名为PGP的开源实现，并以GNU许可证发布。于是RSA算法迅速传播开来，加密系统之类的东西也逐渐普及起来。我记得是这样。所以这个算法具有这样的特点：验证答案容易，但算出答案很难，也就是P-NP的特点。
+
+
+## 椭圆曲线密码学与量子计算机的 Shor 算法    *22:17*
+
+<span class="paragraph-timestamp" data-ts="22:17">22:17</span> **卢正石** 椭圆曲线算法利用的不是质因数的性质，而是这样一条曲线。有一条满足y² = x³ + ax + b的曲线。画出来会得到一条关于x轴对称的奇特曲线。因为等式左边是y²，所以图形关于x轴对称。然后取这条曲线上的点，起始点也基本是固定的。从这些点出发，时间太久，我也忘了具体过程，再移到后面的点。
+
+<span class="paragraph-timestamp" data-ts="23:00">23:00</span> 比如把起点叫作G，移到第二个点2G时，这个点就在同一条竖线上，取关于x轴对称的那个点。然后从那里，把原来的点G和2G所在的位置连成曲线，取形成的交点，把它标为第三个点，再把第三个点映射到x轴的对称位置，就这样重复。也就是说，重复了多少次，计算的人很容易知道，但对外部观察的人来说，很难判断眼前这是第几个点。这种算法就是利用这一机制构建的。
+
+<span class="paragraph-timestamp" data-ts="23:35">23:35</span> 因为这种方法利用几何性质，计算复杂度比RSA低得多。所以这种算法似乎只要只要大约250位长，就能获得足够的加密强度。
+
+<span class="paragraph-timestamp" data-ts="23:57">23:57</span> 所以这个加密算法，long story short，在数学上绝不是完全安全的。破解它需要很长时间，用现代计算机也要耗费太久，因此它在一定时期内是安全的。
+
+<span class="paragraph-timestamp" data-ts="24:18">24:18</span> 比如RSA算法最初使用512比特的密钥，但这种长度的密钥在90年代就被破解了。所以密钥长度一直在增加。现在普遍使用的是2,048比特。接下来，RSA 2048也有风险，因此建议把密钥长度增加一倍，把RSA密钥长度提高到4096位。把需要做质因数分解的数变得大得多，这就是建议的做法。
+
+<span class="paragraph-timestamp" data-ts="24:44">24:44</span> **崔胜准** 那4096就算后量子密码了吗？那倒不是。
+
+<span class="paragraph-timestamp" data-ts="24:52">24:52</span> **卢正石** 不是的。密钥数量增加，并不代表它就能抵御量子计算机。这方面我也不太了解。有个叫Shor的算法。一位叫Shor的人指出，量子计算机和我们熟悉的数字计算机运作方式有些不同，对吧？它用的是量子比特。不像我们的计算机那样用比特运算。他证明，用这种方式，Shor算法可以破解某些加密方法。所以一旦量子计算机实现商用，量子比特达到一定数量，就能攻破它。
+
+<span class="paragraph-timestamp" data-ts="25:24">25:24</span> 所以我刚才对加密算法的概念做了个简单的说明。签名和内容加密又不一样。加密是指胜准给我发送内容时，把内容加密，让其他人看不到，然后把加密的内容发给我，我再用私钥解开查看。
+
+
+## 数字签名与 TLS、SSH 的密钥交换结构    *25:31*
+
+<span class="paragraph-timestamp" data-ts="25:50">25:50</span> **卢正石** 我们在银行业务之类的场景里，也经常说到“签名”，对吧？这个有点不一样。我创建内容时，比如算出一个哈希值，就用我的私钥对这个哈希值进行运算，再把结果附在内容中一起发送，相当于校验和。对接收方来说，可以用发送方公开的公钥。对那个哈希值签名后得到的值，就叫签名值。用签名值和公钥进行验证，如果结果吻合，就能确认：“啊，这确实是这个人发来的内容。”这套系统就是为所谓的防抵赖而设计的。
+
+<span class="paragraph-timestamp" data-ts="26:32">26:32</span> 所以，现在广泛使用的加密网络流量的TLS，还有我们通过SSH加密向云端发送数据的方式，流程是这样的：一开始，服务器和我各自都有公钥和私钥。在这种状态下，双方交换public key之后，后续流程才开始。
+
+<span class="paragraph-timestamp" data-ts="26:57">26:57</span> 交换public key之后，双方再交换密钥。双方交换密钥，并确认交换的密钥确实来自对方，且中途无人介入伪造内容；这些都通过签名来相互验证。
+
+<span class="paragraph-timestamp" data-ts="27:18">27:18</span> 验证完成后，接下来还有一种叫Diffie-Hellman的算法。时间久了，我也忘了细节。总之，经过这一步，双方就能各自生成前面说的对称密钥。这样一来，双方就相当于以中间人绝对无法得知的方式交换了对称密钥。从这时起，就开始用对称密钥加密通信。数据来回传输时，并不是每次都拿public key和
+
+<span class="paragraph-timestamp" data-ts="27:49">27:49</span> private key来处理：比如我用对方的public key来encrypt，发出一条命令，对方再用自己的私钥解开。实际上并不是这么运作的。
+
+<span class="paragraph-timestamp" data-ts="28:04">28:04</span> **崔胜准** 也就是说，一开始那道难关被攻破，后面就相对容易了，是这个意思吧。
+
+<span class="paragraph-timestamp" data-ts="28:11">28:11</span> **卢正石** 对，没错。回到正题，加密算法大致就是这样使用的。前两天传出的消息是：“前沿实验室似乎破解了RSA 2048。”外面流传起了这样的传闻。“不是说量子计算机出现之前，这都安全吗？”以前人们大概会说“少扯了”，可如今连Riemann都能被解开，既然有这种能力，大家就会觉得“或许真有内情”，认真对待。如果这真是算法上的进展，就像过去512位的加密被破解一样，人们会想：“那更高的2048位，会不会也出现另一种算法突破，从而被破解呢？”
+
+
+## RSA 2048 破解传闻与动荡的加密货币市场    *28:13*
+
+<span class="paragraph-timestamp" data-ts="28:56">28:56</span> **卢正石** 再说椭圆曲线算法，比如ECDSA、Ed25519，我们向GitHub上传密钥时就会用到。在SSH中运行ssh-keygen生成的Ed25519，指的正是这种椭圆曲线算法。它用的是几何算法，因此更有可能出现不同于RSA的算法来攻破它。
+
+<span class="paragraph-timestamp" data-ts="29:26">29:26</span> 综合这些情况来看，Ethereum和Bitcoin现在都是通过public network记录交易账本的系统。在记录交易账本时，它们用椭圆曲线算法来认证参与者。所以一旦创建一笔transaction，那个人的public key就会公开，并记录在链上。而超级智能有可能找到一种方法，能够从public key推算出私钥。这是目前比较准确的判断。但要问它究竟有没有被破解，我也答不上来。也有可能还没被破解。不过，按照我们原先对计算复杂度的认识，也可能已经出现了另一条破解路径。所以各大科技公司，甚至NSA都出面发布建议，或许就是因为这个。
+
+<span class="paragraph-timestamp" data-ts="30:34">30:34</span> 所以在加密货币市场，一方认为人们只是听信传言、盲目跟风；另一方则认为：“前沿实验室肯定掌握了什么。”双方就此展开了争论。这件事刚发生时，我记得Bitcoin的价格是7600万韩元，传言一出，就猛跌到了7000万韩元。当时双方争论得很激烈。交易量暴增，市场一片忙乱。我当时想：“这只是传言，价格会反弹。”可过了一天，价格又跌了，如今只剩6000多万韩元。几乎回到了五年前的价格。
+
+
+## Satoshi 钱包转移传闻与 Bitcoin 安全疑虑    *31:17*
+
+<span class="paragraph-timestamp" data-ts="31:19">31:19</span> **卢正石** 还有一件事，也只是传言。至今仍未得到证实：在Bitcoin出名以前，也就是人们所说的Satoshi时代，Satoshi公开过一些持有约占Bitcoin总量5%的钱包地址。Satoshi最初创建交易时，这些地址的公钥就已经公开了。可Twitter上有些人声称，那些十几年没动过的钱包里的Bitcoin如今正在转移。他们说某个钱包转出了多少Bitcoin，大家便纷纷转发。我没办法确认那些钱包是否真是Satoshi的钱包，所以也不能说这就是确凿证据。但有人怀疑：“难道有人凭那些公钥，用某种办法解出了私钥？所以有人在转移那些Bitcoin，还在大举抛售？”市场上确实有这种疑虑。
+
+<span class="paragraph-timestamp" data-ts="32:18">32:18</span> **崔胜准** 真复杂。
+
+<span class="paragraph-timestamp" data-ts="32:20">32:20</span> **卢正石** 是，很复杂。作为一个吃了AGI pill的人，我觉得，连Riemann问题都能解开的这个模型，在这里取得某种进展的可能性并非没有。我认为这个可能性还不低，所以听到消息后，也暂时减少了加密货币仓位，但接下来会怎样，我也不知道。还得再观察一下。
+
+<span class="paragraph-timestamp" data-ts="32:43">32:43</span> **崔胜准** 不过，这让我有种似曾相识的感觉。最近数据中心、GPU之类的也像是因为市场提前反应而下跌，现在似乎也是恐慌情绪升温，提前反映在价格上，让市场有些震荡。
+
+<span class="paragraph-timestamp" data-ts="32:59">32:59</span> **卢正石** 对。现在看不出什么趋势。市值几千万亿韩元的公司，一天涨5%，第二天跌5%，再过一天涨6%，接着又跌6%——现在就是这样的行情。所以波动非常剧烈。真不知道后人会如何记住这个时代。
+
+<span class="paragraph-timestamp" data-ts="33:20">33:20</span> **崔胜准** 我们曾有一期的标题是“前路难料”，现在看来，还是不知道接下来会怎样。
+
+<span class="paragraph-timestamp" data-ts="33:23">33:23</span> **卢正石** 接下来还有话题。胜准，请继续。
+
+
+## Jakub Pachocki 的《困惑度与智能》    *33:27*
+
+<span class="paragraph-timestamp" data-ts="33:27">33:27</span> **崔胜准** 这部分我也没有完全弄懂。不过，我可以讲一件与正石今天前面解释的内容有关的事。我看了一下时间线，发现我们之前跳过了这件事。大约11月23日，Jakub Pachocki发表了《Perplexity and Intelligence》一文。
+
+<span class="paragraph-timestamp" data-ts="33:51">33:51</span> 他在文中提出了一项建议。除了这项建议，让人惊讶的还有：“这种数字竟然会公开？”因此也有人认为，这提高了透明度。到了11月底，似乎陆续有人分享内部情况目前的变化趋势，以及他们眼中呈现出的景象。当时给我这样的感觉。
+
+<span class="paragraph-timestamp" data-ts="34:13">34:13</span> 看这张图，横轴是时间，从2022年到2026年。纵轴是对数困惑度，范围从0.7到1.05。话说，perplexity一般怎么翻译？
+
+<span class="paragraph-timestamp" data-ts="34:26">34:26</span> **卢正石** 一般就说perplexity。
+
+<span class="paragraph-timestamp" data-ts="34:32">34:32</span> **崔胜准** 就是对损失值取指数，对吧？大概就是e的损失值次方。这里的损失值，是预测下一个token时的交叉熵损失。总之，得到损失值后，再对它取指数，得到的指标就是perplexity。模型预测下一个token时，可能有很多种选择嘛。它能多准确地选中正确的那个——可以粗略地这么理解吧？
+
+<span class="paragraph-timestamp" data-ts="35:00">35:00</span> **卢正石** 模型通常会不断解码，预测下一个token。选择下一个token时，通常相当于在多少个词中作选择，就可以用perplexity来表示。比如，通常是在四个词中选。如果是在三个词中选，就意味着它对下一步的预测更有把握。perplexity越低，就表示模型学得越充分、越聪明，也表示它在pre-training过程中取得的损失值越低。可以这样理解。
+
+
+## 随困惑度下降而涌现的模型能力    *35:30*
+
+<span class="paragraph-timestamp" data-ts="35:30">35:30</span> **崔胜准** Jakub现在提出这个指标，是想以此为依据，率先提出：我们是不是应该调节前沿AI的发展速度？这就是他主动提出的建议。
+
+<span class="paragraph-timestamp" data-ts="35:43">35:43</span> 再看时间，GPT-3.5大概是在2022年12月1日，或者11月30日，差不多那时候吧。当时这里的数值略低于1。
+
+<span class="paragraph-timestamp" data-ts="35:57">35:57</span> 这里还标着fluent conversation，也就是能够流畅对话的能力。这与pre-training有关。毕竟预测下一个词就是pre-training。
+
+<span class="paragraph-timestamp" data-ts="36:08">36:08</span> 然后是2023年3月14日，对吗？当时GPT-4发布，数值一下降了很多。所以这里指的是回答之前先进行思考的能力。
+
+<span class="paragraph-timestamp" data-ts="36:23">36:23</span> 此后这里的进展并不大。后来GPT-4.5在2025年初发布了。其实距今没多久。
+
+<span class="paragraph-timestamp" data-ts="36:29">36:29</span> **卢正石** 是两年前啊。
+
+<span class="paragraph-timestamp" data-ts="36:33">36:33</span> **崔胜准** 所以大约在这个时候，有传闻说GPT-4.5是个非常大的模型。有说法称，他们在pre-training上投入了很大力气，但当时这个数值突然下降了一些，后来转向o1系列，逐步发展到如今的推理模型。所以这里先往回走了一段，接着又一路下降，可以看到这个走势。
+
+<span class="paragraph-timestamp" data-ts="36:56">36:56</span> 目前内部模型已经到了这个位置，再看这里，感觉有新的capability被unlock了。所以在GPT-4时期，如果说还处于推理的前一阶段，那么到了这里，GPT-4.5出现了，再到o1模型和GPT-5 series时，解锁了useful coder，接着在这里突然出现了cybersecurity expert，GPT-5.6象征的就是这一点。Hugging Face遭黑客入侵的事件，这些模型就在那起事件前后出现，因而有了这样的说法，那是今年年中的事，而现在数值又迅速下降，这里有个明显的陡降。
+
+<span class="paragraph-timestamp" data-ts="37:32">37:32</span> 所以降到0.75左右时，Millennium Prize中的Navier-Stokes问题，以及黎曼猜想之类的问题开始被攻克了。但目前内部模型在这里，看起来还可能降得更低，那又会解锁什么样的capability呢？从这里开始，我们是不是该放慢速度了？Jakub写的就是这样的内容。
+
+
+## 持续下降的预训练损失与 GPT-4 计算量估算    *37:53*
+
+<span class="paragraph-timestamp" data-ts="37:53">37:53</span> **卢正石** 那张图从2025年开始一路下降，在2025年、2026年，如果说大家认识到了一种方法，那就是不断提高数据集的质量，增加数据集的规模，同时加大投入的compute，就能让capability持续提升。
+
+<span class="paragraph-timestamp" data-ts="38:15">38:15</span> **崔胜准** 对。这一点也很有意思。大家看了之后，开始拿这些数字做推算。
+
+<span class="paragraph-timestamp" data-ts="38:19">38:19</span> 有位名字像是中文名的研究者，我不知道他是否隶属中国机构，他发现，在GPT-4时期的一份文档里，有个叫Observable notebook的东西，能将交互式笔记本的代码可视化，据说它出现在GPT-4时期公开的文章中。于是他拿着这个，用Gemini Carbon核对并估算数字后，得出在GPT-4时期，不过我也不擅长这些数字，就大致带过吧。训练大约用了10²⁵ FLOPs。
+
+<span class="paragraph-timestamp" data-ts="38:52">38:52</span> 于是大家开始想，那现在大概是多少呢？这类估算游戏当时在社交媒体动态里很常见。
+
+<span class="paragraph-timestamp" data-ts="39:01">39:01</span> **卢正石** 那次发表的perplexity，是以base model为准的吧。也就是在做RL之前，刚完成pre-training的base model。
+
+<span class="paragraph-timestamp" data-ts="39:13">39:13</span> **崔胜准** 所以虽然不知道具体是哪一个模型，但与其说是关于RL，更像是在谈pre-training。
+
+<span class="paragraph-timestamp" data-ts="39:15">39:15</span> **卢正石** 看来pre-training也能一直降下去，没有碰到极限。
+
+<span class="paragraph-timestamp" data-ts="39:22">39:22</span> **崔胜准** 对。社交媒体上的反应是，如果在GPT-4.5时期继续做pre-training，是不是也能走到这里？也有人这样开玩笑。也就是说，在这里，OpenAI选择转向RL系列和推理模型、投入test-time compute时，会不会是判断失误了？确实有人这么说。继续投资pre-training，提高数据质量，再不断增加compute，不就行了吗？当时有这样的玩笑。
+
+<span class="paragraph-timestamp" data-ts="39:57">39:57</span> 虽然有这些讨论，但我的感觉是，他们究竟为什么要公布这些数字？因为RSI近在眼前，或者已经在发生，所以他们现在确实想为控制速度先设定讨论议题，我多少有这种感觉。所以他们可能讨论过，pre-training达到某个数值后，是不是就该停下来了。
+
+<span class="paragraph-timestamp" data-ts="40:16">40:16</span> **卢正石** 不过现在OpenAI和Anthropic这两家公司确实在主导这件事，而Google，上次敏锡也稍微暗示过，似乎走的是一条有些不同的路。但就算这两家公司停下、美国停下，中国也不会停。
+
+<span class="paragraph-timestamp" data-ts="40:37">40:37</span> **崔胜准** 所以，也有人认为公开这些内容是件好事。我觉得这部分值得一看，先说到这里。
+
+
+## Dario Amodei 与 Jared Kaplan 关于放缓前沿 AI 发展步调的提议    *40:43*
+
+<span class="paragraph-timestamp" data-ts="40:45">40:45</span> **崔胜准** 接下来，11月30日，Dario Amodei发布了《Pacingthe Frontier, Part 2》。说实话，我也没有仔细读。最近外界对它的评价不太好。说到底，你们一边说要停下来，一边却还在加速，不是吗？到底该怎么相信你们的话？这样的反应很多。
+
+<span class="paragraph-timestamp" data-ts="41:11">41:11</span> 不过，文章还是释放出了一些信号。然后按韩国时间，今天凌晨又发表了一篇题为《为调控前沿发展速度而衡量模型能力》的文章。
+
+<span class="paragraph-timestamp" data-ts="41:22">41:22</span> 那篇文章开头引用的是一位联合创始人。Sam McCandlish也有物理学背景，不过文章是Jared Kaplan写的。Kaplan是首席科学家。
+
+<span class="paragraph-timestamp" data-ts="41:30">41:30</span> 那么Sam McCandlish说了什么呢？他说，我们其实没有用到想象中那么多FLOPs。包括让当前最前沿的AI性能更上一层楼的模型，训练也只用了约10²⁶ FLOPs。
+
+<span class="paragraph-timestamp" data-ts="41:45">41:45</span> 所以，如果只凭困惑度（perplexity）来衡量并调控发展速度，我们其实已经达到了那个标准，我觉得他表达的大概是这个意思。所以从监管角度来说，只适用于10²⁶ FLOPs及以上模型的规定，可能会漏掉能力非常强的模型。
+
+<span class="paragraph-timestamp" data-ts="42:06">42:06</span> 因为他们在约10²⁶ FLOPs的计算量下就做到了，后文也会提到，利用RL等方法，即使是在pre-training之后，也能大幅提升模型的能力，所以需要更谨慎地调控发展节奏，大致是这个意思。
+
+<span class="paragraph-timestamp" data-ts="42:27">42:27</span> 不过我看了评论才发现，那个FLOPs算的不只是pre-training，还包括RL的计算量。所以10²⁶这个数字，指的是总计算量达到这个量级，这说明他们做得非常高效，也让我想起他们在IPO时展示的内容。
+
+
+## 算法创新不断累积的 Compute Multiplier    *42:47*
+
+<span class="paragraph-timestamp" data-ts="42:49">42:49</span> **崔胜准** IPO时有张图叫ComputeMultiplier (Log Scale)，当时引起了热议。图上的数值还在不断上升。
+
+<span class="paragraph-timestamp" data-ts="42:57">42:57</span> 他们后来展示的另一张幻灯片解释了什么是Compute Multiplier：在硬件计算资源相同的情况下，通过算法创新，有效计算资源会随之增加。所以他们用了ComputeMultiplier这个说法，表示这种倍增效应不断累积，算法创新一直在加速发展，尤其推动了今年的进展。
+
+<span class="paragraph-timestamp" data-ts="43:23">43:23</span> 我觉得这和刚才正石说的，以及我们后半段要谈的内容，正好能联系起来。算法正在不断创新。
+
+<span class="paragraph-timestamp" data-ts="43:32">43:32</span> **卢正石** 所谓Compute Multiplier增加，其实就是说，使用同样的数据时，我们得到的效果会好得多，对吧？也就是使用同样的compute时。比如说，有什么例子……
+
+<span class="paragraph-timestamp" data-ts="43:48">43:48</span> **崔胜准** 简单来说，假设有自动研究这样的方式，它已发展到运作得非常高效的程度。当然，这并非全自动，目前仍需要人参与，但即使用相同的计算资源，也能大幅提升模型质量。
+
+<span class="paragraph-timestamp" data-ts="44:02">44:02</span> **卢正石** 比如DeepSeek把attention算法处理的范围缩得很小，再加上sliding window。相比vanilla attention，虽然复杂度提高了，但实际上内存和所需的compute都大幅减少了。这样的算法创新应该不只发生在attention上，还会在很多领域不断积累。我想这就是这里所说的Compute Multiplier。对吧？
+
+<span class="paragraph-timestamp" data-ts="44:35">44:35</span> **崔胜准** 没错。带着这个理解，回头看刚才那篇文章，里面有好几张图。这里他们提出了ECI，ECI指的是Epoch Capability Index。它原本是Epoch AI开发的一种综合衡量能力的benchmark，OpenAI内部似乎也有自己的版本，Anthropic也有一个叫AECI的指标，这个词在他们最近的文件中反复出现。
+
+
+## 从 ECI 看超越预训练损失的模型能力    *44:37*
+
+<span class="paragraph-timestamp" data-ts="45:02">45:02</span> **崔胜准** 刚才那篇文章是OpenAI首席科学家写的，而这篇是scaling law论文的第一作者Jared Kaplan，也就是Anthropic的首席科学官、CSO写的文章。所以我感觉双方有点你来我往的意思。像是在说：“我们也差不多。”按对数尺度看，预训练损失一直这样下降，这里展示的是他们的内部模型。所以它也在持续下降。
+
+<span class="paragraph-timestamp" data-ts="45:32">45:32</span> 不过它和OpenAI的走势有所不同：那边先上升再下降，这边则一直下降。图似乎画到了2026年末。但只凭这一项来评估能力还不太够。
+
+<span class="paragraph-timestamp" data-ts="45:47">45:47</span> 所以他们应用ECI，把两家公司的数据叠在一起，看能力如何提升。图中显示，那边缓缓上升，他们这边则这样上升。他们是这样呈现的。也就是说，刚才提到的perplexity之类的指标，或者单纯的loss，只反映预训练的进展。
+
+<span class="paragraph-timestamp" data-ts="46:06">46:06</span> 但模型还有一些能力，光靠它们解释不了；即使loss相同，ECI也可能更高。后面的图就展示了这一点。由于无法使用OpenAI的内部模型，他们便把OpenAI的公开模型放在一起作了比较。
+
+<span class="paragraph-timestamp" data-ts="46:25">46:25</span> 通过这些分析，他们最终想说的是，不能只按OpenAI设定的议题来讨论，还应该把他们提出的其他综合指标也纳入考量。不过我看完后，也还没充分消化，没有完全理解。
+
+<span class="paragraph-timestamp" data-ts="46:43">46:43</span> 所以等今天录制结束，我还得看看大家有什么反应，才能弄清它的确切含义。
+
+
+## 放缓发展步调讨论背后的商业压力与 OpenAI 收入停滞    *46:46*
+
+<span class="paragraph-timestamp" data-ts="46:46">46:46</span> **卢正石** 是啊。这些前沿实验室提出的议题，即使是专家，也需要很长时间才能理解并完全接受。
+
+<span class="paragraph-timestamp" data-ts="46:58">46:58</span> 如果还要从投资者角度解读，那就更遥远了。这些公司不断发展，自己又在那儿敲锣打鼓，一会儿说应该监管，一会儿说不该监管，又说该做些什么。面对这些混乱的信息，人也会感到疲惫。我自己也有点累了。
+
+<span class="paragraph-timestamp" data-ts="47:23">47:23</span> **崔胜准** 我现在非常疲惫。
+
+<span class="paragraph-timestamp" data-ts="47:25">47:25</span> **卢正石** 嘴上这么说，反正还是会继续做下去。而且这事也不是只靠监管美国就能办到的，还得让中国参与进来，共同采取安全措施。可实际上，这并不是各方会为此停下竞争的问题吧。各方已经开始比谁走得更快了。
+
+<span class="paragraph-timestamp" data-ts="47:45">47:45</span> **崔胜准** 那为什么还要说这些话呢？为什么还要说必须停下来呢？
+
+<span class="paragraph-timestamp" data-ts="47:49">47:49</span> **卢正石** 这个嘛。内部大概也同时存在善意的利他主义和商业主义吧。毕竟还得赚钱。无论是公司的股价，还是要证明新一轮融资合理，都得让业务持续运转、不断增长。因为当前的股价之类的，是未来预期现金流折现后的价格，所以大家押注的是未来现金流会比现在高出很多。
+
+<span class="paragraph-timestamp" data-ts="48:23">48:23</span> 可一旦这种叙事破灭，股价就会崩跌，股价崩跌又会影响融资。他们现在正以更高的价格出售少得多的股份，以此筹集资金。而且 Anthropic 已经抢先占据领先位置，OpenAI 则稍稍落在后面。
+
+<span class="paragraph-timestamp" data-ts="48:48">48:48</span> 昨天美国股市又大跌了一次，原因是这样的：OpenAI 的 ARR，也就是年化营收，约为50亿美元，而此前预测 Anthropic 到今年年底的年化营收会达到约100亿美元，至于 IPO 时，ARR 约为80亿美元，是当时市场的普遍预期。但现在 OpenAI 是50亿美元，而且据说已经连续大约三个月完全没有增长。随着这种说法在市场上传开，大家开始觉得：“看来市场没想象中那么大。”
+
+<span class="paragraph-timestamp" data-ts="49:23">49:23</span> 之前都说市场会大得惊人，几乎把 TAM，TotalAddressable Market 的规模说成了整个地球，现在市场却觉得：“看来也没到那个程度。”
+
+<span class="paragraph-timestamp" data-ts="49:32">49:32</span> 但也不能只这么看，因为谁知道接下来会怎样呢。有人说黎曼猜想已经被解决了。还有，最近 Google从 Med-Gemini 到 Cell-Gemini，不断推出生物领域的模型，长寿领域也再次热了起来。甚至有人说，能造出一种吃下去就永远不会衰老的药。听到这种说法，也会让人怀疑这种发展真能无限持续吗。
+
+<span class="paragraph-timestamp" data-ts="50:06">50:06</span> **崔胜准** 看来事情不会那么简单。眼下的局面还远不到能明确预测的程度，危机和可能性同时存在，像是两种状态叠加在一起？我不知道会走向哪里。是泡沫破裂，还是发生一场惊人的革命，现在真的说不准。
+
+
+## 泡沫与革命之间不断贬值的人类资产组合    *50:22*
+
+<span class="paragraph-timestamp" data-ts="50:21">50:21</span> **卢正石** 对，说不准。
+
+<span class="paragraph-timestamp" data-ts="50:22">50:22</span> **崔胜准** 两种可能性都不为零。
+
+<span class="paragraph-timestamp" data-ts="50:23">50:23</span> **卢正石** 最稳妥的做法，是两边的投资组合都不参与，从资本的角度看可以这么做，但从全人类的角度看，我们都坐在人类这条船上。而且，就像我们刚才在开头谈自己的感受时说的，我们所拥有的智力？即使我们做不到，也有人获得诺贝尔奖、菲尔兹奖，看到有人创作出美丽的艺术，我们会感到一种同为人类的认同，也一直因此有种优越感，对吧。可这种感觉正在消失。人类这个投资组合本身，如今正面临下行风险。
+
+<span class="paragraph-timestamp" data-ts="51:01">51:01</span> 所以现在是该迈向新领域的时候了，我感觉这类讨论也渐渐多起来了。回头看，从今年年初到2026年现在，我们经历的那些变化，当时我们说，可以把能交给模型的事都交给模型，我们负责设定目标、做好 evaluation，做好决策，转向这样的分工。但我想这种分工过不了多久也会被取代。自主运营的公司，没有人也能运转得很好，连人的这些能力都不需要了，我们会继续走向这样的世界。
+
+<span class="paragraph-timestamp" data-ts="51:39">51:39</span> 所以，正如我们刚才开头谈到的，abstraction 一层层叠加，模型的能力不断提升，模型展现出来的能力证据也越来越有说服力，我们就这样不断被挤出去。所以现在有人提出，人类应该转向纯粹属于人的艺术、体育，以及只有人类彼此参与的领域。为什么我们比100米短跑时，会为金银铜牌而高兴？明明跑得比汽车慢。有人开始说，应该给这些领域赋予经济价值。
+
+<span class="paragraph-timestamp" data-ts="52:16">52:16</span> 还有 UBI 这个话题，过去人们会说：“那是左派的主张。”可如今无论右派还是左派，都面临严峻的就业形势。现在出去找工作，几乎找不到。尤其是本科毕业生，在当前形势下，所谓的好公司都不招人，连现有员工也要裁，这正逐渐成为所有公司的利益所在。这种趋势恐怕还会加速。
+
+<span class="paragraph-timestamp" data-ts="52:51">52:51</span> 所以我刚才想说的是，最安全的选择本该是什么都不做，静静待着就好，可我所坐的船本身正在下沉，只能造只木筏，或者试着跳进海里，又或者与别人共命运。这笔账变复杂了，人们的想法也是。
+
+<span class="paragraph-timestamp" data-ts="53:19">53:19</span> **崔胜准** 我稍微梳理一下：如果把双方所说的“因为这样那样的原因，我们得控制速度，希望能做好这些事”之类的意味去掉，单看眼前的图表，pre-training阶段的曲线还在持续下降，降得让人开始担心下一种能力会不会出现，现在仍在下降。
+
+<span class="paragraph-timestamp" data-ts="53:38">53:38</span> 因为如果能力在那里形成，就会在RL阶段被elicit出来，对吧？也就是被引导出来。而且我感觉RL的环境本身现在也在急剧扩展。从目前的氛围来看是这样。
+
+<span class="paragraph-timestamp" data-ts="53:48">53:48</span> **卢正石** 以前我这么说，会被人骂疯子，但我觉得“计算机能不能像人一样思考”这个问题本身就问错了。
+
+<span class="paragraph-timestamp" data-ts="53:58">53:58</span> 我以前说的是：“人也不过是一台计算机。”看着这些模型的能力不断提升，再看投入其中的算力，以人类的尺度来看，用掉的几乎是天文数字般的算力。
+
+<span class="paragraph-timestamp" data-ts="54:14">54:14</span> 这么一想，人的智能可能并没有想象中那么了不起，这一点恐怕会得到证实。
+
+
+## 困惑度的下限与预测、压缩的关系    *54:19*
+
+<span class="paragraph-timestamp" data-ts="54:19">54:19</span> **崔胜准** 那我今天也跟着大胆推断一下，预测下一个token时，无论看公式还是cross-entropy loss，数据本身都有一个熵。数据的熵是我们无法改变的，对吧？
+
+<span class="paragraph-timestamp" data-ts="54:36">54:36</span> **卢正石** 那是它从根源上就有的，intrinsic的。
+
+<span class="paragraph-timestamp" data-ts="54:39">54:39</span> **崔胜准** 我们并不知道那个数据熵的确切位置。但在学习过程中，我们会从某个估计值出发，不断把它降下来，却不可能完全降到那个水平。这中间肯定存在某个临界点。虽然不知道它究竟是什么。
+
+<span class="paragraph-timestamp" data-ts="54:56">54:56</span> 比如说，我们预测下一个 token 时，“所以明天是晴天，还是阴天？”如果前面有上下文，这反倒比较容易。但归根结底，也可能存在更难判断的分布。比如说，
+
+<span class="paragraph-timestamp" data-ts="55:17">55:17</span> “我是什么？”要从 A、B 中选一个。可要答对这种问题，归根结底，这很大程度上属于信仰层面。就是预测接下来会是什么。
+
+<span class="paragraph-timestamp" data-ts="55:22">55:22</span> **卢正石** 我在哪儿看到过这个说法，时间太久，记不清了，就目前人类语言体系所能表达的内容来说，perplexity的下限可能在4左右，我记得在哪儿听过这种说法。意思是说，预测下一个词时，就像从最多4个选项里选一个，据说这就是我们语言本身具有的复杂度。
+
+<span class="paragraph-timestamp" data-ts="55:44">55:44</span> 比如，把胜准刚才的说法稍微换一种方式来讲，人类语言本身的perplexity是4，但如果只限定在coding，perplexity就会骤降。因为在编程领域，接下来要写的词，可选范围要小得多。
+
+<span class="paragraph-timestamp" data-ts="56:02">56:02</span> 出现if之后，后面就是else或then，这类语言的模式太固定了，所以perplexity应该非常低。每种基础体系都有各自的下限。
+
+<span class="paragraph-timestamp" data-ts="56:16">56:16</span> **崔胜准** 越来越接近那个下限，大胆推一步，说到底就像“42”那样了。
+
+<span class="paragraph-timestamp" data-ts="56:20">56:20</span> **卢正石** 看来快到头了。
+
+<span class="paragraph-timestamp" data-ts="56:21">56:21</span> **崔胜准** 说到底，预测和压缩是相关的，对吧？这是这个领域底层的某种逻辑。
+
+<span class="paragraph-timestamp" data-ts="56:29">56:29</span> **卢正石** 我没听明白。预测和压缩有什么关系？
+
+<span class="paragraph-timestamp" data-ts="56:34">56:34</span> **崔胜准** 如果进行极致的压缩，里面存的就不是数据本身，而是某种能够对数据进行泛化的东西。不用把那些数字全都记下来，只凭一个公式就能生成所有那些数字，这就是极致的压缩，对吧？泛化就是压缩，而它又让预测成为可能。
+
+<span class="paragraph-timestamp" data-ts="56:50">56:50</span> **卢正石** 原来预测和压缩说的其实是一回事。
+
+<span class="paragraph-timestamp" data-ts="56:54">56:54</span> **崔胜准** 所以Chollet也一直在谈这个，这个领域的人这些年来也谈了很多。现在要讨论如何控制这些能力惊人的东西。它们已经发展出了强大到需要加以控制的能力，这也是我们反复在说的事。只是它在市场上会怎样，实在很难判断。发展方向倒是始终一致。至于它会催生什么样的业务，市场又会怎样持续打开，我觉得这些方面要混乱得多。这是我目前的感想。
+
+
+## 矩阵乘法指数 2.25 的上下界证明    *57:30*
+
+<span class="paragraph-timestamp" data-ts="57:34">57:34</span> **崔胜准** 回到最近发生的事，最近讨论的数学方面，我完全跟不上了。
+
+<span class="paragraph-timestamp" data-ts="57:36">57:36</span> **卢正石** 我连标题都看不懂。
+
+<span class="paragraph-timestamp" data-ts="57:44">57:44</span> **崔胜准** 不过矩阵乘法是我一直在关注的话题，所以我试着了解了一下。
+
+<span class="paragraph-timestamp" data-ts="57:48">57:48</span> **卢正石** 这到底是什么意思？
+
+<span class="paragraph-timestamp" data-ts="57:58">57:58</span> **崔胜准** 就是说，2026年10月出了一个上界为2.25的结果。9/4就是2.25。原本做矩阵乘法时，复杂度大约是n的三次方。如果矩阵是n×n的，计算量就还得再乘一个n。矩阵乘法既涉及乘法，也涉及加法，而乘法对计算量的影响要大得多。所以矩阵乘法的复杂度指数大约是3。
+
+<span class="paragraph-timestamp" data-ts="58:19">58:19</span> 但大概在1969年，Strassen把它降到了2.8多。通常两个2×2矩阵相乘，大约需要做8次乘法，还要做几次加法；他想出了把乘法次数降到7次的突破性方法。此后人们一直在研究怎样才能进一步降低它，而这次OpenAI提出，它甚至无法降到2.25以下……据说已经证明了。
+
+<span class="paragraph-timestamp" data-ts="58:49">58:49</span> 所以上界得到了认可，至于下界，虽然已经用Lean证明了，但是否得到整个社群的认可，我还不太清楚。具体来说，存在一种矩阵乘法算法，能以2.25的复杂度指数运行，这就是上界的意思，这个结果是10月初出来的；下界则意味着，无论设计出什么样的算术算法，都无法把复杂度指数降到2.25以下，据说这一点已得到数学证明。
+
+<span class="paragraph-timestamp" data-ts="59:15">59:15</span> **卢正石** 上下界一样了啊。
+
+<span class="paragraph-timestamp" data-ts="59:18">59:18</span> **崔胜准** 所以ω就是2.25。小写的ω表示复杂度指数。所以上界关乎人类或AI能发现多快的算法，下界则关乎从数学上说能存在多快的算法。
+
+<span class="paragraph-timestamp" data-ts="59:36">59:36</span> 所以，如果这项证明最终通过验证，无论出现多么出色的数学家或AI，都无法实现低于2.25的指数，这一点就得到证明了。
+
+<span class="paragraph-timestamp" data-ts="59:43">59:43</span> 他们没用计算复杂度领域常用的数学方法，而是转向张量几何来解决反例。据说方法很有创意，数学家们是这么评价的。
+
+<span class="paragraph-timestamp" data-ts="59:54">59:54</span> **卢正石** 真难啊。
+
+<span class="paragraph-timestamp" data-ts="59:55">59:55</span> **崔胜准** 我也没太弄懂，但直觉上觉得这样的事正在不断发生。大家最近都在找反例。弄清什么行不通、最多能做到什么程度，这方面今年出了很多成果。刚才说的密码学也是如此。
+
+<span class="paragraph-timestamp" data-ts="1:00:10">1:00:10</span> 弄清楚一件事是否可行，也非常重要。如果它不再处于未知、未经证明的状态，而是不再停留于猜想，真正得到了证明，那就不用再走数学上行不通的路，可以去找其他方法。
+
+<span class="paragraph-timestamp" data-ts="1:00:26">1:00:26</span> **卢正石** 这是关于矩阵的，对吧？不适用于一般的算术问题，对吧？
+
+<span class="paragraph-timestamp" data-ts="1:00:33">1:00:33</span> **崔胜准** 不是，不是。因为这种方法不只适用于矩阵。这次还有几篇预印本，用类似方法在其他数学问题上取得了突破。是和算术有关的问题。很多有意思的事正在发生，这种模式如今正在各处反复出现。
+
+<span class="paragraph-timestamp" data-ts="1:00:46">1:00:46</span> **卢正石** 哇……
+
+<span class="paragraph-timestamp" data-ts="1:00:47">1:00:47</span> **崔胜准** 我觉得关键可能在于Lean。有了证明工具，结果就能得到验证，这带来的影响很大。
+
+<span class="paragraph-timestamp" data-ts="1:00:55">1:00:55</span> **卢正石** 这就是我们一直在说的。只要能验证，这事就能解决。
+
+<span class="paragraph-timestamp" data-ts="1:00:58">1:00:58</span> **崔胜准** 数学家们原本预计，理论上的复杂度指数是2。但他们发现并非如此。当然，2.25这个结果绝不意味着GPU会因此立刻快上许多。因为还有更多其他因素在起作用。但模型能验证这些数学难题，确实展现了它的能力。
+
+<span class="paragraph-timestamp" data-ts="1:01:25">1:01:25</span> 总之，算法还在不断进步，即使compute资源像现在这样受限，我感觉发展大概也会继续。接下来聊聊创作方面。最近Opus 5.6和Sonnet 5.6都很火。这个在网上传得很广。The Last Boring Slide是上周来着，还是上上周？当时在网上走红了。您看过吗？
+
+
+## 从 Opus 5.6 热潮与 Codevember 看创作的变化    *61:32*
+
+<span class="paragraph-timestamp" data-ts="1:01:50">1:01:50</span> **卢正石** 没有，没看过。
+
+<span class="paragraph-timestamp" data-ts="1:01:57">1:01:57</span> **崔胜准** 我们来看一下。最近这些幻灯片很吃GPU。现在演示文稿都做得这么华丽。
+
+<span class="paragraph-timestamp" data-ts="1:02:00">1:02:00</span> **卢正石** 哦，真不错。
+
+<span class="paragraph-timestamp" data-ts="1:02:07">1:02:07</span> **崔胜准** 所以社交媒体上经常有人分享这类作品。创作领域在1月有个叫Genuary的活动，11月则有Codevember。这些作品似乎就是在Codevember期间分享的，展示起来也很吃GPU，没法全部给您看，和去年相比，今年的作品让我感觉质量提高了不少。
+
+<span class="paragraph-timestamp" data-ts="1:02:30">1:02:30</span> 最近包括氛围编程在内，这类活动办了很多。还有关于Opus 5.6、Sonnet 5.6的一些传闻。不光是经过路由调用的模型，即便只看5.5或Fable 5.2做出来的例子，如今也真的令人惊叹。
+
+<span class="paragraph-timestamp" data-ts="1:02:45">1:02:45</span> 做这些东西的人，明明还是能力没变的那些人，可看看他们现在做的东西，和一年前差别太大了。
+
+<span class="paragraph-timestamp" data-ts="1:02:53">1:02:53</span> 说到底，正如我一开始讲的，能做到这些，靠的是模型的能力。我的提示词技巧多少也有些作用，但我感觉那部分所占的比重相对很小，所以到了12月末，我不免思考起这个问题。
+
+
+## 编程之后运用 AI 的新范式    *63:11*
+
+<span class="paragraph-timestamp" data-ts="1:03:14">1:03:14</span> **卢正石** 对，没错。我们刚才也谈到了这一点：Anthropic和OpenAI的营收停滞了。我觉得营收停滞，是因为用它编程的人该来的基本都来了。所以下一步需要形成新的范式，但大家似乎还没摸索出明确的方法。原有的工作流程该如何改变，原有的应用和网站该如何改变。现在还要弄清楚，适合AI的、能促成新经济交易的单位是什么。就像电商刚出现时，人们会问：电商是什么？
+
+<span class="paragraph-timestamp" data-ts="1:03:52">1:03:52</span> 和去Walmart购物相比，电商有什么优势，又会改变什么？这些问题我们在互联网泡沫时期确实讨论过。但它成为现实、融入日常生活，花了10年。而在互联网泡沫时期，有人说“这个将来会这样，那个将来会那样”时，大多数人的反应是：“得了吧，怎么能连衣服都不试穿就买呢？”可走到今天这一步，时间已经飞快地过去了。我觉得围绕AI接下来如何进入现实世界、会以什么方式落地，也会形成一个市场。
+
+<span class="paragraph-timestamp" data-ts="1:04:29">1:04:29</span> 因为每家公司都有需求：用AI做些事，提高自身的生产力，减轻所谓的投入负担。
+
+
+## 能够与无法进行回声定位的领域之间的差距    *64:40*
+
+<span class="paragraph-timestamp" data-ts="1:04:40">1:04:40</span> **崔胜准** 所以看到这些，我就在想，不同领域之间存在温差。我上次也提过一个概念，叫回声定位。回声定位，就是蝙蝠用的那种。
+
+<span class="paragraph-timestamp" data-ts="1:04:53">1:04:53</span> 现在像Sonnet 5.6、Opus 5.6这样的消息，我一打开Twitter，时间线上就全是这些。这些人好像永远不会累。所以在某些领域，一听说新模型出来了、能做什么，从第二天起人们就会在一段时间里大量实验。试它究竟能做什么，通过各种尝试摸清楚。听说这个能做、那个能做，就复制、复现出来试试。这些尝试一波接一波地涌向那片空间……假设有一个漆黑的洞穴，
+
+<span class="paragraph-timestamp" data-ts="1:05:30">1:05:30</span> 蝙蝠成群地进行回声定位，借此摸清洞穴的样貌。我觉得人们做的就是这件事。有些领域可以这样做。创作领域就是如此。
+
+<span class="paragraph-timestamp" data-ts="1:05:37">1:05:37</span> 但有些领域根本做不到。教育尤其如此。没法在短时间内做大量实验。能进行回声定位的领域和不能的领域，差距正在急剧拉大。
+
+<span class="paragraph-timestamp" data-ts="1:05:53">1:05:53</span> **卢正石** 换成我们常用的说法，就是verification成本低的地方和难以验证的地方，两类领域就从这里分开了。
+
+<span class="paragraph-timestamp" data-ts="1:05:59">1:05:59</span> **崔胜准** 积累的实战经验本身，还有对当下领域整体态势的认识，都非常不一样。能这样做的领域和不能这样做的领域。
+
+<span class="paragraph-timestamp" data-ts="1:06:07">1:06:07</span> **卢正石** 关键是如何妥善应对这个时间差。如果还能预测，那当然最好。预测到之后，再据此要是能押准了，等着获胜就好了，可现在一切都像猜单双，全凭运气。要在“能成”和“不能成”之间选一个，世界正这样要求我们每个人。
+
+
+## 无休止试验中的疲惫与迷失感    *66:30*
+
+<span class="paragraph-timestamp" data-ts="1:06:32">1:06:32</span> **崔胜准** 还有一点，从性格上说，我原以为自己还算能扛，但最近也有点累了。可有些人也许天生精力充沛，也许是因为年轻吧，他们不会累，一直做着这些实验；也有人累得撑不下去。我现在也有点撑不住了，太累了。
+
+<span class="paragraph-timestamp" data-ts="1:06:51">1:06:51</span> **卢正石** 是啊。年底我们该找个地方，一起在雪地里走走，做做瑜伽、冥想，办一次这样的工作坊，胜准。
+
+<span class="paragraph-timestamp" data-ts="1:07:01">1:07:01</span> **崔胜准** 但要是能切实感觉到自己掌握了某种能力，或许还能好受一些。现在越来越依赖模型的能力，那种感觉也越来越淡。2026年末，这让我感到起伏不定。
+
+<span class="paragraph-timestamp" data-ts="1:07:17">1:07:17</span> **卢正石** 我们也有这种感受。原本做这个节目，是因为探索AI前沿、看论文和了解新东西很有趣。哎，最近真不知道自己到底在做什么。
+
+<span class="paragraph-timestamp" data-ts="1:07:35">1:07:35</span> **崔胜准** 有点迷失方向的感觉？确实有一点。我还是尽量看看新闻，可新闻太多了，根本没有足够的时间消化、理解它们的意义。如果走向RSI，到头来他们和我们都没有时间消化。所以得停下来。说的就是这个意思。
+
+
+## AI 在各领域的应用与不断增长的 token 需求    *67:51*
+
+<span class="paragraph-timestamp" data-ts="1:07:51">1:07:51</span> **卢正石** 即便如此，Jensen说的也好，Elon说的也好，Dario说的也好，我们并非都得跟着他们走。在我看来，模型确实给了我们强大的助力，但越是这种时候，越该朝着各自的方向，走进各自的领域。我觉得要做的事仍然很多。而且正如你所说，目前使用OpenAI或Anthropic的人还很少。两家公司加起来，按ARR算，有1000亿，到1500亿美元左右的营收，是这两家公司做出来的。可看看人们拿它们来做什么，反过来说：“哇，光是替代编程工作，就能有这么大的市场？”那其他知识工作领域，还有每天在家做的那些事，如果也都用上了，token用量会增长多少？所以我依然很乐观。
+
+<span class="paragraph-timestamp" data-ts="1:08:46">1:08:46</span> 因为在我自己的公司，我给原本与AI毫无交集的同事提供了与公司工作流程紧密结合的智能体，告诉他们：“指挥智能体干活吧。以后不用什么都亲自做了，交给它就行。”我亲眼看着他们如何不停地使唤AI。使唤起来真是毫不手软。至于用了多少token，用在哪里、做了什么，他们根本不在乎，只要自己的工作能完成就行。
+
+<span class="paragraph-timestamp" data-ts="1:09:13">1:09:13</span> 而这样带来的token用量增长，确实非常大。所以，要满足所有这些需求，即便模型不断提高效率，无论是compute、RAM还是CPU，我觉得compute资源都还需要大量增加。
+
+<span class="paragraph-timestamp" data-ts="1:09:29">1:09:29</span> **崔胜准** 那今天就聊到这里。
+
+<span class="paragraph-timestamp" data-ts="1:09:33">1:09:33</span> **卢正石** 就这样结束这疲惫的一周吧。
+
+<span class="paragraph-timestamp" data-ts="1:09:35">1:09:35</span> **崔胜准** 辛苦了。
+
+<span class="paragraph-timestamp" data-ts="1:09:35">1:09:35</span> **卢正石** 胜准，辛苦了。
