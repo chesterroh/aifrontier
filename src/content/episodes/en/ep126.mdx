@@ -190,11 +190,11 @@ series: "main"
 
 ## RSA 2048 and the Hardness of Prime Factorization    *17:00*
 
-<span class="paragraph-timestamp" data-ts="17:16">17:16</span> **Chester Roh** But if n is a very small number, say we multiply 13 by 19, we get a three-digit number, right? Factoring that three-digit number into primes is quite easy with today's computer algorithms. The prime factorization method we learned in school tries dividing by numbers from 1 up to that number. If none divide evenly, then it's a prime factor. That's how the calculation works. But if the prime factors are enormous, around 2 to the 1,024th power, they're integers of about 300 digits.
+<span class="paragraph-timestamp" data-ts="17:16">17:16</span> **Chester Roh** But if n is a very small number, say we multiply 13 by 19, we get a three-digit number, right? Factoring that three-digit number into primes is quite easy with today's computer algorithms. The prime factorization method we learned in school tries dividing by numbers from 2 up to just below that number. If none divide evenly, then it's a prime. That's how the calculation works. But if the prime factors are enormous, around 2 to the 1,024th power, they're integers of about 300 digits.
 
-<span class="paragraph-timestamp" data-ts="17:55">17:55</span> Trying to factor a number like that is very difficult. There are algorithms to estimate whether it's a prime factor, but it's still difficult. And if you multiply two 1,024-bit numbers, you get an integer about 2,048 bits long.
+<span class="paragraph-timestamp" data-ts="17:55">17:55</span> Trying to factor a number like that is very difficult. There are algorithms to estimate whether it's prime, but it's still difficult. And if you multiply two 1,024-bit numbers, you get an integer about 2,048 bits long.
 
-<span class="paragraph-timestamp" data-ts="18:14">18:14</span> But mathematicians took a property of primes and transformed it quite elegantly into something else. It's called Fermat's little theorem, or Euler's theorem. It's been so long that I've forgotten the details. If you have a number a and a prime factor p, and raise a to the power of p−1, then when you divide that value by p, the remainder is always 1.
+<span class="paragraph-timestamp" data-ts="18:14">18:14</span> But mathematicians took a property of primes and transformed it quite elegantly into something else. It's called Fermat's little theorem, or Euler's theorem. It's been so long that I've forgotten the details. If you have a number a and a prime p, and raise a to the power of p−1, then when you divide that value by p, the remainder is always 1.
 
 <span class="paragraph-timestamp" data-ts="18:45">18:45</span> So the RSA cryptosystem is built on that principle. So when you first set up the RSA algorithm, here's what you do. I'll keep it abstract from here. You choose two very large numbers, p and q, then multiply them to get n.
 
@@ -206,7 +206,7 @@ series: "main"
 
 <span class="paragraph-timestamp" data-ts="20:10">20:10</span> It's an encryption and decryption algorithm built from simple division, modular arithmetic, and the property of Fermat's little theorem. The only thing keeping it secure is that p and q are large enough. If p and q are each 1,024 bits, multiplying them gives you a large, 2,048-bit integer called n. That's the public key you send to people.
 
-<span class="paragraph-timestamp" data-ts="20:31">20:31</span> You send out, “Here's n, the product of my p and q.” Then there's e, the base for the modular operation, That's fixed. I think it's 65,537. Everyone just uses that prime number in the 60,000s. With that, only someone with the private key can decrypt it. That lets you encrypt and decrypt. That's the RSA algorithm.
+<span class="paragraph-timestamp" data-ts="20:31">20:31</span> You send out, “Here's n, the product of my p and q.” Then there's e, the exponent in the modular operation, That's fixed. I think it's 65,537. Everyone just uses that prime number in the 60,000s. With that, only someone with the private key can decrypt it. That lets you encrypt and decrypt. That's the RSA algorithm.
 
 <span class="paragraph-timestamp" data-ts="20:56">20:56</span> **Seungjoon Choi** Is that what RSA 2048 refers to?
 
@@ -225,9 +225,9 @@ series: "main"
 
 <span class="paragraph-timestamp" data-ts="22:17">22:17</span> **Chester Roh** Elliptic-curve algorithms don't use properties of prime factors. They use a curve like this. There's a graph defined by y² = x³ + ax + b. It produces an unusual graph that's symmetric about the x-axis. Because y² is on the left-hand side, its shape is symmetric about the x-axis. Then you take points on that curve. The starting point is more or less fixed, too. You start with those points, and it's been so long that I've forgotten the details, but you move on to the next points.
 
-<span class="paragraph-timestamp" data-ts="23:00">23:00</span> For example, if you call the starting point G, then, to get to the second point, 2G, you take the point at those coordinates and mark its reflection across the x-axis. Then you draw a curve from there through the original point G and the point 2G, and mark the intersection as the third point. You reflect that third point across the x-axis again, and continue like that. So the person doing the calculation can easily tell how many times they've repeated the process, but for someone looking from the outside, the mechanism makes it hard to determine which point in the sequence they're seeing.
+<span class="paragraph-timestamp" data-ts="23:00">23:00</span> For example, if you call the starting point G, then, to get to the second point, 2G, you take the point at those coordinates and mark its reflection across the x-axis. Then you draw a line from there through the original point G and the point 2G, and mark the intersection as the third point. You reflect that third point across the x-axis again, and continue like that. So the person doing the calculation can easily tell how many times they've repeated the process, but for someone looking from the outside, the mechanism makes it hard to determine which point in the sequence they're seeing.
 
-<span class="paragraph-timestamp" data-ts="23:35">23:35</span> Because this method uses a property of geometry, its computational complexity is much lower than RSA's. So there seems to be a consensus that a key of around 250 bits is enough to provide sufficient encryption strength.
+<span class="paragraph-timestamp" data-ts="23:35">23:35</span> Because this method uses a property of geometry, its computational complexity is much lower than RSA's. So there seems to be a consensus that a key of around 256 bits is enough to provide sufficient encryption strength.
 
 <span class="paragraph-timestamp" data-ts="23:57">23:57</span> So, long story short, this encryption algorithm is by no means mathematically guaranteed to be secure. It involves a calculation that takes a long time, and because it takes too long on modern computers, it's secure for a certain period.
 
@@ -346,17 +346,17 @@ series: "main"
 
 ## Dario Amodei and Jared Kaplan on Pacing the Frontier    *40:43*
 
-<span class="paragraph-timestamp" data-ts="40:45">40:45</span> **Seungjoon Choi** Then, on November 30, Dario Amodei published “Pacing the Frontier, Part 2.” To be honest, I haven't read that closely either. The public reaction hasn't been very positive lately. “You said you would stop, but aren't you actually accelerating? How are we supposed to trust what you say?” There were a lot of reactions like that.
+<span class="paragraph-timestamp" data-ts="40:45">40:45</span> **Seungjoon Choi** Then, on November 30, Dario Amodei published “We Must Pace the Frontier, Part 2.” To be honest, I haven't read that closely either. The public reaction hasn't been very positive lately. “You said you would stop, but aren't you actually accelerating? How are we supposed to trust what you say?” There were a lot of reactions like that.
 
 <span class="paragraph-timestamp" data-ts="41:11">41:11</span> Still, there were some signals in it. And early this morning, Korea time, they published a post called “Measuring Model Capabilities for Pacing the Frontier.”
 
-<span class="paragraph-timestamp" data-ts="41:22">41:22</span> Early in that post, they quote one of the co-founders. Sam McCandlish also has a background in physics, but Jared Kaplan wrote the post. Kaplan is the chief scientist.
+<span class="paragraph-timestamp" data-ts="41:22">41:22</span> Early in that post, they quote one of the co-founders. Sam McCandlish also has a background in physics, but Jared Kaplan wrote the post. Kaplan is the chief science officer.
 
-<span class="paragraph-timestamp" data-ts="41:30">41:30</span> So what Sam McCandlish said was that they hadn't actually used as many FLOPs as people might think. Even the models that pushed the frontier of AI performance forward were trained with about 10²⁶ FLOPs.
+<span class="paragraph-timestamp" data-ts="41:30">41:30</span> So what Sam McCandlish said was that they hadn't actually used as many FLOPs as people might think. Even the models that pushed the frontier of AI performance forward were trained with under 10²⁶ FLOPs.
 
 <span class="paragraph-timestamp" data-ts="41:45">41:45</span> So if we tried to measure and regulate this using only perplexity, it sounded like we'd already fall within its scope. So, from a regulatory standpoint, rules that apply only above 10²⁶ FLOPs could miss very powerful models, they said.
 
-<span class="paragraph-timestamp" data-ts="42:06">42:06</span> They had achieved this at around 10²⁶ FLOPs, and as the article goes on to explain, using RL and similar methods even after pre-training can boost a model's capabilities much further. So the implication was that more regulation is needed.
+<span class="paragraph-timestamp" data-ts="42:06">42:06</span> They had achieved this with under 10²⁶ FLOPs, and as the article goes on to explain, using RL and similar methods even after pre-training can boost a model's capabilities much further. So the implication was that more regulation is needed.
 
 <span class="paragraph-timestamp" data-ts="42:27">42:27</span> But when I looked through the comments, I saw those FLOPs covered not just pre-training but RL as well. So the figure of 10²⁶ refers to roughly that amount of total compute. Their efficiency reminded me of something they showed at the IPO.
 
