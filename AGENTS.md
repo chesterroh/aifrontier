@@ -1,4 +1,4 @@
-# AI Frontier Blog - CLAUDE.md
+# AI Frontier Blog - AGENTS.md
 
 이 문서는 AI Frontier 블로그 개발, 콘텐츠 기여, 운영에 대한 종합 가이드입니다.
 
