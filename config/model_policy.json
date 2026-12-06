@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy_version": "2026-11-05.1",
+  "policy_version": "2026-12-05.4",
   "active_profiles": {
     "subtitle_translation": "subtitle_translation",
     "subtitle_correction": "subtitle_correction",
@@ -67,15 +67,111 @@
       "effort": "low",
       "status": "experimental"
     },
-    "general_automation": {
-      "model": "gpt-6.1-sol",
+    "pi_gemini_neon_editorial": {
+      "harness": "pi",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "effort": "high",
+      "status": "experimental",
+      "note": "2026-11-21 사용자 지정: EP124 제목·섬네일 문구·YouTube 설명/챕터 안 시험 생성(pi 경유, google 또는 openrouter 허용). pi --list-models neon에서 google/gemini-4-neon 확인"
+    },
+    "pi_gemini_hydrogen_correction": {
+      "harness": "pi",
+      "provider": "google",
+      "model": "gemini-4-hydrogen",
       "effort": "medium",
-      "note": "2026-10-13 사용자 지정: 최신 GPT-6.1 Sol (이전 gpt-6-sol, 2026-09-27 승격). codex <0.162는 gpt-6-* 거부 — CLI 갱신 필요"
+      "status": "experimental",
+      "note": "2026-11-28 사용자 지정: EP125 Phase 3 자막 교정 비교 시험(Carbon·Codex와 병행, 같은 입력·사전·effort medium). pi --list-models에서 google/gemini-4-hydrogen 확인"
+    },
+    "pi_gemini_hydrogen_high_correction": {
+      "harness": "pi",
+      "provider": "google",
+      "model": "gemini-4-hydrogen",
+      "effort": "high",
+      "status": "experimental",
+      "note": "2026-11-28 사용자 지정: EP125 자막 교정 비교에 Hydrogen high 추가(medium 결과가 최소 개입이라 effort 효과 확인)."
+    },
+    "pi_gemini_neon_correction": {
+      "harness": "pi",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "effort": "medium",
+      "status": "experimental",
+      "note": "2026-11-28 사용자 지정: EP125 자막 교정 비교에 Neon medium 추가(Carbon·Hydrogen·Codex와 같은 입력·사전)."
+    },
+    "pi_gemini_carbon_correction": {
+      "harness": "pi",
+      "provider": "google",
+      "model": "gemini-4-carbon",
+      "effort": "medium",
+      "status": "experimental",
+      "note": "2026-11-28 사용자 지정: EP125 Phase 3 자막 교정을 pi 경유 Gemini 4 Carbon(medium)으로 시험해 Codex(gpt-6-sol high) 결과와 비교. subtitle_agent corrector --llm-model pi-profile/pi_gemini_carbon_correction. pi --list-models에서 google/gemini-4-carbon 확인"
+    },
+    "agy_carbon_advisor": {
+      "harness": "agy",
+      "provider": "google",
+      "model": "gemini-4-carbon-high",
+      "effort": "high",
+      "status": "experimental",
+      "note": "2026-12-03 사용자 지정: 'Carbon에게 주고 조언 요청'은 pi가 아니라 agy -p로 호출(agy 모델 ID는 model-effort 결합, agy models에서 확인)."
+    },
+    "pi_layout_visual": {
+      "harness": "pi",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "effort": "high",
+      "status": "active",
+      "note": "2026-11-28 사용자 지정: 팟캐스트 벤토 레이아웃 크롭·화자 얼굴 스케일·실렌더 프레임 시각 검수(scripts/pi_prompt.py --attach 경유)."
+    },
+    "agy_unattended": {
+      "harness": "agy",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "effort": "medium",
+      "status": "experimental",
+      "note": "2026-12-01 사용자 지정: 메일 무인 세션 등에서 agy 병렬·보조 작업(scripts/agy_unattended.py, 권한 프로필 config/agy_unattended_settings.json). agy 모델 ID는 model-effort 결합(agy models)."
+    },
+    "pi_web_search": {
+      "harness": "pi",
+      "provider": "google",
+      "model": "gemini-3.8-flash",
+      "effort": "low",
+      "status": "active",
+      "note": "2026-11-18 사용자 지정: .pi/extensions/web-tools.ts의 web_search(구글 검색 그라운딩) 호출 모델. provider는 google 고정(그라운딩 필요). Gemini 3.8 Flash 할인가가 2026-12-31에 끝나면(2027-01-01부터 입력·출력 2배) 다른 모델로 교체 검토. 검색은 검색어당 과금(Gemini 3+ 공용 월 5,000회 무료 후 1,000회당 $14)."
+    },
+    "pi_compact_split": {
+      "harness": "pi",
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "effort": "low",
+      "status": "active",
+      "note": "2026-11-19 사용자 지정: global-pi/extensions/compact-split.ts의 compact 경계 판정·분할 요약 기본 모델(OpenCode Go 플랜)."
+    },
+    "pi_astra_review": {
+      "harness": "pi",
+      "provider": "openai",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "status": "active",
+      "note": "2026-12-05 사용자 지정: dev-pipeline 시니어 동료·교차 리뷰용 Astra(pi OpenAI OAuth 경유). 기본 effort는 medium(2026-12-04 wiki 규칙, high는 명시 요청 시만), 할당량 부족 시 pi_sol_review 하향 또는 생략"
+    },
+    "pi_sol_review": {
+      "harness": "pi",
+      "provider": "openai",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "status": "active",
+      "note": "2026-12-05 사용자 지정: dev-pipeline에서 Astra 할당량 부족·절약 시 한 단계 낮춰 리뷰하는 Sol 프로파일(pi OpenAI OAuth 경유, 최신 gpt-6.2-sol)"
+    },
+    "general_automation": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "note": "2026-12-05 사용자 지정: 최신 GPT-6.2 Sol로 갱신(이전 gpt-6.1-sol, 2026-10-13 승격). codex <0.162는 gpt-6-* 거부 — CLI 갱신 필요"
     },
     "frontier_batch": {
-      "model": "gpt-6-astra",
+      "model": "gpt-6.2-astra",
       "effort": "high",
-      "note": "2026-11-02: 최상위 판단·조사 배치용. Sol 대비 품질 지수 소폭 우위, 사용량 약 5배. 구독 사용량이 남을 때(11/5 만료 전 등)나 정확도가 중요한 조사에 명시적으로 고른다"
+      "note": "2026-12-01 사용자 지정: 최신 GPT-6.2 Astra로 갱신(이전 gpt-6-astra). 최상위 판단·조사 배치용. Sol 대비 품질 지수 소폭 우위, 사용량 약 5배. 정확도가 중요한 조사·리뷰에 명시적으로 고른다"
     },
     "structured_transform": {
       "model": "gpt-6-luna",
@@ -89,10 +185,10 @@
       "note": "2026-09-27 사용자 지정: GPT-6 Sol high; 2026-10-13 사용자: 결과 양호, gpt-6.1-sol 전환 없이 유지"
     },
     "subtitle_correction": {
-      "model": "gpt-6-sol",
+      "model": "gpt-5.6-sol",
       "effort": "high",
       "status": "active",
-      "note": "2026-09-27 사용자 지정: Codex 구독 재활성화로 GPT-6 Sol high 복귀(이전 pi Gemini 3.8 Flash high); 2026-10-13 사용자: 결과 양호, gpt-6.1-sol 전환 없이 유지"
+      "note": "2026-11-28 사용자 지정: 다음 회차부터 GPT-5.6 Sol high(EP125 비교에서 gpt-6-sol 원본이 과교정 239건으로 가장 많아 교체, Codex 호출 확인). 이전 gpt-6-sol high(2026-09-27~)"
     },
     "translated_subtitle_correction": {
       "model": "gpt-6-sol",
@@ -107,9 +203,9 @@
       "note": "2026-11-02 최신 세대로 갱신(이전 gpt-5.6-terra; rollback은 gpt-5.6-luna 유지)"
     },
     "deep_editorial_review": {
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6.2-sol",
       "effort": "high",
-      "note": "2026-11-02 최신 세대로 갱신(이전 gpt-5.6-sol). 더 어려운 판단은 gpt-6-astra 검토"
+      "note": "2026-12-05 사용자 지정: 최신 GPT-6.2 Sol로 갱신(이전 gpt-6.1-sol). 더 어려운 판단은 gpt-6.2-astra 검토"
     },
     "pre_push_review": {
       "model": "gpt-6.1-terra",
@@ -140,13 +236,31 @@
       "provider": "anthropic",
       "model": "claude-sonnet-5-5",
       "effort": "medium",
-      "note": "2026-11-02 최신 Sonnet으로 갱신(이전 claude-sonnet-5)"
+      "note": "2026-11-02 최신 Sonnet으로 갱신(이전 claude-sonnet-5). 자막 교정 점검에는 쓰지 않는다(subtitle_cross_verify_review)"
+    },
+    "subtitle_cross_verify_review": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "note": "2026-11-29 사용자: 자막 교정 교차 검증 리뷰(Phase 3 3-5c)는 Opus급 이상만. Sonnet·Haiku로 내리지 않는다(EP125 Sonnet 리뷰가 맞는 교정 15건을 원복, 예: checksum→책상)"
     },
     "claude_light_extraction": {
       "provider": "anthropic",
       "model": "claude-sonnet-5-5",
       "effort": "low",
       "note": "2026-11-02 최신 Sonnet으로 갱신(이전 claude-sonnet-5)"
+    },
+    "podcast_edit_kickoff": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "note": "2026-11-28 사용자: 토요일 녹화 완료 후 Orca 자동 착수 편집 세션(riverside_recording_watch.py)"
+    },
+    "mail_unattended_session": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "note": "2026-11-29 사용자: 메일 지시로 뜨는 무인 세션(scripts/gmail_wake_run.py)은 Opus high로 고정. 기기 기본 모델(Fable)을 쓰지 않는다"
     },
     "chalna_assistant": {
       "provider": "anthropic",
@@ -156,14 +270,15 @@
     },
     "voice_reconstruction": {
       "provider": "codex",
-      "model": "gpt-6-astra",
-      "effort": "medium"
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "note": "2026-12-01 사용자 지정: 최신 GPT-6.2 Astra로 갱신(이전 gpt-6-astra)"
     },
     "voice_judgment": {
       "provider": "anthropic",
-      "model": "claude-fable-5-1",
+      "model": "claude-fable-5-2",
       "effort": "high",
-      "note": "2026-11-02 최신 Fable로 갱신(이전 claude-fable-5)"
+      "note": "2026-12-01 사용자 지정: 최신 Fable 5.2로 갱신(이전 claude-fable-5-1)"
     },
     "podcast_audio_event_trial": {
       "provider": "huggingface",
