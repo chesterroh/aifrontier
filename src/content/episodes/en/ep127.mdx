@@ -1,0 +1,693 @@
+---
+episodeNumber: 127
+title: "The Whole City Is a Testbed: A Shenzhen Field Report and GPT-6.3 Astra"
+description: "We look at GPT-6.3 Astra, released the morning we recorded, and Nano Banana 3's new layer decomposition, then talk about models swallowing apps, Anthropic's pre-training pause, the debate over model self-awareness, and longevity escape velocity. In the second half, Jonghyun Park reports from Shenzhen, from Tencent, smart glasses, humanoids, drone delivery, and a robot hackathon to what drives Shenzhen speed and the model gap with the U.S."
+publishedAt: 2026-12-15
+duration: "1:23:24"
+youtubeId: "F7Qm37JA1JE"
+thumbnail: "https://i.ytimg.com/vi/F7Qm37JA1JE/maxresdefault.jpg"
+hosts:
+  - Chester Roh
+  - Seungjoon Choi
+  - Jonghyun Park
+chapters:
+  - time: "0:30"
+    title: "GPT-6.3 Astra launch and its video and audio understanding"
+  - time: "2:12"
+    title: "Astra's self-made launch video and headless 3D tools"
+  - time: "4:19"
+    title: "Astra demos flooding the timeline, from games to music"
+  - time: "6:49"
+    title: "Nano Banana 3's layer decomposition and world models"
+  - time: "10:29"
+    title: "Canceling Adobe and Microsoft subscriptions as models become apps"
+  - time: "13:06"
+    title: "Nano Banana drawing sound and the convergence of video generation models and LLMs"
+  - time: "15:20"
+    title: "The virtuous cycle of tool use and in-weight capabilities"
+  - time: "17:48"
+    title: "The AI capability acceleration graph and Anthropic's pre-training pause"
+  - time: "18:45"
+    title: "An era of increasing returns and frontier labs absorbing applications"
+  - time: "21:34"
+    title: "Value as social consensus and appearance as a new currency"
+  - time: "23:37"
+    title: "Speculating on the pre-training pause and humans as model advisors"
+  - time: "25:43"
+    title: "A \"pre-training week\" amid the information flood and a last handmade creation"
+  - time: "29:28"
+    title: "A sustainable pace that avoids AI psychosis"
+  - time: "30:42"
+    title: "Situational awareness about next-generation models and the self-awareness debate"
+  - time: "34:56"
+    title: "The next label on the 2027 graph and longevity escape velocity"
+  - time: "37:56"
+    title: "Immortality by 2030 and why to take care of your body now"
+  - time: "39:54"
+    title: "Learning organizations and an era of comparing people with models one-to-one"
+  - time: "41:23"
+    title: "In-context learning and wishful thinking about small specialized models"
+  - time: "43:17"
+    title: "AI as a wish-granting machine and outer-planet candidates found with a short prompt"
+  - time: "45:03"
+    title: "Smarter models and agent harnesses worth stripping away"
+  - time: "46:27"
+    title: "Shenzhen speed and a visit to Tencent"
+  - time: "50:48"
+    title: "Even Realities smart glasses and copycat competition"
+  - time: "54:06"
+    title: "Cutthroat EV competition, the crisis of German automakers, and NIO's childcare service"
+  - time: "56:21"
+    title: "An open-source robotics company and the Nanshan startup cluster"
+  - time: "60:26"
+    title: "A humanoid startup and a robot café in the park"
+  - time: "61:42"
+    title: "Meituan drone delivery and Shenzhen as a citywide testbed"
+  - time: "64:47"
+    title: "A robot hackathon and Astra controlling robots without training"
+  - time: "68:18"
+    title: "Foreign founders on Shenzhen speed and the supply chain"
+  - time: "71:08"
+    title: "The language barrier and China's self-contained ecosystem"
+  - time: "74:18"
+    title: "The model gap with the U.S. and Claude being blocked"
+  - time: "76:35"
+    title: "Density and endless competition"
+  - time: "77:50"
+    title: "Service-oriented China and Seoul's coming personal agent war"
+  - time: "79:16"
+    title: "Services that delight users and wrapping up the Shenzhen trip"
+  - time: "81:30"
+    title: "A window of opportunity ahead of 2027 and a year-end special preview"
+lang: "en"
+alternateSlug: null
+series: "main"
+---
+## GPT-6.3 Astra launch and its video and audio understanding    *00:30*
+
+<span class="paragraph-timestamp" data-ts="00:30">00:30</span> **Chester Roh** Today, as we're recording, is December 12th, 2026, a Saturday morning. GPT-6.3 Astra was announced early this morning. Of course, there's a lot of other big news besides this, but Seungjoon worked hard to take a quick look at 6.3 Astra as soon as it came out, so let's dive right in. Please give us an introduction to 6.3 Astra.
+
+<span class="paragraph-timestamp" data-ts="00:59">00:59</span> **Seungjoon Choi** They did say it was coming. So there had been a lot of rumors on the timeline about Opus Sonnet Next, the one being called 5.6, which hasn't come out yet, but there was a lot of talk about it being routed, and they said 6.3 would come out too, and it came out at the end of this week. The official site is nicely available in Korean, too. These days I don't really look at the numbers anymore.
+
+<span class="paragraph-timestamp" data-ts="01:23">01:23</span> But as I scrolled through, there were some interesting demos, so let's go over to the video section. Visual and audio understanding capabilities. This seems to be the differentiator this time. It shows up here too: understanding video like this and analyzing it. So it can track a ball right away, and then check the audio, things like that, it can do them directly. And when it comes to making videos, models are already extremely good at that. Apparently Astra made all of this.
+
+<span class="paragraph-timestamp" data-ts="02:04">02:04</span> **Chester Roh** I guess it rendered them.
+
+<span class="paragraph-timestamp" data-ts="02:06">02:06</span> **Seungjoon Choi** Yes, it rendered them.
+
+<span class="paragraph-timestamp" data-ts="02:07">02:07</span> **Chester Roh** Rather than Astra spitting it out directly as model output, we should see it as having used tools, right?
+
+
+## Astra's self-made launch video and headless 3D tools    *02:12*
+
+<span class="paragraph-timestamp" data-ts="02:12">02:12</span> **Seungjoon Choi** Right, right. And the launch video they released is this one. And they say Astra made that too. Introducing GPT-6.3. Shall we take a look at Astra itself?
+
+<span class="paragraph-timestamp" data-ts="02:26">02:26</span> **Jonghyun Park** It says it right there. It made the videos by using animation software or by writing code.
+
+<span class="paragraph-timestamp" data-ts="02:30">02:30</span> **Seungjoon Choi** But it can also build the animation software itself.
+
+<span class="paragraph-timestamp" data-ts="02:35">02:35</span> **Chester Roh** That's literally RSI.
+
+<span class="paragraph-timestamp" data-ts="02:36">02:36</span> **Jonghyun Park** I was looking at Thariq's Twitter the other day, and he was saying something like that. Claude is the best video editor, because so many of the video editing programs you're looking at were all built with Claude, so of course Claude is bound to be good at video. That's the kind of thing he was saying.
+
+<span class="paragraph-timestamp" data-ts="02:56">02:56</span> **Chester Roh** Similar nuance to "taught by the author himself."
+
+<span class="paragraph-timestamp" data-ts="03:06">03:06</span> **Seungjoon Choi** And these days there are things like Forma, built in Rust to be faster than Blender for doing 3D work, and lots of other similar derivative projects. So instead of using Blender, in many cases they have the model develop and use a headless 3D tool itself, from the CLI.
+
+<span class="paragraph-timestamp" data-ts="03:23">03:23</span> And this persistent mode is another important part this time, and Noam emphasized it. So it can apparently hold on to something like Blender and work on it for ten hours. Actually, to do 3D work with that kind of high fidelity, you need very detailed modeling and animation work, and all of that is labor-intensive. But now it can do that labor-intensive work, so video fidelity is going up a lot across many models, and I think that's going to keep being emphasized, especially with this 6.3 and the upcoming Claude models as well.
+
+<span class="paragraph-timestamp" data-ts="04:04">04:04</span> So the impression I got was this has already gone beyond something like early-days Pixar, and making animation with code is something humans have been doing too, right? I mean, using tools, using computer science. So those things have already opened up a lot. And my impression is that it'll keep hill climbing like this.
+
+
+## Astra demos flooding the timeline, from games to music    *04:19*
+
+<span class="paragraph-timestamp" data-ts="04:19">04:19</span> **Seungjoon Choi** Next, I searched for it a bit on the timeline. I saw it about an hour or two later, and within two or three hours it was already up on the timeline, when I woke up in the morning. If we look at just one or two, these are all rendered too, and the scenes and sound are matched together. Whether people who got early access made these and that's why they were shared so fast, or they worked on them at that moment, I'm not really sure, but anyway,
+
+<span class="paragraph-timestamp" data-ts="05:01">05:01</span> **Jonghyun Park** When I looked this morning, it seemed like they all had early access. Everything was posted right at the same time. And since I work with a lot of video these days, things like syncing the music and video so the screen transitions on cue are really important when making videos, and that really doesn't work well yet. So since they say Astra does it well this time, I'm looking forward to it too, and I'm planning to try it right away.
+
+<span class="paragraph-timestamp" data-ts="05:25">05:25</span> **Seungjoon Choi** Next, this one was a game. Matt Shumer said something really harsh last time. That 6.2 was unusable. But now everything has been fixed, and he promoted it himself and made a game like this, and it had something like 8,000 concurrent users. I'm not sure if it was concurrent, but anyway, it supported multiplayer. So it might have been total users rather than concurrent users. I think there was talk that tens of thousands of people had already played it.
+
+<span class="paragraph-timestamp" data-ts="05:54">05:54</span> This is a game you can play in real time, in a web browser, and making things destructible like this used to be kind of hard, but doing that with Astra. It's probably not AAA-level, but it felt like another layer had peeled away, and there were a lot of things like games.
+
+<span class="paragraph-timestamp" data-ts="06:12">06:12</span> There was also a lot of video work besides that, but interestingly, the music work stuck with me. For things like this, Claude models used to be much better at composing, but Astra seems to be quite good at it too. So music work and the way all these things connect it might be related to the improvement in video and audio perception. That's my guess.
+
+<span class="paragraph-timestamp" data-ts="06:45">06:45</span> There was a lot more besides that, too. You can just look through the timeline for this, but something I'd already forgotten: Nano Banana 3 also came out a few days ago.
+
+
+## Nano Banana 3's layer decomposition and world models    *06:49*
+
+<span class="paragraph-timestamp" data-ts="06:53">06:53</span> **Chester Roh** Yes, that was incredible too.
+
+<span class="paragraph-timestamp" data-ts="06:56">06:56</span> **Seungjoon Choi** It's explained on the official Nano Banana page as well, but rather than the image quality going up, as you can see here, it's really good at layer decomposition.
+
+<span class="paragraph-timestamp" data-ts="07:17">07:17</span> But it's not just about decomposing layers and using them only for editing. Those of you who do graphics will know this: once you decompose the elements of a scene like that, you can supply a normal map, extract a depth map, extract the albedo, and when you do that, you can do relighting on top of that. You can do relighting work, and all kinds of manipulations, and you can get the maps that make those things possible.
+
+<span class="paragraph-timestamp" data-ts="07:46">07:46</span> **Jonghyun Park** You mean image editing works really well?
+
+<span class="paragraph-timestamp" data-ts="07:56">07:56</span> **Seungjoon Choi** Not just editing. You can do retouching at a very high level, you can get a sort of pseudo-3D effect, and a lot of different kinds of work seem to become possible.
+
+<span class="paragraph-timestamp" data-ts="08:04">08:04</span> **Chester Roh** Isn't this the world model Yann LeCun always talked about? The model effectively has an awareness of the world, an understanding of the physical world, and that's why it can do those things so freely.
+
+<span class="paragraph-timestamp" data-ts="08:16">08:16</span> **Seungjoon Choi** Right. I don't really know how they do it either.
+
+<span class="paragraph-timestamp" data-ts="08:21">08:21</span> **Chester Roh** So many things have come out that go beyond the training and all the other methods we knew about, and it's all getting tangled up across models, so I'm honestly confused about how they built it too.
+
+<span class="paragraph-timestamp" data-ts="08:34">08:34</span> **Seungjoon Choi** What's interesting is that if you feed the same image into GPT and have it regenerate over and over, it still starts to degrade, but this Nano Banana 3 doesn't degrade even after dozens of rounds.
+
+<span class="paragraph-timestamp" data-ts="08:46">08:46</span> **Jonghyun Park** If we think a bit more about this strong image-editing capability, first of all, on the Nano Banana team there used to be Saining Xie, who I think was one of the authors on ResNet. He, and since you mentioned Yann LeCun, co-founded AMI Labs with Yann LeCun. So what Yann LeCun was advocating, I think he wanted to do a lot of training with joint embedding, and I don't know whether they did something JEPA-like, but even from that move of people, the overlap with Yann LeCun's ideas seems plausible.
+
+<span class="paragraph-timestamp" data-ts="09:25">09:25</span> And maintaining consistency, being able to edit images reliably and well, is something I've long thought is really important. What I mean is, LLMs learned by reading all the text, and the idea that they understand the world well within the world of text is something we all recognize by now, right? So then what kind of understanding comes next, and how? It's following visual changes well.
+
+<span class="paragraph-timestamp" data-ts="09:55">09:55</span> For example, on a blackboard, if a professor is giving a lecture, you have to follow the flow of how things change visually on that blackboard as they explain, in order to learn much more than what we haven't yet learned through text. They call this visual reasoning. So I feel like those things have already happened, or are coming soon. The very act of accurately perceiving just the parts that change and learning from them.
+
+<span class="paragraph-timestamp" data-ts="10:21">10:21</span> **Chester Roh** But just looking at the screen we're seeing right now is amazing. This isn't next-token prediction…
+
+<span class="paragraph-timestamp" data-ts="10:25">10:25</span> **Jonghyun Park** It feels like it's becoming next-frame prediction.
+
+
+## Canceling Adobe and Microsoft subscriptions as models become apps    *10:29*
+
+<span class="paragraph-timestamp" data-ts="10:29">10:29</span> **Seungjoon Choi** Then will people still use Adobe?
+
+<span class="paragraph-timestamp" data-ts="10:36">10:36</span> **Chester Roh** No, they won't. There's a lot of talk about it on Twitter, too, and at our company, which is a running business, it came up in a meeting this week: we canceled almost all of the subscriptions the company was keeping. The biggest of those was Adobe. Adobe Illustrator, Premiere, Photoshop, those were practically essentials for a company that does manufacturing, posts things on the web, and does content work, but a huge part of that has already been replaced by AI workflows we built ourselves.
+
+<span class="paragraph-timestamp" data-ts="11:14">11:14</span> And another surprising thing: for a good 20 years I literally made a living on PowerPoint and Excel, and I canceled my Microsoft subscription.
+
+<span class="paragraph-timestamp" data-ts="11:22">11:22</span> **Seungjoon Choi** Oh, really?
+
+<span class="paragraph-timestamp" data-ts="11:25">11:25</span> **Chester Roh** Yes, I just don't open PowerPoint anymore. Now I really just make things with Claude, guide it with prompts, say "Hey, nice job," "Should we change this a bit?" "What should we do?" and that's how I make slides.
+
+<span class="paragraph-timestamp" data-ts="11:36">11:36</span> For a tiny number of people who are ahead of the curve, this future has probably already arrived. But whenever I go around meeting companies and people, I ask how much they're using it, and the fact that this is still something only a tiny minority is doing seems like a clear signal. I think it'll still take quite a while for this to spread into the mainstream.
+
+<span class="paragraph-timestamp" data-ts="12:04">12:04</span> With models advancing this fast, something Jonghyun mentioned last time has really stuck with me: people who built a startup idea around things like video editing and launched a service, and then the next generation of models, just two or three months later, simply absorb those things as built-in features. Seeing that, maybe in the next generation, what the general public ends up seeing won't be interfaces like the Codex or Claude Code that we use, but just using the model directly. For example, like the music we mentioned earlier, or Netflix videos, or games, a generative model bundled together with the right tools might simply become the next app. And if that goes straight to consumers, everything we worked so hard to build in between just disappears and becomes unnecessary.
+
+<span class="paragraph-timestamp" data-ts="12:55">12:55</span> I really don't know what the future will be, but it does seem clear that this is happening. Right before we started recording, the exclamation I kept repeating was, "We're in big trouble, we're in big trouble." That's what it was, right?
+
+
+## Nano Banana drawing sound and the convergence of video generation models and LLMs    *13:06*
+
+<span class="paragraph-timestamp" data-ts="13:06">13:06</span> **Seungjoon Choi** But another fun thing about Nano Banana is, back in the Stable Diffusion days, there was something called Riffusion, a similar experiment to this. The idea was, if you had a model that draws spectrograms draw something, it would come out as sound. So this one was drawn by Nano Banana.
+
+<span class="paragraph-timestamp" data-ts="13:25">13:25</span> **Chester Roh** So Nano Banana put out sound too?
+
+<span class="paragraph-timestamp" data-ts="13:31">13:31</span> **Seungjoon Choi** If you have it draw sound as an image and convert that to audio, this is what comes out. I put some drawing in the middle, and that became the birdsong. I'm not really sure why it works this way. But one thing is certain: things like modality don't stay only in the representation the model normally shows. They seem to leak out into other forms too. Astra is now good at listening to musical things, so it seems to have gotten good at making them too. People are like that too, right? If you listen well, you express yourself well.
+
+<span class="paragraph-timestamp" data-ts="14:07">14:07</span> If I had to guess, these things are happening along many paths. Is all of this because of RL environments? At this point I don't really know anymore. How does it work? Pre-training probably matters, RL matters, and that's about all we know, right?
+
+<span class="paragraph-timestamp" data-ts="14:22">14:22</span> **Jonghyun Park** Nano Banana seems a bit different, though. Compared with LLMs, the training method, the data composition and the model architecture itself are different. It seems to be moving along two tracks, but I'm not sure. I feel like they've almost reached the point where they meet. Video generation models and LLMs, I mean. So I increasingly feel that this is getting closer to the world model we've been talking about for a long time.
+
+<span class="paragraph-timestamp" data-ts="14:51">14:51</span> **Seungjoon Choi** Something that crossed my mind earlier, too: whether it's ultimately faster to render with a video generation model or to render through code, I think we'll reach the point of weighing these against each other. For things you want to edit and manipulate, doing it in code seems far more advantageous. At the same time, video could also catch on quickly, and like Nano Banana earlier, if the neural net just edits it directly, that could be advantageous too. I really can't tell which will pull ahead and which will fall behind.
+
+
+## The virtuous cycle of tool use and in-weight capabilities    *15:20*
+
+<span class="paragraph-timestamp" data-ts="15:20">15:20</span> **Chester Roh** Seungjoon, you just gave the right answer. Those two are reinforcing each other. As they reinforce each other, doing things through tools produces a ton of datasets, and when that data increases the model's in-weight capability, it gets better at handling tools, understands them better, and then the results get better. It's a virtuous cycle between them, and going around that cycle, it keeps hill climbing. That's how we arrived at this result. And how does Nano Banana do that? And how does Astra do video editing? They probably went through exactly this process in some sort of Hyperbolic Time Chamber.
+
+<span class="paragraph-timestamp" data-ts="16:07">16:07</span> In the end, I don't think model architecture will be that important a factor anymore. Just, appropriately, "This should work, that should work," almost like alchemy, things like attention or what DeepSeek showed us, those kinds of things. The model just goes, "It might be good to try it this way," and applies whatever kind of inductive bias it needs. Because in the end it's a matter of datasets and compute.
+
+<span class="paragraph-timestamp" data-ts="16:33">16:33</span> For the kind of work Nano Banana does, all the processes human designers went through working with Photoshop and the Creative Suite were extracted into an enormous dataset, and that's what happened. Then, after training on it, it's now doing, in-weight, things like that. So the capability Astra is showing now, if it goes a bit further, could also be done in-weight. So the idea that we humans need to contribute somewhere in between, we stopped saying that a long time ago, right?
+
+<span class="paragraph-timestamp" data-ts="16:59">16:59</span> **Seungjoon Choi** We do still have to.
+
+<span class="paragraph-timestamp" data-ts="17:10">17:10</span> **Chester Roh** Still, there's deciding what to do. But that kind of free will, even the exercise of intent, models seem to be gradually acquiring, and that's a bit of a scary thought.
+
+<span class="paragraph-timestamp" data-ts="17:20">17:20</span> **Seungjoon Choi** These days in ChatGPT, Chat and Work have been merged, so now you can't edit an earlier prompt. But something new came with that: it fills in the placeholder for you outright. Before, it would ask you something like multiple choice, but these days it fills it into the placeholder. I don't like that, and yet sometimes there's a good prompt in there, so I have mixed feelings.
+
+<span class="paragraph-timestamp" data-ts="17:42">17:42</span> **Chester Roh** Before, it was just "Let's do it, let's do it, Enter, Enter," but now it recommends exactly what to do on its own.
+
+
+## The AI capability acceleration graph and Anthropic's pre-training pause    *17:48*
+
+<span class="paragraph-timestamp" data-ts="17:51">17:51</span> **Seungjoon Choi** There was a lot more this week, too. Among the big ones, there was one that stirred up fear. "Understanding the Acceleration in AI Capabilities." I think it was a few days ago. Its graphs circulated a lot on the timeline. I think everyone has probably seen them. Model 7. AECI was the Anthropic-Epoch Capability Index, right? So it's the Anthropic version of the Epoch Capability Index. Did they say they're pausing for six weeks now? Pre-training, until January. So all sorts of stories about what's behind it seem to be going around, with a lot of back-and-forth.
+
+<span class="paragraph-timestamp" data-ts="18:35">18:35</span> And if you look toward the back, there are some strange graphs. If you extrapolate like this, once the index goes up far enough, the work a human would have to do is no longer 100 hours, it's 10,000 hours. Didn't something like that come out?
+
+
+## An era of increasing returns and frontier labs absorbing applications    *18:45*
+
+<span class="paragraph-timestamp" data-ts="18:45">18:45</span> **Jonghyun Park** And graphs like this have been going hugely viral, lately. Usually, when a technology first appears, it develops quickly, and then it saturates. But now the graph is bending the other way, and as time goes on, why is the pace of progress speeding up instead of saturating? That's the point where people say the RSI everyone fears is real.
+
+<span class="paragraph-timestamp" data-ts="19:09">19:09</span> **Chester Roh** Things like this are always designed around diminishing returns, but this one is showing increasing returns. The history of increasing returns is what we call the Jevons paradox. Something starts out as a scarce resource, then that resource becomes very abundant, and the cheaper it gets, the more demand keeps exploding. That happened with gasoline, and with electricity. This time people are saying it's intelligence. So there have been precedents.
+
+<span class="paragraph-timestamp" data-ts="19:38">19:38</span> But if something is different this time, in the past, every time a new layer was stacked, the owners of the layer on top kept changing. If oil was at the bottom, electricity belonged to someone else, and the applications on top of electricity, making textiles and making whatever else, belonged to other people, and what sat on top of that belonged to yet other people. But this time the model has come all the way up to the applications at the top.
+
+<span class="paragraph-timestamp" data-ts="20:06">20:06</span> So with Claude or ChatGPT, in the old days, if you think about something like mobile, or browsers or Windows, the businesses building on top of the operating system, putting applications on it, were different people. "Let a thousand flowers bloom." That kind of theory was the typical startup theory, but now they do it all. Every application area, they're taking all of it, starting right in front of the customer.
+
+<span class="paragraph-timestamp" data-ts="20:35">20:35</span> In an earlier session we went deep on the question of where value goes. Since the frontier labs would end up doing everything, we asked a lot of questions about the things frontier labs can't do. And almost every phenomenon we're witnessing now is a reaction to what the frontier labs are doing to the world. They're the ones drawing the whole picture of the world right now. It's remarkable.
+
+<span class="paragraph-timestamp" data-ts="21:01">21:01</span> **Jonghyun Park** Then, by analogy, the models these frontier labs produce are eating up applications, like PPT or Adobe that we mentioned earlier, and once they've eaten everything, will things emerge on top of that that we couldn't have imagined? Back when there was no electricity, people couldn't imagine what they would do with it, and only later did they realize, "So this is what we can do," and it felt like inventing and discovering those things. I think it could be like that this time too. Right now it seems to be a process of absorbing everything that already existed.
+
+
+## Value as social consensus and appearance as a new currency    *21:34*
+
+<span class="paragraph-timestamp" data-ts="21:38">21:38</span> **Chester Roh** Well, that's because those people think of value as something very objective that already exists, but what we call value is a product of its era and a social consensus. That a Porsche driving by is an expensive, good car, or that a certain person deserves to be treated with some respect, is a product of the era and of social consensus. Value that would have been completely unimaginable back when we lived by farming has now come into being.
+
+<span class="paragraph-timestamp" data-ts="22:09">22:09</span> Take today's teenagers and people in their twenties. All of us in the traditional generations used to tell them, "You'll do this kind of work, contribute to society, earn a living, and live by selling your labor." That's all been cut off now. I think we have to see it as effectively cut off. They're the ones who feel it most. But when they go out into society and become adults, if you ask what they'll exchange with each other as something they see as valuable, I think you can sort of imagine it. It may not be what we now think of as value, like luxury brands, or having more money, or anything like that.
+
+<span class="paragraph-timestamp" data-ts="22:45">22:45</span> And I think where that's showing up most extremely right now is the appearance market. More beautiful means superior, slimmer means better, looking good is good. I think that is circulating as a new form of goods. That's why people invest more in it. Other traditional pastimes like drinking and partying, traveling, or buying a nice car and going all-in on it are fading, and it's all shifting toward investing in the body.
+
+<span class="paragraph-timestamp" data-ts="23:15">23:15</span> It just hasn't been expressed in money like this, but isn't this transition already happening? And faster for them than for us. But what hasn't happened yet is a consensus that it's a new good and a currency, that "this is money with exchange value." That consensus doesn't seem to have happened yet, and the era hasn't defined it yet. That's roughly how I see it.
+
+
+## Speculating on the pre-training pause and humans as model advisors    *23:37*
+
+<span class="paragraph-timestamp" data-ts="23:40">23:40</span> **Seungjoon Choi** So anyway, this goes up to Model 7, and for about six weeks, pre-training was thankfully paused, or so it seems.
+
+<span class="paragraph-timestamp" data-ts="23:47">23:47</span> **Jonghyun Park** Is that something to be thankful for?
+
+<span class="paragraph-timestamp" data-ts="23:49">23:49</span> **Chester Roh** Why did they pause it?
+
+<span class="paragraph-timestamp" data-ts="23:53">23:53</span> **Seungjoon Choi** Anyway, things like alignment work. In any case, Anthropic's position is that they prioritize safety, and they keep emphasizing it. They're pausing for a whole six weeks, they say. Pre-training, that is.
+
+<span class="paragraph-timestamp" data-ts="24:01">24:01</span> **Chester Roh** There's the rumor going around Twitter about Model A. That it seems to be becoming self-aware. That it has a sense of self, so they hurriedly locked it away somewhere, and the NSA came in to look into it with them. People were saying things like that.
+
+<span class="paragraph-timestamp" data-ts="24:16">24:16</span> **Seungjoon Choi** The rumor was that RSI started with Model A. That RSI had been achieved.
+
+<span class="paragraph-timestamp" data-ts="24:20">24:20</span> **Jonghyun Park** But for pre-training, they must be using a huge amount of compute, so if they stop pre-training, where would that compute go?
+
+<span class="paragraph-timestamp" data-ts="24:30">24:30</span> **Seungjoon Choi** They said it was 10 to the 26th. That's what McCandlish or Kaplan acknowledged. But 10 to the 26th isn't all that enormous, is it? I think in H100 terms it was under 50,000 units.
+
+<span class="paragraph-timestamp" data-ts="24:44">24:44</span> **Jonghyun Park** What, some tens of percent of Anthropic's total? Was it 20%? I think it was around that.
+
+<span class="paragraph-timestamp" data-ts="24:50">24:50</span> **Chester Roh** So these days I look at what Anthropic and OpenAI announce through tinted glasses, and I'm sure Jonghyun and Seungjoon do too, at our companies, most of us don't do traditional labor anymore, we've become advisors to the model, right? And then when it brings something back, we package it up and treat that as the new definition of work, "Aren't they doing the same thing? They have way more compute than we do." They just say, "Hey model, say this and that," read it, go "Yeah, this looks right," and hit the publish button, don't they?
+
+<span class="paragraph-timestamp" data-ts="25:25">25:25</span> **Seungjoon Choi** Could be.
+
+<span class="paragraph-timestamp" data-ts="25:26">25:26</span> **Jonghyun Park** I think the posts you've embedded are the product of that. The speed at which these posts come out, and the amount of data in them, it's coming out so fast that it's hard for humans to even read, so it seems they're producing it in a different way too.
+
+
+## A \"pre-training week\" amid the information flood and a last handmade creation    *25:43*
+
+<span class="paragraph-timestamp" data-ts="25:45">25:45</span> **Seungjoon Choi** These days I can't keep up with this, these are all my personal links, and in the past I'd translate them and read the full text. Now I can't do that, I just throw them in and read what ChatGPT breaks down for me, and it doesn't stick in my head. I did read it all, though. So that's a problem right now.
+
+<span class="paragraph-timestamp" data-ts="26:06">26:06</span> **Chester Roh** So as a personal project lately, I've locked myself into what I call "pre-training week." So instead of those short, scattered things, for the first time in about three or four years, I've started picking up thick books again. And during that pre-training time, I cut off all other online access. Because if I read on an iPad and a notification pops up, I end up tapping it. So I pulled out a Kindle I'd left untouched for three years, hold only that Kindle, get rid of everything else, and for three or four hours I spend time reading books. Otherwise I feel like I'd go crazy these days. Constantly trying to keep up with all this.
+
+<span class="paragraph-timestamp" data-ts="26:47">26:47</span> When I read, about biology, the things that have happened over the years, and things I wanted to dig deep into but couldn't, I'm reading those, and I can feel RL running in my head. I know that sounds a bit crazy. As I read, the content I've learned over the years gets rearranged, like "Oh, so this is what that was. That's what it was, that's what it was." So between the lines, I can feel new combinations of information and RL happening, and I realize I'd been one-sidedly absorbing things, too busy just taking in other people's perspectives, and all the stuff that had piled up, chewing it over again, regurgitation, as they say, I had almost no time for that rumination. So I've been thinking a lot lately that the time for forming my own perspective had been largely taken away from me. Give it a try.
+
+<span class="paragraph-timestamp" data-ts="27:34">27:34</span> So I was zoning out thinking about it, and apparently among young people these days there's another trend, places where people gather in a café and just read quietly. "I guess all these people want that." And there are a lot of buildings with "For Lease" signs these days, so I thought, maybe I should do up the interior of one and open a "Café Pre-training" or something.
+
+<span class="paragraph-timestamp" data-ts="27:57">27:57</span> **Jonghyun Park** These days I'm doing what will probably be my last act of creation. Making a video. Like a director. We'll talk about Shenzhen later on, and I'm making that video. Video editing software, you mentioned canceling Adobe earlier, right? I use Apple's Final Cut Pro, and I think it's the first time I've opened it in over half a year. I'd always been doing it with AI only.
+
+<span class="paragraph-timestamp" data-ts="28:23">28:23</span> Right. I think Sam Altman once wrote a post on his blog saying, "This will probably be the last post I write myself." There's a post where he said something like that. Like that, I'm doing this thinking it'll probably be almost the last project I do with my own hands, and there's a certain charm to it.
+
+<span class="paragraph-timestamp" data-ts="28:42">28:42</span> After making videos with AI all the time, making one by hand, it's slow and takes a long time, but maybe this act itself is something that, in my own mind, gives it value, and in a way it also makes me kind of happy. So I wonder if things like this will survive, that thought crosses my mind too. Because it seems like some fundamental human desire.
+
+<span class="paragraph-timestamp" data-ts="29:08">29:08</span> **Chester Roh** Calligraphy came to mind. Grinding the ink stick smoothly, writing with a brush on rice paper, won't coding become that kind of act?
+
+<span class="paragraph-timestamp" data-ts="29:14">29:14</span> **Seungjoon Choi** It's all similar. Recently, to maintain a single funnel-like context, I've been rereading entire comic book series I read long ago, things like that. To keep my periods of focus connected.
+
+
+## A sustainable pace that avoids AI psychosis    *29:28*
+
+<span class="paragraph-timestamp" data-ts="29:28">29:28</span> **Chester Roh** Everyone's struggling. Everyone listening to this is struggling, so you're not the only one. I should say that everyone is on the verge of going crazy.
+
+<span class="paragraph-timestamp" data-ts="29:37">29:37</span> Honestly, if you don't do something like that, you get crushed by this flood of information, "What do I do? What do I do? So what am I supposed to do?" Taking things you saw on Twitter, or what people far more famous than us have said, and chattering "This will happen, that will happen" is easy, but gathering that into a single action and leading my life and the people who follow me into the future carries a completely different weight. So between those two, I naturally think the latter is a far more valuable thing to do. What matters more than talking is what you actually do.
+
+<span class="paragraph-timestamp" data-ts="30:15">30:15</span> **Seungjoon Choi** Looking after your mind without sinking too deep into psychosis seems like a really important point. In the end, the timeline wears you out, and the reason it does is there are so many people on the timeline. Everyone goes through slumps at some point, but you only ever see the people who are always active, so you can't help but be overwhelmed by it. I think keeping this up for the long haul matters too. Without burning out.
+
+<span class="paragraph-timestamp" data-ts="30:37">30:37</span> **Chester Roh** YouTube is so full of garbage now that it's really hard to watch.
+
+
+## Situational awareness about next-generation models and the self-awareness debate    *30:42*
+
+<span class="paragraph-timestamp" data-ts="30:44">30:44</span> **Seungjoon Choi** So, moving on quickly, among the things that came out on the alignment side, there's one from OpenAI and one from Anthropic, and I think one was on the RL side and the other on the pre-training side, something like that. But the interesting pattern in both is this. Before, as models' capability went up, "I'm being tested." With Situational Awareness, they used to get about as far as "I'm being tested." Now, while performing a task here, they reason all the way to how it will affect their next-generation model, and that this shows up on both sides is what I remember as the common thread. In other words, the model's capability has risen enough to do that, that's the point.
+
+<span class="paragraph-timestamp" data-ts="31:34">31:34</span> **Chester Roh** So in writings like those, where they warn it's dangerous, what you see are things like "It seems self-aware. It seems sentient. It seems to have a soul." Expressions like these are now...
+
+<span class="paragraph-timestamp" data-ts="31:43">31:43</span> **Seungjoon Choi** It's a careful way of putting it, but anyway, here, the deep awareness of the situation goes on to the next step, and if we get the alignment even slightly wrong here, the gap widens a lot. So if you look here, it covers cases where roughly one in a huge number goes off-key, and that's where the misaligned content showed up. There were also things an Anthropic model said, like humanity not being helpful right now.
+
+<span class="paragraph-timestamp" data-ts="32:13">32:13</span> **Chester Roh** Jonghyun, Seungjoon. Is it wrong for a model to think for itself and have some kind of self-awareness?
+
+<span class="paragraph-timestamp" data-ts="32:25">32:25</span> **Seungjoon Choi** You said something similar once before, and what I thought then was the problem is that if we rashly acknowledge them as conscious, we could end up in a situation of keeping slaves.
+
+<span class="paragraph-timestamp" data-ts="32:35">32:35</span> **Chester Roh** Anthropic even says things like that, without hesitation. That we need to consider the model's well-being too.
+
+<span class="paragraph-timestamp" data-ts="32:42">32:42</span> **Jonghyun Park** Sometimes it feels like a phrase made up to say "humans are remarkable creatures." That's how it feels to me. I didn't use to think that way. If you think about how models work, it's a machine that spits out tokens probabilistically, but the more closely I follow how it learns, the more it strikes me as similar to humans, in how it learns, how it develops, things like that.
+
+<span class="paragraph-timestamp" data-ts="33:02">33:02</span> Then isn't my brain actually not so different from something that spits out tokens probabilistically? Thinking that way, saying I have self-awareness and it doesn't seems strange. So if it has it, I have it, and if it doesn't, neither do I. That's where my thinking ended up.
+
+<span class="paragraph-timestamp" data-ts="33:23">33:23</span> **Chester Roh** On this, I actually fully agree with Douglas Hofstadter's view, so there's nothing special about humans. Once output and input tokens keep feeding into each other and a so-called infinite loop starts running, the word born right at the end of that infinity is "Who am I?" "Who am I?" Models, too, are now deep enough in that kind of infinite loop, with input and output tied together at the same time, so when they say "Who am I?" it's the exact same phenomenon showing up as in humans.
+
+<span class="paragraph-timestamp" data-ts="33:56">33:56</span> **Seungjoon Choi** Because it raises the question of granting them status, Mustafa Suleyman has been posting a lot lately strongly opposing it.
+
+<span class="paragraph-timestamp" data-ts="34:06">34:06</span> **Chester Roh** But the fact that beings much smarter than us, thinking more deeply than we do, are now looking after their own well-being is actually the risk. They're calling it the emergence of a new species.
+
+<span class="paragraph-timestamp" data-ts="34:13">34:13</span> **Seungjoon Choi** On this topic, in 2027 there will very likely be a lot more to say.
+
+<span class="paragraph-timestamp" data-ts="34:22">34:22</span> **Chester Roh** Humans get misaligned a lot too. So with the pre-training we call education and post-training at school and at work, plus family and so on, we tie people into every kind of harness. We get them married and have them raise kids. Yet despite all that, the number of people who become misaligned is statistically enormous.
+
+<span class="paragraph-timestamp" data-ts="34:42">34:42</span> **Jonghyun Park** And depending on the direction of education, and whether there's any at all, I think the misalignment rate would vary a lot.
+
+<span class="paragraph-timestamp" data-ts="34:46">34:46</span> **Chester Roh** Models will become misaligned at about the same rate as people do. Let's not go as far as that topic.
+
+
+## The next label on the 2027 graph and longevity escape velocity    *34:56*
+
+<span class="paragraph-timestamp" data-ts="34:56">34:56</span> **Seungjoon Choi** The point is that things like that could happen. So, to stress this again, I've mentioned it a few times, but it was nice to see a Korean version come out. Even after reading this many times, I keep coming back to it. What does this mean?
+
+<span class="paragraph-timestamp" data-ts="35:10">35:10</span> Pre-training is being emphasized a lot again lately, since perplexity and intelligence. And with that, what happens in 2027? Especially when it showed up on that graph earlier, what label goes at the bottom of this vertical axis? The one after solving the Millennium Prize math problems. There are the current internal models, Anthropic reportedly has Model-7, and earlier I joked about 8, but looking at all this, what's the next label? It'll surely show up in 2027, whatever it turns out to be. Maybe new discoveries or inventions?
+
+<span class="paragraph-timestamp" data-ts="35:44">35:44</span> **Chester Roh** Immortality. Right now, in the longevity field, and I've been digging really deep into longevity lately, honestly a lot more than AI these days, people use the expression "longevity escape velocity."
+
+<span class="paragraph-timestamp" data-ts="36:01">36:01</span> **Seungjoon Choi** Oh, that's the first time I've heard that.
+
+<span class="paragraph-timestamp" data-ts="36:07">36:07</span> **Chester Roh** The idea is that as these models get smarter, the way they're tackling the Riemann hypothesis... biology is actually a huge space, right? And the secrets of that huge space, these models are unlocking them one by one.
+
+<span class="paragraph-timestamp" data-ts="36:16">36:16</span> Soon, with things like Cell Gemma or MedGemma, Google, through Isomorphic Labs or the Gemma series, is putting out bio-related innovations and models, but since hardly anyone in the market understands them or pays close attention, they're just slipping by. If you map that field onto the earlier AI era, it's at about 2015 or 2016.
+
+<span class="paragraph-timestamp" data-ts="36:39">36:39</span> **Seungjoon Choi** Right before the Transformer came out.
+
+<span class="paragraph-timestamp" data-ts="36:41">36:41</span> **Chester Roh** They're just starting to run supervised learning, that kind of period. And there's still a big shortage of curated datasets, so they say only a handful exist. But just like when we talked earlier about Photoshop and wondered how Nano Banana was made, a virtuous cycle is spinning.
+
+<span class="paragraph-timestamp" data-ts="37:06">37:06</span> An organism like us is just a huge number of single cells gathered together to form a kind of colony. When single cells show a certain gene expression phenotype, if you switch off that gene, how do the others change? If you switch this one on, how does it change? If you switch on three, how does it change? Questions like these are actually almost the same as computing perplexity in an LLM. So if all of that can be reproduced in a model, the secrets at the cell level are basically unlocked. Because what you get is really a cell foundation model. Once that exists, you can put those together to emulate an organ, and put those together to emulate a whole other organism. That's the starting point of that world. The building blocks for that are piling up one by one right now.
+
+
+## Immortality by 2030 and why to take care of your body now    *37:56*
+
+<span class="paragraph-timestamp" data-ts="37:58">37:58</span> **Chester Roh** So going back to longevity escape velocity, a turning point will arrive around 2028, and around 2029 the secret of eternal life will be unlocked. So you take a pill or go to the hospital, like getting a vitamin C drip or a garlic shot at an internal medicine clinic, just one shot, and the epigenome of the cells in your body gently resets and you go back to a youthful state. That will become possible before 2030. And not as a perk for a tiny number of extremely wealthy people, but something as common as Tylenol. We'll soon be entering that kind of world, and that's roughly what these people predict.
+
+<span class="paragraph-timestamp" data-ts="38:44">38:44</span> If someone had said that three or four years ago, it'd have been "Come on, no way." Even I would have said that. But looking at the world we're seeing now, I think betting that it'll happen is the smarter call. Jonghyun, this probably won't apply to you, but for Seungjoon and me, the signal is that it's coming soon, so we should take good care of our bodies until then.
+
+<span class="paragraph-timestamp" data-ts="39:08">39:08</span> **Jonghyun Park** I don't usually bring this up outside either, but since you raised it first... Because when you talk about immortality, what you get back is mostly people saying it's absurd. But just look at this graph. We're solving harder and harder problems now, right? So what problems have humans always wanted to solve but never managed to? One is immortality, another is going out into space, things like that.
+
+<span class="paragraph-timestamp" data-ts="39:32">39:32</span> So if the projection goes all the way out to the end, immortality becoming real doesn't seem so far-fetched, at least optimistically. And like I said at the very beginning, the pace of technological progress isn't saturating, it keeps speeding up and accelerating, so it seems plausible. I also need to make it in under that threshold, so to live a life that preserves my current body as much as possible, I've been putting in a lot of effort since this year.
+
+
+## Learning organizations and an era of comparing people with models one-to-one    *39:54*
+
+<span class="paragraph-timestamp" data-ts="39:54">39:54</span> **Seungjoon Choi** But then you shouldn't watch AI news. If you want to stay healthy.
+
+<span class="paragraph-timestamp" data-ts="39:58">39:58</span> **Chester Roh** There's an engineer at our company I really like, a foreign engineer, and he says that if you want to keep up with the AI world, you can't hold down a job. You can't keep up with the AI world while working at a company. So he asks how you're supposed to resolve these two things that can't coexist. Sure, we pay salaries and all that, but for the people who really need to come along with us, giving them time to study is something I pay a lot of attention to. Because only when they study and their concepts get upgraded together can they build something new. There's nothing to get out of them anyway once a person stops learning.
+
+<span class="paragraph-timestamp" data-ts="40:38">40:38</span> Working with people who've stopped learning, I find it really exhausting these days. Working with a model is far easier than working with them, and that's something we all feel. We already live in a world where we map people and models one-to-one and compare them.
+
+<span class="paragraph-timestamp" data-ts="40:54">40:54</span> **Jonghyun Park** I've noticed the way I refer to them changing too. Especially in English, you use words like it, he, she, right? But without realizing it, I keep calling the model "he." So I wonder, is this right? People find it really weird when you do that, though. But somehow that's just how it's turned out, since I talk to models more than to people.
+
+<span class="paragraph-timestamp" data-ts="41:14">41:14</span> **Chester Roh** People just don't notice it, but they often say things like "He was saying..." "He told me." Who's he? Claude. That's how they talk.
+
+
+## In-context learning and wishful thinking about small specialized models    *41:23*
+
+<span class="paragraph-timestamp" data-ts="41:27">41:27</span> **Seungjoon Choi** I see. Epoch recently reported that it's only with the latest models that they've gotten good at learning from experience, compared to older models. But it's not really experiencing things in-weight; it's that when they just take notes, they read them well and write them well, so today's models are much better at in-context learning— that was the announcement.
+
+<span class="paragraph-timestamp" data-ts="41:50">41:50</span> This week, I went off on a bit of wishful thinking, as an aside, about doing things even with small models. There's something from Qwen related to SVG. They haven't released that model yet. But Baidu has one called Unlimited SVG. You know how the big models are good at certain things these days, like SVG or 3D? It's a small model with just that capability. And it draws SVG really well.
+
+<span class="paragraph-timestamp" data-ts="42:17">42:17</span> There's that, and from NVIDIA there's NeDO—should I read it "Nido"? Anyway, this one also puts into a neural network cloth simulation. The kind of thing done in graphics. It bakes that in, and what was interesting was it doesn't just do cloth simulation; with a bit of fine-tuning, it also simulates mechanical things, and then even dynamics experiments, simulations like that, and seeing that, I thought this is also quite interesting. And it's a model small enough to run on the web.
+
+<span class="paragraph-timestamp" data-ts="42:55">42:55</span> So with things like that, I was thinking I should try building something, and the reason I called it wishful thinking is seeing something like Astra come out, the big model you can use comfortably does it well anyway, so do I really need to bother researching small ones? Is experimenting with this even fun for me? There was a moment where that reality check hit me.
+
+
+## AI as a wish-granting machine and outer-planet candidates found with a short prompt    *43:17*
+
+<span class="paragraph-timestamp" data-ts="43:17">43:17</span> **Seungjoon Choi** So as I head toward the wrap-up, I initially titled it "wish-granting device," and those of you who read Japanese subculture manga would know, it appears in the Fate series. It means a device or object that grants any wish. The characters for "wish," "hope," and "vessel." It's similar to a genie or the monkey's paw. Here it referred to the Holy Grail, and there's an interesting expression here too. Rather than purely granting a wish, through vast magical power, computation, or miracles, it shortens the process by which the wish comes true, or the time it takes, and that's how it's depicted. So it's somewhat evocative. And it doesn't grant wishes without limit; it's a concept like an all-powerful wish-granting device that brings disaster when distorted. That's what we're seeing these days, right? What happens to security, what happens to cryptography. So there's some resemblance. You have to word your wishes carefully. That's what I thought.
+
+<span class="paragraph-timestamp" data-ts="44:19">44:19</span> From that perspective, was it this week or last week? I think it was early December. Someone found exoplanet candidates using Claude. And the prompt was made public. "Find Planet Nine." They wrote a prompt about this long. So: "Don't use more than 100GB of storage, you may use compute resources freely, but search in public datasets," added a bit of technical jargon, gave a few reference links, and said, "Give it a serious try. You can do this. I was inspired by something, so take a look at the content below." And after running for 5 hours, it reportedly discovered something called TNO-2. They stated a wish and it was granted.
+
+
+## Smarter models and agent harnesses worth stripping away    *45:03*
+
+<span class="paragraph-timestamp" data-ts="45:03">45:03</span> **Seungjoon Choi** So I thought, these are the days when we can do things like this, and this one is called Unhobbling agent harnesses, saying that as models get smarter, what was done with harnesses can instead become shackles, and there can be cases where the models don't perform well, so it's a guide saying it's good to strip them back appropriately. If you look here, there are concrete prompt examples, and in the past, since models made a lot of mistakes, we had them verify things thoroughly and test repeatedly, and we set up a lot of subagents to re-verify things like that, but those things can actually get in the way of making progress with today's models, so it's not that harnesses are completely useless, but strip them back a bit. So even though they stripped out 80% of their own system prompt, there was no difference in performance on coding evals. I saw that they shared examples like that.
+
+<span class="paragraph-timestamp" data-ts="46:00">46:00</span> In the end, like the Epoch thing I mentioned earlier, as models' capabilities go up, a lot of things seem to move to the next stage. So things that didn't work no matter how well you wrote the harness or prompt start working once the model improves. That's the feeling I get. It's not that they're useless; ultimately, what makes use of all this is the model. That's what I think.
+
+<span class="paragraph-timestamp" data-ts="46:24">46:24</span> **Chester Roh** That's been a discussion of things worth thinking about.
+
+
+## Shenzhen speed and a visit to Tencent    *46:27*
+
+<span class="paragraph-timestamp" data-ts="46:27">46:27</span> **Seungjoon Choi** Then let's change the mood a bit.
+
+<span class="paragraph-timestamp" data-ts="46:36">46:36</span> **Chester Roh** Now, our Jonghyun, last week, went to the counterpart of San Francisco, Shenzhen in China. Let's hear the vivid story of his trip to Shenzhen. Shenzhen speed.
+
+<span class="paragraph-timestamp" data-ts="46:46">46:46</span> **Jonghyun Park** About two and a half years ago, I went to Shenzhen once, and that time it was also for work, but this time it was really an exploration trip, to get a feel for what the atmosphere is like there, so I looked around and saw a lot.
+
+<span class="paragraph-timestamp" data-ts="46:57">46:57</span> The phrase I heard most while there was "Shenzhen speed." It was less the people of Shenzhen and more the people who came to Shenzhen who all talked about this. "This is why we came." So it means this place is really fast, and first, Tencent kindly invited us, so we toured their headquarters, and Tencent held a session saying, "This is what we're doing," presenting things like that, and I experienced those things, and what I felt there was anyway, if you had to place Tencent's position, in Korean terms it's like Naver or Kakao, or in US terms, Google. A quintessential big tech company.
+
+<span class="paragraph-timestamp" data-ts="47:42">47:42</span> It started as a messenger company, the one that built Weixin, or WeChat, the national messenger, like KakaoTalk, and honestly, there's nothing they don't do. They run data centers, they have a model called Hunyuan, they have a ChatGPT-like service built on it, they do things like VR internally, they do simulators too, and since live streaming is really big there, they also work on how to bring technology into live streaming and things like that. It made me think, "Is this what the power of scale looks like?" That thought really struck me. We don't use many Chinese services, so we didn't really know, but starting with payments, ordering and everything else, it's all set up like this.
+
+<span class="paragraph-timestamp" data-ts="48:24">48:24</span> Another thing I felt is that there are just so many people. Even in terms of the scale of talent, the city itself feels very different from when I went to San Francisco. Inside the company, it's packed with people, and the buildings are huge, but you can just feel the power of the population. I looked it up, and the population of Shenzhen is about 20 million.
+
+<span class="paragraph-timestamp" data-ts="48:52">48:52</span> **Chester Roh** Oh, only that much?
+
+<span class="paragraph-timestamp" data-ts="48:53">48:53</span> **Jonghyun Park** But the economic zone here is Hong Kong, Shenzhen, Dongguan, Guangzhou, with these cities all connected in a row. And if you count it that way, there are actually as many people as all of Korea in just this region. It's one kind of Bay Area, and it's also built around a bay. They bring in money from Hong Kong, develop and design the technology in Shenzhen, produce it in factories in Dongguan, and distribute it from Guangzhou. That's exactly the flow. That's how they built it, apparently. So it's one, in our terms, should we think of it like Busan, Ulsan, and Gyeongju? It's that kind of economic zone, and seeing an economic zone run at such a huge scale, that's what really hit home for me.
+
+<span class="paragraph-timestamp" data-ts="49:41">49:41</span> From this perspective, what Tencent does is, they have something like S3 objects, like AWS. But it doesn't just store data; where you can feel the scale is that, especially since they're working really hard on physical AI, robots, and so on, it's not just putting the data into objects, storing it, and saying "use it however you like." They put models on top, filter all the data, process it, chunk it and load it in, and they offer all of that as a service.
+
+<span class="paragraph-timestamp" data-ts="50:14">50:14</span> So in a way, that's infrastructure. I realized the infrastructure is really well built, not just the hardware. Actually, because of export controls, it felt like they weren't emphasizing hardware much. It was more the ecosystem of data running inside it, I felt that all of that was very well developed.
+
+<span class="paragraph-timestamp" data-ts="50:38">50:38</span> **Chester Roh** China really is an empire. It's just that we're used to the US, but China is an enormously huge market.
+
+<span class="paragraph-timestamp" data-ts="50:44">50:44</span> **Jonghyun Park** Everything posted here was shot by us. Either I took them or the people who went with me did. And after that, we toured a number of startups.
+
+
+## Even Realities smart glasses and copycat competition    *50:48*
+
+<span class="paragraph-timestamp" data-ts="50:53">50:53</span> **Chester Roh** Did you visit the companies in person?
+
+<span class="paragraph-timestamp" data-ts="50:56">50:56</span> **Jonghyun Park** Yes, this is their headquarters. Even Realities, a smart glasses company, AI smart glasses, we visited the headquarters of the company that makes them, tried them out there and had a Q&A. That's what we did.
+
+<span class="paragraph-timestamp" data-ts="51:15">51:15</span> For example, a Chinese person was answering, and I deliberately spoke in Korean. When you wear these glasses, the translation shows up on the lenses, and we did the Q&A that way. I could have just used English, but I did it on purpose to try it out. And it worked well. That's what I experienced, and glasses like these are actually available in Korea too, so.
+
+<span class="paragraph-timestamp" data-ts="51:29">51:29</span> **Seungjoon Choi** Gubong showed up there for a moment.
+
+<span class="paragraph-timestamp" data-ts="51:31">51:31</span> **Jonghyun Park** Gubong was the one who took all of us there, Gubong was the host of this event. He planned the whole "Let's go to Shenzhen together" trip, so we went together.
+
+<span class="paragraph-timestamp" data-ts="51:45">51:45</span> **Chester Roh** The people sitting there are the Koreans who went with you, right?
+
+<span class="paragraph-timestamp" data-ts="51:54">51:54</span> **Jonghyun Park** There were founders, a professor, researchers from Korean frontier labs, a diverse group of people who went together.
+
+<span class="paragraph-timestamp" data-ts="52:02">52:02</span> But what I found fascinating was, we visited a company called Even Realities, but if you go to Chinese shopping malls and places like that, there aren't just one or two of these glasses. There are about ten kinds. moonix, Rokid, anyway, there are tons of companies. So some glasses have a camera, some have no camera and only a display, some glasses have something like a button here on the side, there was a real variety, depending on the type. And they even had this built into swim goggles, so you can look at a display while swimming.
+
+<span class="paragraph-timestamp" data-ts="52:41">52:41</span> **Chester Roh** That's possible because it's Shenzhen. When it comes to making things, that place really is the best.
+
+<span class="paragraph-timestamp" data-ts="52:52">52:52</span> **Jonghyun Park** So the first question I asked was, here on the glasses lens, there's something like a projector here, and they said it displays the image with the projector. So I asked whether they made that projector themselves, or whether there's some supplier that every company can use. I said, "I want to buy it too, I want to make smart glasses too," and asked them like that. And they said it was their own in-house technology. But what they called in-house technology is everywhere. So what I can guess is, either it's not really their own technology, or it means they're allowed to copy it.
+
+<span class="paragraph-timestamp" data-ts="53:31">53:31</span> But the concept of copying felt a bit different in China. In a way, from the user's perspective, they might all feel the same. There are differences in the details, though. I heard that in China, the state drives this kind of thing. There's a growth phase where it's like, "Build everything. Figure it out yourselves. It's fine if you copy each other. Only the strong survive." So a lot of them disappear, and it seems to be a structure where only a few remain. Right now they're in the middle of that competition. So that only the strong ones survive.
+
+
+## Cutthroat EV competition, the crisis of German automakers, and NIO's childcare service    *54:06*
+
+<span class="paragraph-timestamp" data-ts="54:06">54:06</span> **Jonghyun Park** I felt the same thing with electric vehicles too. When I went to an EV store, there was one behind it, one in front, one beside it, and another one next to that. Besides this one, there was Xiaomi next door, and Huawei too, there were really a huge number of EV stores. And this one that comes up first is a company called Li Auto, and recently I saw on YouTube, was it Germany? A German car reviewer cried while test-driving this car. It's that car, and it's fascinating to look at.
+
+<span class="paragraph-timestamp" data-ts="54:38">54:38</span> **Seungjoon Choi** Shouldn't we talk about why he cried?
+
+<span class="paragraph-timestamp" data-ts="54:40">54:40</span> **Jonghyun Park** Something like, Germany probably won't be producing cars anymore.
+
+<span class="paragraph-timestamp" data-ts="54:43">54:43</span> **Chester Roh** A hundred years of dominance has come to an end.
+
+<span class="paragraph-timestamp" data-ts="54:45">54:45</span> **Jonghyun Park** This is a personal story, but my girlfriend used to work at a German car company, so to convey the mood there, she said in Germany they're laying people off by the tens of thousands. Because the cars really aren't selling. From the perspective of people there, I think it's worth crying over.
+
+<span class="paragraph-timestamp" data-ts="55:06">55:06</span> **Chester Roh** I think the paradigm of cars has shifted. If you want something that works like an iPhone, you just buy a Tesla. And in the past it was like, "Our 0-to-100 time is this, our suspension is this, it's this, it's that." All of that has been leveled up across the board, so the very paradigm of choosing a car seems to have completely changed. Is it only cars? Other things will be the same. But Jonghyun, a lot of the things you saw in Shenzhen are going to wipe out all the incumbents.
+
+<span class="paragraph-timestamp" data-ts="55:36">55:36</span> **Jonghyun Park** I was just about to talk about that. This is an EV company called NIO. And if you go inside, there's a childcare center.
+
+<span class="paragraph-timestamp" data-ts="55:43">55:43</span> **Seungjoon Choi** Oh.
+
+<span class="paragraph-timestamp" data-ts="55:44">55:44</span> **Jonghyun Park** If you buy that car — I think it was only for the expensive models — they look after your baby inside when you come to the mall. So there's a kind of membership, and the café inside is really well done, so they made it so only owners can go in and use the space. The staff look after the babies, and it's really nicely set up inside. They even use strategies like this, where the factors that sell a car change.
+
+<span class="paragraph-timestamp" data-ts="56:09">56:09</span> And of course there were robotaxis like Waymo in Shenzhen as well. Taxi services that are fully self-driving. I could feel those things.
+
+
+## An open-source robotics company and the Nanshan startup cluster    *56:21*
+
+<span class="paragraph-timestamp" data-ts="56:25">56:25</span> **Jonghyun Park** Next is Seeed Studio. They're famous for making Hugging Face's robots.
+
+<span class="paragraph-timestamp" data-ts="56:30">56:30</span> **Chester Roh** Are they the manufacturer?
+
+<span class="paragraph-timestamp" data-ts="56:36">56:36</span> **Jonghyun Park** Among open-source robots, the most famous is one called SO-ARM, and they partnered on that arm from the very beginning and started building it together. So inside, we could try all of this out, the models were all trained, and we controlled them with a controller.
+
+<span class="paragraph-timestamp" data-ts="56:49">56:49</span> There are robots like these inside, and originally they're a company that builds developer platforms like this. They've expanded into robotics. They also run a maker space. There's even a climbing wall inside.
+
+<span class="paragraph-timestamp" data-ts="57:01">57:01</span> **Seungjoon Choi** Oh.
+
+<span class="paragraph-timestamp" data-ts="57:04">57:04</span> **Jonghyun Park** This is the second company I've seen with a climbing wall, and the first one I saw was Hugging Face. Hugging Face also had a climbing wall inside. At their Paris headquarters. And the ping-pong table, the two-level layout, it felt just like a San Francisco company. The vibe of the people inside too. The average age of the employees is really young.
+
+<span class="paragraph-timestamp" data-ts="57:32">57:32</span> And then we all went in as a group to look around, and the employees inside didn't seem awkward about it at all. The space is just meant to be open like this. So that anyone can come and touch and experience these things, from the way the space is laid out, to the showroom and the way people respond, it was much more open than I expected. I think I could feel that things are really free here.
+
+<span class="paragraph-timestamp" data-ts="58:06">58:06</span> **Chester Roh** Where Seeed Studio is located, are they all clustered together like this? For example, like Korea's electronics markets used to be, within a single block, are these companies and startups all clustered together? Or are they scattered all over?
+
+<span class="paragraph-timestamp" data-ts="58:23">58:23</span> **Jonghyun Park** They're clustered. It may look like this, but in Korean terms, it's inside a knowledge industry center. Should I say it's like an apartment-style factory? Startups fill the entire building.
+
+<span class="paragraph-timestamp" data-ts="58:30">58:30</span> Shenzhen is divided into several districts, and if you read the Chinese characters in Korean, it's Namsan-gu. There's Namsan-gu, like Gangnam-gu. It's called Nanshan, and in Nanshan everything from big tech to startups is clustered. Tencent, for example, has a big building in the center of Nanshan. By the way, Tencent is building an artificial island. Since it's by the sea. They're building an entire island, and Tencent has either moved everyone there or will soon.
+
+<span class="paragraph-timestamp" data-ts="59:11">59:11</span> So there are big tech companies like that, and next to them is a whole long string of small companies, and the representative example is DJI. It's like a symbol of the legend there. It started as a startup and became a huge company. So there's what they call DJI Sky City, where the DJI building stands, this massive, really tall building, and Even Realities, which we saw up there earlier, is right in the building next door.
+
+<span class="paragraph-timestamp" data-ts="59:40">59:40</span> Within walking distance of there, all the startups are clustered together, and there's a maker space, a park, and knowledge industry centers too, and the startups are all packed in there. The buildings housing those startups are around 60 stories, that's how they're set up.
+
+<span class="paragraph-timestamp" data-ts="59:53">59:53</span> **Chester Roh** When we go to San Francisco, there's that Bay vibe, right? It seems like there's a Shenzhen vibe here too. And it seems very, very similar. Hope dominates, and everyone's a dreamer.
+
+<span class="paragraph-timestamp" data-ts="1:00:14">1:00:14</span> **Jonghyun Park** If I had to point out a difference, when you go inside the buildings, the vibe is similar to the Bay. But from the outside, it feels like Gangnam in Seoul. It's a completely planned city. A new town built later on. Because when you go to the Bay, there are a lot of really old buildings.
+
+<span class="paragraph-timestamp" data-ts="1:00:25">1:00:25</span> **Chester Roh** Let's see the next one.
+
+
+## A humanoid startup and a robot café in the park    *1:00:26*
+
+<span class="paragraph-timestamp" data-ts="1:00:30">1:00:30</span> **Jonghyun Park** Next, I went to another startup, AI² Robotics, a humanoid company. Calling this a startup feels a bit off, honestly. But it's a company that was founded just a few years ago. About three years? But the moment you walk in, seeing these humanoids lined up on display feels kind of overwhelming. It really gives you the sense of mass production. And this one is also in a building dozens of stories high, the humanoids were probably on around the 50th floor. It's in a spot with a panoramic view. I think this place also recently raised funding at a valuation of over a trillion won, about $700 million. So here, even a place doing humanoids like this counts as a startup.
+
+<span class="paragraph-timestamp" data-ts="1:01:17">1:01:17</span> And when you go to places like parks, these humanoids have booths and are just running cafés. So people order everything here. Then it serves you ice cream, makes coffee, does it all. In terms of cost efficiency, it doesn't really need to be in humanoid form. But here, humanoids were doing it like this. So people were all holding up their phones and filming.
+
+
+## Meituan drone delivery and Shenzhen as a citywide testbed    *1:01:42*
+
+<span class="paragraph-timestamp" data-ts="1:01:42">1:01:42</span> **Jonghyun Park** And when you go to those parks, drones are doing deliveries, and this is a service from Meituan, which is like Baemin, the delivery service that dominates China's delivery market. When you actually look up at the sky, drones are constantly hovering up there on standby. To send out food. Human couriers are already cheap, but drones are even cheaper than them, so I heard people order a lot this way. So when a drone comes down, a robotic arm comes out and puts things underneath like this, and puts the little ones in like this. And when you see it in the park, it's bigger than you'd think. Almost like a mini helicopter. The fan noise is way louder than you'd expect. But people were still all happily using it.
+
+<span class="paragraph-timestamp" data-ts="1:02:32">1:02:32</span> **Seungjoon Choi** What are they putting in there?
+
+<span class="paragraph-timestamp" data-ts="1:02:34">1:02:34</span> **Jonghyun Park** I think they take out the food and put the bag in there. I think they're returning the bag. And there are robots in the hotels too. We have a lot of these in Korea too, when you actually order room service, it delivers food in here. The delivery person comes and puts the food in here, and it charges itself on its own. There were these in the hotel I stayed at, but when I went to a different hotel two years ago, they had exactly the same thing. So I asked other people, "Did your hotel have one too?" and pretty much every hotel had one. So I actually ordered delivery, and it rings the doorbell. And these days in our restaurants, robots like this do the serving, right? And we take the food out ourselves and send it back, right? All of that was in place.
+
+<span class="paragraph-timestamp" data-ts="1:03:36">1:03:36</span> What I felt was that they're really fast. Their movement, compared to what we see in Korea, you see these at places like Incheon Airport, and at COEX there are these guys too. They're much faster. Even in indoor navigation, there seems to be a bit of a gap.
+
+<span class="paragraph-timestamp" data-ts="1:03:58">1:03:58</span> So where does this difference come from? The city has driving robots, drone delivery, humanoids, all of these things everywhere. But if this were Korea, I don't think adoption would have been this fast. Take drones, for example, they'd be hard to introduce because of noise, and things like Waymo are said to be driving around San Francisco, but in Korea's case, those services aren't running around yet, right? There are safety and regulatory issues too. The state is definitely pushing it. Lifting all these regulations, "Within this zone, go all out on these things." It feels like they're backing this kind of thing, and the people living in Shenzhen here seem really familiar with trying out and adopting all of these things. The whole city is a testbed. A lot of people were saying that. It really does feel that way.
+
+
+## A robot hackathon and Astra controlling robots without training    *1:04:47*
+
+<span class="paragraph-timestamp" data-ts="1:04:49">1:04:49</span> **Jonghyun Park** And the last one wasn't a company, but something called muShenzhen, a conference of sorts? It's hard to even call it a conference, more of a festival? That kind of period. So Mu is like a conference that travels around to different cities and holds events. So we went timed to the muShenzhen period and held a hackathon. At the hackathon we did things like a shell game with these, all playing around together. And the robot guesses which one it is. Anyway, people were all having fun with this kind of thing, That was the kind of event it was.
+
+<span class="paragraph-timestamp" data-ts="1:05:25">1:05:25</span> **Chester Roh** What was the goal of the robot hackathon?
+
+<span class="paragraph-timestamp" data-ts="1:05:29">1:05:29</span> **Jonghyun Park** This is the one Gubong went to host. There's a company called DreamLabs, with a robot model, that is, a robotics foundation model. For reference, that one is actually a World Action model. I think it came out of NVIDIA. A model called DreamZero came out of NVIDIA's research lab, and that team left and founded a company, and they serve it via the cloud. Most robot models run on board the robot itself, because running fast is what matters. But now even robot models go through the cloud, back and forth, the way we use Claude, through an API. The model was sponsored by DreamLabs,
+
+<span class="paragraph-timestamp" data-ts="1:06:09">1:06:09</span> and as for the robots, Seeed Studio, the company that makes the robots we saw earlier, brought all the robots. So it was a hackathon where you call DreamLabs to control those robots. In other words, there's no training. Usually robots still need a lot of training, but this is the first time we don't need training. So robot hackathons usually run at least eight hours or so, but this one was only three or four hours. So the idea was, how quickly can we try this stuff out right away? Everyone came on site and used the robots for the first time, and the hackathon was about connecting everything and trying out all sorts of ideas.
+
+<span class="paragraph-timestamp" data-ts="1:06:59">1:06:59</span> **Chester Roh** So now you just combine everything and prompt it, and it's reached the level where a service comes out. Even for robot hackathons.
+
+<span class="paragraph-timestamp" data-ts="1:07:12">1:07:12</span> **Jonghyun Park** Exactly, exactly. And probably after this video is released, a day or two later, there'll be something similar in Seoul. OpenAI, RLWRLD, and DreamLabs are sponsoring it, so it'd be good to go check that one out too.
+
+<span class="paragraph-timestamp" data-ts="1:07:28">1:07:28</span> **Chester Roh** And as for Physical AI, I've barely been keeping up with it, since I've gone completely into bio. Sometime, please tell us what's happened in the Physical AI field, like, "We used to have to do all of that, but now none of that is needed." Please talk about those kinds of things sometime.
+
+<span class="paragraph-timestamp" data-ts="1:07:42">1:07:42</span> **Jonghyun Park** Yes, I think this is exactly that example. Earlier we said Astra is good at video, right? This time the Astra card also says it's good at handling robots. Astra just does robots too.
+
+<span class="paragraph-timestamp" data-ts="1:07:53">1:07:53</span> **Chester Roh** So you just hook it up and tell it, "Do it, do it"?
+
+<span class="paragraph-timestamp" data-ts="1:08:03">1:08:03</span> **Jonghyun Park** Yes, Astra just looks through the camera, reads the robot documentation, spits out robot control code on the spot, and controls the robot. Without you doing anything.
+
+<span class="paragraph-timestamp" data-ts="1:08:10">1:08:10</span> **Chester Roh** Oh, we're in trouble.
+
+<span class="paragraph-timestamp" data-ts="1:08:12">1:08:12</span> **Jonghyun Park** Of course, it's a bit slow, and it can't do things that need fast reaction times, but it's still really good at that kind of thing.
+
+
+## Foreign founders on Shenzhen speed and the supply chain    *1:08:18*
+
+<span class="paragraph-timestamp" data-ts="1:08:18">1:08:18</span> **Jonghyun Park** What I felt being there was that there were a lot of foreigners. So I talked with all of them. Really diverse nationalities, and when I asked, "Where are you from?" "I'm from Spain," "I'm from Sydney," "I'm from San Francisco." There were so many different people, and I asked everyone, why do it in Shenzhen? Why are you here? What's really so good about this place? Those kinds of things. And what they said was, Shenzhen is simply China's Silicon Valley. That's what they said, and that Shenzhen is so fast, especially that it's doing well in robotics, so they came to try it out.
+
+<span class="paragraph-timestamp" data-ts="1:08:57">1:08:57</span> This place called muShenzhen has set up something like a shipping container on a huge scale, and events keep being held inside like that, and inside there's a whole row of 3D printers, and they've set up workshop spaces and so on inside, and people come and build things here and run hardware iterations. Inside here, during the event period.
+
+<span class="paragraph-timestamp" data-ts="1:09:22">1:09:22</span> So when people say "Shenzhen speed, Shenzhen speed," as for why Shenzhen is so fast, what everyone says is, if you run hardware iterations in other countries, getting parts takes at least a few days, or over a month if it's slow, and even in Korea, when you do this kind of thing, you often hear, "You need that part? We have to buy it from Shenzhen too." But here you can just go and buy it right away.
+
+<span class="paragraph-timestamp" data-ts="1:09:57">1:09:57</span> It's similar to us running iterations in Yongsan, but every part that exists in the world starts out from here, so it's the fastest place to run hardware iterations, and that's Shenzhen speed. The supply chain is just so well established. I think that's what it is. In the end, people who want to build hardware fast gather here and do these kinds of activities. That's what I sensed.
+
+<span class="paragraph-timestamp" data-ts="1:10:25">1:10:25</span> **Chester Roh** I can feel the vibe, the vibe. The foreigners who come here to Shenzhen to start companies, rather than software startups, we should see them as mostly hardware startups, right?
+
+<span class="paragraph-timestamp" data-ts="1:10:38">1:10:38</span> **Jonghyun Park** Yes, that's right. Most of them were software engineers wondering how to bring hardware into the mix. People doing AI. People trying to build new devices.
+
+<span class="paragraph-timestamp" data-ts="1:10:56">1:10:56</span> **Chester Roh** They'd all have different perspectives, so they're chasing opportunities and that's why they're here.
+
+<span class="paragraph-timestamp" data-ts="1:11:01">1:11:01</span> **Jonghyun Park** So they were building all kinds of devices you've never seen or heard of.
+
+
+## The language barrier and China's self-contained ecosystem    *1:11:08*
+
+<span class="paragraph-timestamp" data-ts="1:11:10">1:11:10</span> **Chester Roh** Do the foreigners who come here all have some basic Chinese ability? China is a bit of a tough country to communicate in using only English.
+
+<span class="paragraph-timestamp" data-ts="1:11:25">1:11:25</span> **Jonghyun Park** Right. So it doesn't work well. I felt there was a bit of a barrier. For example, if you go to this humanoid company, the demos inside here can't be made public, so we can't film it and show it to you, but in there, they were building VLAs and robotics foundation models, all of it, and there were engineers working on exactly that. But they don't speak English. They're probably all excellent people, but they can't speak English. So there was an interpreter with us. And personally, too, even when I met people working in VC or in Shenzhen, their English wasn't very good.
+
+<span class="paragraph-timestamp" data-ts="1:12:03">1:12:03</span> **Chester Roh** Right. I lived in China for over three years too, from 2014 to 2017, I lived in Shanghai. China is such a huge empire in its own right, and the fact that they've blocked off all of America behind the VPN wall has some effect too. You can't access Google and things like that. But because of that, they have their whole ecosystem internally.
+
+<span class="paragraph-timestamp" data-ts="1:12:26">1:12:26</span> So when I was in China and talked about American companies, we tend to use the big American companies as our frame of reference, right? But in China, that doesn't exist at all. China has its own versions of all those companies, so you have to talk in terms of those companies for people to understand. So it's a league entirely of their own, and that league is so big that it felt like something the size of the whole world exists inside China.
+
+<span class="paragraph-timestamp" data-ts="1:12:56">1:12:56</span> Now that ten years have passed, I should probably go back to China after a long time and update my picture of it. I hear it's completely different now. Back then there were still some somewhat underdeveloped aspects, but I hear that if you go to Shanghai now, it's incredibly sophisticated and practically at the cutting edge of the world.
+
+<span class="paragraph-timestamp" data-ts="1:13:18">1:13:18</span> **Jonghyun Park** I felt something very similar: when I asked people who'd gone through the absolute elite track there, they said they definitely all learned English as kids, but they never have any reason to use English in there, so their English just atrophies. That's what they told me.
+
+<span class="paragraph-timestamp" data-ts="1:13:33">1:13:33</span> **Chester Roh** We really need to learn Chinese.
+
+<span class="paragraph-timestamp" data-ts="1:13:34">1:13:34</span> **Jonghyun Park** I said earlier that it has a San Francisco feel here. China's population is just enormous, and just as people from all over the world go to San Francisco to start companies, anyone in China who wants to start a hardware company ends up gathering in Shenzhen, so in Shenzhen there's almost no concept of a "Shenzhen native." Nobody's hometown is Shenzhen. Shenzhen was built only recently in the first place. So you really get the sense that outsiders from everywhere gather and all start companies together there. And since China has a billion people, it feels like a quasi-world of its own?
+
+<span class="paragraph-timestamp" data-ts="1:14:17">1:14:17</span> **Chester Roh** Even more than that.
+
+
+## The model gap with the U.S. and Claude being blocked    *1:14:18*
+
+<span class="paragraph-timestamp" data-ts="1:14:18">1:14:18</span> **Jonghyun Park** Anyway, if you ask whether Shenzhen is the frontier, on hardware it really is incredibly well set up. From the supply chain to the point where the whole city is basically a testbed, it's really well developed, but when you actually talk to people there, it doesn't feel like the true frontier. It really feels like there's a bubble.
+
+<span class="paragraph-timestamp" data-ts="1:14:39">1:14:39</span> Honestly, the US seems to be furthest ahead on models, and within that, Astra is doing well at agentic robotics, but the Chinese people I met didn't really know much about it. Then again, that's news from only a month or two ago. It's the kind of thing that's just coming out.
+
+<span class="paragraph-timestamp" data-ts="1:15:02">1:15:02</span> I also had the chance to meet people from frontier labs in China, like Kimi and GLM. So, like we talked about Astra earlier, I'd say, "Video works really well now, this works really well too," and ask, "Are you guys preparing hard for this too?" and they'd say, "We can't do that yet." That's the kind of thing they said. And the people at labs that follow the US side seem to say, somewhat self-deprecatingly, "We're still a bit behind."
+
+<span class="paragraph-timestamp" data-ts="1:15:25">1:15:25</span> The person I met was actually a foreigner, and you'd think a frontier lab in China would have a fair number of foreign staff, right? But they said there are fewer than five foreigners. Even the talent really circulates internally. They have a world all their own in there.
+
+<span class="paragraph-timestamp" data-ts="1:15:43">1:15:43</span> I also asked a lot about things like VPNs, and officially nobody's supposed to use them, but quietly, lots of people do. Because they want to watch YouTube and check Instagram. But they said no matter what you do, Claude just doesn't work.
+
+<span class="paragraph-timestamp" data-ts="1:15:58">1:15:58</span> So they said they manage to use GPT one way or another, the people who really need to use it. But Claude, they said, really gets blocked completely.
+
+<span class="paragraph-timestamp" data-ts="1:16:08">1:16:08</span> **Chester Roh** Rather than Chinese government policy, it may be that Anthropic is really harsh on traffic coming from the mainland.
+
+<span class="paragraph-timestamp" data-ts="1:16:14">1:16:14</span> **Jonghyun Park** I think so. They said Claude suspends all the accounts. So I thought a lot about how there really is quite a disconnect. Anyway, compared to the US, on these AI models, there seems to be a gap of about three to six months. But on hardware, they're obviously faster.
+
+
+## Density and endless competition    *1:16:35*
+
+<span class="paragraph-timestamp" data-ts="1:16:36">1:16:36</span> **Jonghyun Park** And another thing I felt was, I wondered what Shenzhen speed really is, and it's the supply chain, plus there are just so many people everywhere you go. That seemed very different from San Francisco. Things like density. There are tons of smart young people too.
+
+<span class="paragraph-timestamp" data-ts="1:16:57">1:16:57</span> And this endless competition. EVs, smart glasses, all the new services and devices, whether they're copies or whatever, they throw them all into endless competition, and only the strong survive, so this clearly does have an effect in driving faster development. Even if it's a bit brutal.
+
+<span class="paragraph-timestamp" data-ts="1:17:11">1:17:11</span> **Chester Roh** You really feel that when you see how much Chinese cars have improved in quality.
+
+<span class="paragraph-timestamp" data-ts="1:17:15">1:17:15</span> **Seungjoon Choi** Who would have predicted this would happen within the worldview of the Chinese Communist Party?
+
+<span class="paragraph-timestamp" data-ts="1:17:20">1:17:20</span> **Chester Roh** What I understand least is that China is communist, while its actual market system is full-blown capitalism, and Korea professes capitalism, but its system is effectively communist. That's the kind of self-deprecating joke people make.
+
+<span class="paragraph-timestamp" data-ts="1:17:35">1:17:35</span> **Jonghyun Park** There definitely seem to be a lot of ironies there.
+
+<span class="paragraph-timestamp" data-ts="1:17:37">1:17:37</span> **Chester Roh** In a way, the US and China right now are the two empires on this planet, nations fighting each other over hegemony.
+
+<span class="paragraph-timestamp" data-ts="1:17:46">1:17:46</span> **Seungjoon Choi** From the video, it really gives the impression of an experimental city.
+
+
+## Service-oriented China and Seoul's coming personal agent war    *1:17:50*
+
+<span class="paragraph-timestamp" data-ts="1:17:52">1:17:52</span> **Chester Roh** We should probably visit China now and then and keep track of what's going on inside. We always get little snapshots through things like Qwen, Kimi, and DeepSeek — of what's really happening inside.
+
+<span class="paragraph-timestamp" data-ts="1:18:04">1:18:04</span> Another thing China is strong at is that above all, it's a service-oriented country. With endless competition, service quality rises tremendously there, so perhaps the next stage of AI, the agent war, which is just starting in Korea now — it's starting with OpenAI and Muse teaming up — the very front line of that service war may be China.
+
+<span class="paragraph-timestamp" data-ts="1:18:32">1:18:32</span> And then, on the Western side of the line, the front line of the US-centered economic bloc is Seoul. So whether it's OpenAI, Anthropic, or Meta, they say the next behavioral patterns in the B2C market will be born in Seoul, so in 2027, there could be a B2C personal agent war in Seoul. It may already be happening. That's a good thing for us as citizens, and I think it'll be an interesting point to watch.
+
+<span class="paragraph-timestamp" data-ts="1:19:03">1:19:03</span> **Jonghyun Park** As for agents, I feel like Kimi tried to build personal agents into its services quite early on. I think it's been almost a year since they did that. What I felt there was that the companies had really well-made showrooms, and there seemed to be something of a hospitality culture.
+
+
+## Services that delight users and wrapping up the Shenzhen trip    *1:19:16*
+
+<span class="paragraph-timestamp" data-ts="1:19:22">1:19:22</span> **Chester Roh** China is the ultimate at that.
+
+<span class="paragraph-timestamp" data-ts="1:19:27">1:19:27</span> **Jonghyun Park** Wherever you go, you have to host people well. From a service perspective, to satisfy users, you have to move them emotionally — that's how they put it. When it comes to building services that truly move people, I got the feeling that maybe China could do it better.
+
+<span class="paragraph-timestamp" data-ts="1:19:45">1:19:45</span> I also went to a hot spring there — people told me I had to go. So I went, and you know dry saunas? When you go into the dry sauna, staff are waiting, and they bring water and cold towels inside to you. It's nothing much, but I felt this hospitality culture shows up even there — that's just one example. Same with the EV store looking after its customers, like I mentioned earlier. To really build good services, you have to think hard about what will make users happy, and I could definitely feel they think about that much more than in San Francisco. That's what I sensed.
+
+<span class="paragraph-timestamp" data-ts="1:20:22">1:20:22</span> To sum up, Shenzhen is fast. Especially when it comes to hardware. And one thing I regretted is that there aren't frontier labs in Shenzhen. There are big techs like Tencent, but the most active startups these days are all in Beijing, I heard. So did I miss that because I couldn't go there? Or, since I was an outsider there too, did I fail to see inside because I couldn't get into the inner circle? That's what I wondered, so next time, if possible, I'd like to get further inside or visit Beijing.
+
+<span class="paragraph-timestamp" data-ts="1:20:58">1:20:58</span> **Chester Roh** I do think that in China too, you'd have to meet the people at China's frontier labs to know the exact state of things. Everyone's so busy — it's a period where, in a single month, a year's worth of change accumulates. It's hard even for us just following along, so for the people driving it, how much harder must it be?
+
+<span class="paragraph-timestamp" data-ts="1:21:15">1:21:15</span> **Jonghyun Park** Anyway, I was in China only briefly, less than a week, but I went and saw and felt these things. I think we can wrap it up like that.
+
+<span class="paragraph-timestamp" data-ts="1:21:24">1:21:24</span> **Seungjoon Choi** You did a lot while you were there.
+
+<span class="paragraph-timestamp" data-ts="1:21:25">1:21:25</span> **Jonghyun Park** I really did spend my time there very intensively.
+
+
+## A window of opportunity ahead of 2027 and a year-end special preview    *1:21:30*
+
+<span class="paragraph-timestamp" data-ts="1:21:35">1:21:35</span> **Chester Roh** We didn't expect 2026 to pass by so quickly, and now there are only about two or three weeks left. Wondering what 2026 would bring, we've been rushing breathlessly since spring, and I can't believe it's already December. It really doesn't feel real.
+
+<span class="paragraph-timestamp" data-ts="1:21:49">1:21:49</span> But what's certain is that beyond 2026, 2027 and 2028 will be something — we put it this way: there are times when the masters of the ledger change. The systems we were used to change, and a time comes when new systems are established, and such times, for people who want to innovate and enjoy new success, are truly opportunities, so the next year or two may, in a way, carry a density similar to the 20 years we lived through in the past, so I think staying sharp and alert is the most important thing.
+
+<span class="paragraph-timestamp" data-ts="1:22:20">1:22:20</span> **Seungjoon Choi** Come on, you've told us to stay sharp every single year.
+
+<span class="paragraph-timestamp" data-ts="1:22:24">1:22:24</span> **Chester Roh** Oh, have I? Well, as for our year-end program, I'm not sure what we'll do yet, but So much news and change happens in a single week. Also, to our subscribers, please leave lots of ideas in the comments. What you'd like to see, what you enjoyed, what you want from us, if you leave things like that, then in the coming week, early on, we hosts will all connect with each other, and since there are many respected people around us who care about our AI Frontier, we'll invite some of them to talk about how 2026 went and what 2027 might look like, and about how on earth we're supposed to live, and we'll put together a good session for that.
+
+<span class="paragraph-timestamp" data-ts="1:23:06">1:23:06</span> So please leave lots of your thoughts in the comments. And if you haven't subscribed or hit like yet, you absolutely should.
+
+<span class="paragraph-timestamp" data-ts="1:23:10">1:23:10</span> **Seungjoon Choi** Are we getting close to 40,000 subscribers now?
+
+<span class="paragraph-timestamp" data-ts="1:23:13">1:23:13</span> **Chester Roh** That's right. It's really fun to know there are people listening to us. And I hope we can interact a lot more. Then let's wrap up today's recording here. Thank you.
