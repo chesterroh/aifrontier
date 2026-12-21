@@ -3,28 +3,123 @@ name: Deploy to GCP
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check the build and relay without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aifrontier-production
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
+    if: github.repository == 'chesterroh/aifrontier' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-          cache: npm
-
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
       - run: npm ci
       - run: npm run build
-
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-
-      - name: Deploy via rsync
+      - name: Reject links and unexpected hidden files
         run: |
-          ssh-keyscan -H aifrontier.kr >> ~/.ssh/known_hosts 2>/dev/null
-          rsync -avz --delete \
-            dist/ chester@aifrontier.kr:/home/chester/aifrontier/
+          test ! -L dist
+          test -z "$(find dist -mindepth 1 \( -type l -o -name '.*' ! -path dist/.well-known \) -print -quit)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist
+          digest-mismatch: error
+      - name: Check site completeness and reject stale runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test -z "$(find dist ! -type d ! -type f -print -quit)"
+          for path in index.html sitemap.xml rss.xml api/episodes.json .well-known/ai-plugin.json pagefind/pagefind-entry.json {ko,en,ja,zh-Hans}/{index.html,rss.xml}; do
+            test -s "dist/$path"
+          done
+      - name: Synchronize static files through the restricted relay
+        shell: bash
+        env:
+          RELAY_HOST: ${{ secrets.RELAY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          RELAY_KEY: ${{ secrets.RELAY_KEY }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          SSH_HOST_KEYS: ${{ secrets.SSH_HOST_KEYS }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          umask 077
+          keys=$(mktemp -d "$RUNNER_TEMP/site.XXXXXXXX")
+          trap 'rm -f "$keys"/{relay,site,pins,config}; rmdir "$keys"' EXIT
+          printf '%s\n' "$RELAY_KEY" > "$keys/relay"
+          printf '%s\n' "$DEPLOY_KEY" > "$keys/site"
+          printf '%s\n' "$SSH_HOST_KEYS" > "$keys/pins"
+          unset RELAY_KEY DEPLOY_KEY SSH_HOST_KEYS
+          cat > "$keys/config" <<EOF
+          Host *
+            User $DEPLOY_USER
+            BatchMode yes
+            IdentitiesOnly yes
+            IdentityAgent none
+            ForwardAgent no
+            StrictHostKeyChecking yes
+            GlobalKnownHostsFile /dev/null
+            UserKnownHostsFile $keys/pins
+            ConnectTimeout 20
+            ServerAliveInterval 15
+            ServerAliveCountMax 3
+          Host relay
+            HostName $RELAY_HOST
+            HostKeyAlias relay
+            IdentityFile $keys/relay
+          Host site
+            HostName aifrontier.kr
+            HostKeyAlias site
+            IdentityFile $keys/site
+            ProxyCommand ssh -T -F $keys/config relay
+          EOF
+          # The server pins the destination directory with write-only rrsync.
+          sync_site() {
+            rsync -rcpz --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delay-updates --delete-delay --timeout=120 \
+              --stats -e "ssh -F $keys/config" "$@" dist/ site:./
+          }
+          sync_site --dry-run
+          if [[ "$DRY_RUN" != true ]]; then
+            sync_site
+          fi
+      - name: Compare public responses to the build
+        if: inputs.dry_run != true
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in sitemap.xml rss.xml api/episodes.json pagefind/pagefind-entry.json {ko,en,ja,zh-Hans}/{index.html,rss.xml}; do
+            echo "Checking $path"
+            curl -fsS --retry 2 --max-time 30 "https://aifrontier.kr/${path%index.html}" | cmp - "dist/$path"
+          done
