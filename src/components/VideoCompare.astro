@@ -1,0 +1,57 @@
+---
+interface Side {
+  src: string;
+  poster?: string;
+  label: string;
+  note?: string;
+}
+interface Props {
+  left: Side;
+  right: Side;
+  caption?: string;
+}
+const { left, right, caption } = Astro.props;
+---
+
+<figure class="video-compare not-prose my-6" data-video-compare>
+  <div class="grid gap-3 sm:grid-cols-2">
+    {[left, right].map((side) => (
+      <div>
+        <p class="mb-1.5 text-sm font-semibold text-gray-900 dark:text-white">
+          {side.label}
+          {side.note && <span class="ml-1.5 font-normal text-gray-500 dark:text-gray-400">{side.note}</span>}
+        </p>
+        <video
+          class="w-full rounded-lg"
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          src={side.src}
+          poster={side.poster}
+          title={side.label}
+        ></video>
+      </div>
+    ))}
+  </div>
+  <button
+    type="button"
+    class="mt-3 cursor-pointer rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-800"
+    data-play-both
+  >
+    ▶ 동시에 재생
+  </button>
+  {caption && <figcaption class="mt-2 text-sm text-gray-500 dark:text-gray-400">{caption}</figcaption>}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video-compare]').forEach((figure) => {
+    const videos = [...figure.querySelectorAll('video')];
+    figure.querySelector('[data-play-both]')?.addEventListener('click', () => {
+      videos.forEach((video) => {
+        video.currentTime = 0;
+        void video.play();
+      });
+    });
+  });
+</script>

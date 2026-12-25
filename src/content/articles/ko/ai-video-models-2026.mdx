@@ -1,0 +1,336 @@
+---
+title: "영상 모델 지도 2026 — 픽셀을 그리는 AI, 코드로 찍는 AI"
+description: "Kling 4.5·Muse Video 2·Seedance 2.6 등 12월 신모델, 회사와 사람, 영상 스타트업의 투자금과 매출, MiniMax H3 오픈 진영, GPT-Ada가 1위에 오른 code-to-video와 로봇까지 정리합니다."
+publishedAt: 2026-12-26
+heroImage: "/articles/ai-video-models-2026/hero.png"
+tags:
+  - 영상 생성
+  - MiniMax H3
+  - Gemini Omni
+  - GPT-Ada
+  - Code to Video
+lang: "ko"
+draft: false
+---
+
+import VideoCompare from '../../../components/VideoCompare.astro';
+
+- **신모델**: 상위 5개 모델이 모두 12월에 나왔다. 한 번에 만드는 길이도 15초에서 45~60초로 늘었다.
+- **돈**: 매출은 모델을 만드는 회사보다 모델을 모아 파는 회사가 더 크다.
+- **오픈 진영**: MiniMax H3를 경량화한 모델이 원본과 거의 같은 점수를 낸다. 단, 라이선스에서 한국은 제외다.
+- **구조**: 대부분은 디퓨전 전용 모델이고, Gemini Omni는 LLM 계열에서 나왔다.
+- **새 흐름**: 영상을 그리지 않고 코드로 만든다. 이 분야 1위가 GPT-Ada다.
+
+## 1. 새로 나온 영상 모델
+
+[Artificial Analysis](https://artificialanalysis.ai/video/leaderboard/text-to-video) 텍스트→영상(오디오 포함) 순위, 12월 26일 확인.
+
+| 순위 | 모델 | 회사 | Elo | 출시 | 최대 길이 |
+|:--:|------|------|:--:|:--:|--:|
+| 1 | Kling 4.5 Preview | Kuaishou | 1269 | 12월 | 45초 |
+| 2 | Muse Video 2 | Meta | 1262 | 12월 | 30초 |
+| 3 | Seedance 2.6 | ByteDance | 1238 | 12월 | 30초 |
+| 4 | PixVerse V7 | PixVerse | 1208 | 12월 | **60초** (베타) |
+| 5 | HappyWan | Alibaba | 1197 | 12월 | 45초 |
+| 9 | **MiniMax H3** (오픈 웨이트) | MiniMax | 1162 | 7월 | 15초 |
+| 13 | Gemini Omni Flash 1.2 | Google | 1149 | 11월 | 15초 |
+| 25 | FLUX 3.1 Video | Black Forest Labs | 1097 | 12월 | 20초 |
+
+- 상위 5개 중 **4개가 중국 회사**다. 나머지 하나가 Meta다.
+- FLUX는 10월에 나온 FLUX 3 Max가 1150점(12위)으로 최신 3.1보다 높다. BFL은 [3.1의 강점](https://llm-stats.com/blog/research/flux-3-1-video-launch)으로 여러 이미지·영상·소리를 참조하는 기능을 내세운다.
+- 순위는 보드마다 다르다. [Higgsfield Arena](https://higgsfield.ai/arena)에서는 HappyWan이 1위다.
+- OpenAI의 Sora는 빠졌다. [앱은 4월, API는 9월에 종료](https://en.wikipedia.org/wiki/Sora_(text-to-video_model))됐다.
+
+### 영상이 갑자기 길어졌다
+
+한 번에 만들 수 있는 최대 길이다. 이어 붙이기는 뺐다.
+
+| 계열 | 올해 상반기 | 7~10월 | 12월 |
+|------|:--:|:--:|:--:|
+| Alibaba | 15초 (Wan 2.7) | 30초 (Wan 3.0) | **45초** (HappyWan) |
+| ByteDance | 15초 (Seedance 2.0) | 30초 (Seedance 2.5) | 30초 (Seedance 2.6) |
+| Kling | | 30초 (Kling 4.0) | **45초** (Kling 4.5 Preview) |
+| PixVerse | 15초 (V6) | | **60초** (V7, 베타) |
+
+- **올해 안에 2~4배**로 늘었다. 짧은 컷 하나에서 여러 컷이 이어지는 한 장면으로 넘어갔다.
+- 이유를 밝힌 곳은 PixVerse다. [연결의 1%만 계산하는 희소 어텐션](https://pixverse.ai/en/blog/pixverse-unveils-v7)으로 계산량을 줄였다고 한다. 3장의 경량화와 같은 기술이다.
+- 순위표는 **10초 영상으로 평가**한다. 45초 내내 인물과 이야기가 유지되는지는 Elo에 나타나지 않는다.
+- 출처: [Alibaba](https://www.alibabacloud.com/help/en/model-studio/video-generation), [Seedance 2.0 논문](https://arxiv.org/abs/2604.14148), [Gemini Omni](https://aistudio.google.com/docs/omni), [Kling·Seedance·H3 정리](https://convika.com/guides/chinese-ai-video-models/)
+
+### 왜 Wan 4.0이 아니라 HappyWan인가
+
+**HappyHorse와 Wan, 사내에서 경쟁하던 두 팀이 합쳐졌기 때문**으로 보인다.
+
+| 시기 | 있었던 일 |
+|------|------|
+| 2025년 11월 | Kling 기술을 이끌던 장디가 Alibaba로 돌아와 미래생활연구소를 맡음 |
+| 2026년 4월 | 장디 팀의 **HappyHorse 1.0**이 순위표 정상에 오름. Wan 팀과 사내 경쟁 |
+| 7월 | [Wan 팀이 장디의 연구소로 합쳐짐](https://news.qq.com/rain/a/20260716A04HQ800) |
+| 8월 | Wan 3.0 출시 |
+| 12월 8일 | 통합 모델 [**HappyWan** 출시](https://www.163.com/dy/article/LDLPN4B105198NMR.html) |
+
+- Alibaba가 이름의 이유를 직접 설명한 자료는 찾지 못했다. Happy(Horse) + Wan이라는 풀이는 언론의 해석이다.
+- 'Wan 4.0'이라는 별명은 Higgsfield 웹 코드에서 나온 [내부 표기](https://wanvideogenerator.com/blog/happywan-complete-guide)다. 공식 버전명이 아니다.
+- 이름만 바뀐 게 아니다. Wan은 2.2까지 오픈 웨이트였지만 **Wan 3.0과 HappyWan은 비공개**다. 그 빈자리를 MiniMax H3가 채웠다.
+
+### Elo 차이는 얼마나 큰 차이인가
+
+같은 프롬프트로 만든 두 영상을 모델 이름 없이 보여 주고 더 나은 쪽을 고르게 한다. Elo 차이는 **100번 붙였을 때 몇 번 이기는지**로 읽으면 된다.
+
+| Elo 차이 | 100번 중 이기는 횟수 | 실제 예 |
+|:--:|:--:|------|
+| 7 | 51번 | Kling 4.5 vs Muse Video 2: 사실상 동점 |
+| 43 | 56번 | MiniMax H3 vs Pika H3 Flex: 여러 번 봐야 드러난다 |
+| 107 | 65번 | Kling 4.5 vs MiniMax H3: 3번 중 2번 |
+| 200 | 76번 | MiniMax H3 vs Veo 3.1: 4번 중 3번 |
+| 307 | 85번 | Kling 4.5 vs Veo 3.1: 대부분 이긴다 |
+
+- **1위와 9위가 붙어도 9위가 3번 중 1번은 이긴다.** 프롬프트에 따라 결과가 뒤집힌다는 뜻이다.
+- 점수마다 ±11~15의 오차가 있다. 20점 안쪽의 순위 차이는 큰 의미가 없다.
+- 승률은 표준 Elo 식(400점 기준)으로 계산했다. 직접 해 보려면 [블라인드 투표](https://artificialanalysis.ai/video/arena)에서 두 영상을 비교할 수 있다.
+
+### 가격: 같은 조건으로 놓고 보기
+
+| 모델 | 720p급, 1초 | 1080p, 1초 | 순위 측정 조건으로 10초 |
+|------|--:|--:|--:|
+| MiniMax H3 | $0.08 (768p) | 없음 (2K는 $0.13) | $0.80 (768p) |
+| Muse Video 2 | $0.08 | 없음 | $0.80 (720p) |
+| Gemini Omni Flash 1.2 | 약 $0.07 | $0.10 (업스케일) | $1.04 (1080p) |
+| PixVerse V7 | 확인 못 함 | $0.14 | $1.41 (1080p) |
+| HappyWan | $0.10 | $0.20 | $2.00 (1080p) |
+| FLUX 3.1 Video | $0.12 | $0.22 | $2.20 (1080p) |
+| Kling 4.5 Preview | 없음 (480p는 $0.07) | $0.25 | $2.46 (1080p) |
+| Seedance 2.6 | $0.24 | $0.62 | $6.22 (1080p) |
+
+- **측정 조건**: 텍스트→영상, 10초, 16:9, 소리 포함, 정가. 1080p로 만들고, 안 되는 모델은 가능한 최고 해상도를 쓴다([방법론](https://artificialanalysis.ai/video/methodology)).
+- 그래서 마지막 열만 보면 안 된다. H3와 Muse는 해상도가 낮아서 싸 보이는 몫이 있다.
+- **720p급끼리 비교해도** Seedance 2.6은 H3의 3배다.
+- **이미지→영상(i2va)**: Artificial Analysis 기준으로 표의 모든 모델이 텍스트→영상과 같은 가격이다.
+- **참조→영상(ref2va)**: 여기서 달라진다. 참조 영상의 길이에도 요금이 붙는 모델이 있다.
+  - [MiniMax H3](https://platform.minimax.io/docs/guides/pricing-paygo): 참조 영상도 초당 $0.08, 이미지는 5장까지 무료이고 이후 장당 $0.04. 참조 영상 5초를 넣고 10초를 만들면 $0.80이 아니라 **$1.20**이다.
+  - [HappyWan](https://www.alibabacloud.com/help/en/model-studio/model-pricing): 입력 영상도 초 단위로 과금한다.
+  - [Kling 4.5 Preview](https://maverickframe.com/blog/kling-latest-version): 아직 참조 모드가 없다.
+- Kling과 Seedance의 해상도별 단가는 [재판매사](https://wavespeed.ai/blog/ai-news/kling-4-5-preview-whats-new-and-api/)와 [외부 정리 글](https://imaginetovideo.com/blog/seedance-2-6-release-specs-and-integration-plan)에서 확인했다. 판매처마다 다를 수 있다.
+
+## 2. 회사, 사람, 돈
+
+### 주요 인물
+
+| 인물 | 지금 | 이전 |
+|------|------|------|
+| 장디(Zhang Di) | Alibaba, HappyHorse·Wan 통합 연구소 총괄 | Kuaishou 부사장, **Kling 기술 책임자** |
+| 옌쥔제(Yan Junjie) | MiniMax 창업자·CEO | SenseTime 출신들과 2021년 창업 |
+| 왕창후(Wang Changhu) | PixVerse 창업자 | ByteDance, Microsoft Research Asia |
+| 류웨이(Wei Liu) | Video Rebirth 창업자 | Tencent, Hunyuan 모델 개발 주도 |
+| 로빈 롬바흐(Robin Rombach), 안드레아스 블라트만(Andreas Blattmann), 파트리크 에서(Patrick Esser) | Black Forest Labs 공동창업 | Stability AI, **Stable Diffusion** 개발 |
+
+- 이야깃거리는 장디다. Kling을 만든 사람이 [Alibaba로 옮겨](https://chinaaidispatch.substack.com/p/a-mystery-video-model-topped-every) 4월에 HappyHorse로 순위표 정상에 올랐다.
+- Black Forest Labs는 뮌헨대에서 이미지 생성 AI를 연구하던 팀이 [2024년에 세운 회사](https://en.wikipedia.org/wiki/Flux_(text-to-image_model))다. 이미지에서 시작해 올해 영상과 로봇까지 넓혔다.
+
+### 영상 스타트업의 투자금과 매출
+
+| 회사 | 하는 일 | 최근 투자 | 기업가치 | 연환산 매출 |
+|------|------|------|--:|--:|
+| **Higgsfield** | 여러 모델을 모은 제작 플랫폼 | $400M (26.8) | $5.4B | [**$1.5B**](https://higgsfield.ai/blog/higgsfield-1-5b-annualized-revenue-run-rate) (26.11) |
+| **Runway** | 자체 모델, 월드 모델 | [$315M](https://techcrunch.com/2026/02/10/ai-video-startup-runway-raises-315m-at-5-3b-valuation-eyes-more-capable-world-models) (26.2) | $5.3B | [$200M](https://aibacon.net/posts/runway-200m-arr-nrr-over-300-percent-higgsfield-700m-annualized.html) (26.9) |
+| **HeyGen** | 아바타 영상 | $60M (24.6) | $500M | [$200M](https://www.heygen.com/author/joshua-xu) (26.6) |
+| **Synthesia** | 기업용 아바타 영상 | [$200M](https://synthesia.io/post/series-e-200-million-4-billion-valuation-future-work) (26.1) | $4B | [약 $140M](https://sacra.com/c/synthesia/) (26.2) |
+| **PixVerse** | 자체 모델 | [$439M](https://www.digitalapplied.com/blog/pixverse-439m-ai-game-engines-pivot) (26.7) | $2B 이상 | [약 $40M](https://chatforest.com/reviews/pixverse-ai-video-generation-aisphere/) (25.10) |
+| **Black Forest Labs** | 이미지·영상·로봇 모델 | [$300M](https://techcrunch.com/2025/12/01/black-forest-labs-raises-300m-at-3-25b-valuation) (25.12) | $3.25B | 비공개 |
+| **Luma AI** | 자체 모델 | [$900M](https://lumalabs.ai/news/series-c) (25.11) | 약 $4B | 비공개 |
+
+- **Higgsfield 매출은 Runway의 7배가 넘는다.** Kling, Seedance, Veo 같은 남의 모델을 자기 모델과 함께 판다.
+- 이 $1.5B는 회사 발표이고, 최근 4주 매출에 13을 곱한 값이다. 1년간 실제로 번 돈이 아니다.
+- Higgsfield가 [기업가치 $15B로 추가 투자를 협의 중](https://thenextweb.com/news/higgsfield-15bn-valuation-series-b-extension)이라는 Bloomberg 보도도 있다. 회사는 확인하지 않았다.
+- HeyGen은 누적 $74M을 투자받아 약 $25M만 쓰고 $200M에 도달했다고 [밝혔다](https://okara.ai/blog/how-heygen-grew).
+- 참고로 Kling은 Kuaishou에서 분사를 준비하며 [약 $2.8B 투자 계약](https://sacra.com/c/kling/)을 맺었다. 투자 전 기업가치는 $15B다.
+
+> 토론: 모델 순위는 매달 바뀐다. 그렇다면 오래 남는 건 모델인가, 모델을 고르는 화면인가?
+
+## 3. MiniMax H3와 오픈 진영
+
+<ResourceLink
+  url="https://huggingface.co/MiniMaxAI/MiniMax-H3"
+  title="MiniMax-H3 모델 카드"
+  domain="huggingface.co"
+  description="구조, 해상도, 공개 범위와 라이선스 원문"
+/>
+
+- **330억 파라미터**. 영상과 소리를 한 번에 만든다. 한국어 대사도 지원한다.
+- 768p, 4~15초, 24fps. 8월 3일 가중치가 공개됐다.
+- 2K로 올려 주는 모델(Regenerate-2K)은 아직 공개되지 않았다.
+- MiniMax에 따르면 공개 100일 만에 [파생 모델 1,472개, 다운로드 1억 4,800만 회](https://www.minimax.io/blog/minimax-h3-family)를 넘었다.
+
+### 어떻게 가볍게 만드나
+
+- **단계 줄이기(증류)**: 50번 다듬던 영상을 4~8번만 다듬도록 다시 가르친다.
+- **작게 만들고 키우기**: 저해상도로 초안을 만들고, 가벼운 모델이 고해상도로 마무리한다.
+- **계산 줄이기**: 숫자 정밀도를 낮추고(양자화), 모든 픽셀을 서로 비교하지 않는다(희소 어텐션).
+
+### 누가 만들었나
+
+| 모델 | 만든 곳 | 가중치 | 핵심 |
+|------|------|:--:|------|
+| [Sol-H3](https://nvlabs.github.io/Sana/Sol-Engine/Sol-H3-Spark/) | NVIDIA | 코드 공개 | 4단계 초안 + 3단계 마무리. DGX Spark 한 대로 768p 5초를 **56초**에 |
+| [FastH3 Omni](https://haoailab.com/blogs/fastvideo-omniref-update/) | FastVideo | 공개 | 참조→영상용 8단계. 원본보다 **5.6~11.9배** 빠름 |
+| [H3 Turbo](https://huggingface.co/lightx2v/Minimax-h3-Turbo) | LightX2V | 공개 | 4·8단계 LoRA. 최근 한 달 다운로드 225만 회 |
+| [Pika H3 Flex](https://pika.art/blog/pika-h3-flex-research) | Pika | 공개 | 6단계. 사람 선호도까지 추가 학습 |
+| [HyperFlow H3](https://github.com/Video-Rebirth/hyperflow) | Video Rebirth | 공개 | 8단계 LoRA. H200에서 약 3배 빠름 |
+| [H3 Max](https://fal.ai/learn/devs/introducing-h3-max-by-fal) | fal | 비공개 | 추가 학습 + 자체 엔진. 768p 5초를 **약 2.5초**에 |
+| [HeyGen Video 1](https://www.orcarouter.ai/blog/tavus-griffin-vs-heygen-video-1) | HeyGen | 비공개 | 추가 학습(후학습). 아바타 회사가 만든 범용 모델 |
+
+- 개인용 GPU로도 돈다. [SparkStreamer](https://arxiv.org/abs/2612.04263)(Alibaba)는 RTX 5090 한 장으로 6.6초 영상을 127초에 만든다.
+- 속도는 각 회사가 자기 장비로 잰 값이라 서로 직접 비교할 수 없다.
+
+### 그래서 품질은? 점수는 거의 그대로다
+
+Artificial Analysis, 12월 26일. 승률은 원본 H3와 붙었을 때의 계산값이다.
+
+| 모델 | 텍스트→영상 | 이미지→영상 | 원본 상대 승률 (텍스트→영상) | 1초 가격 |
+|------|:--:|:--:|:--:|--:|
+| **MiniMax H3 원본** | **1162** | **1131** | 기준 | $0.08 |
+| HyperFlow H3 | 1157 | 1120 | 49% | $0.15 |
+| H3 Max (fal) | 1149 | 1114 | 48% | $0.16 |
+| HeyGen Video 1 | 1146 | 1127 | 48% | $0.04 |
+| Pika H3 Flex | 1119 | 1112 | 44% | $0.035 |
+
+- 측정 해상도가 모델마다 달라(원본은 768p, 되는 모델은 1080p까지) 가격은 참고용이다.
+- 네 모델 모두 원본을 넘지는 못했지만, **Pika를 빼면 오차범위 안**이다.
+- HeyGen은 **절반 가격으로 거의 같은 점수**를 냈다. Pika는 점수를 조금 내주고 가격을 더 낮췄다.
+- Elo 1119인 Pika도 Gemini Omni Flash 1.1과 같은 점수다. 경량 버전이 대형 상용 모델과 겨룬다.
+- Sol-H3와 FastH3 Omni는 이 순위표에 없다. 아래 영상으로 비교한다.
+
+### 눈으로 비교하기
+
+**NVIDIA Sol**: 대사가 있는 거리 장면. 같은 설정의 측정값은 원본 152초, 경량 6.9초다(GB200 한 장).
+
+<VideoCompare
+  left={{ src: "/articles/ai-video-models-2026/street-base.mp4", poster: "/articles/ai-video-models-2026/street-base.jpg", label: "원본 H3", note: "152초" }}
+  right={{ src: "/articles/ai-video-models-2026/street-sol.mp4", poster: "/articles/ai-video-models-2026/street-sol.jpg", label: "Sol 가속", note: "6.9초" }}
+  caption="구도와 인물이 거의 같다. NVIDIA는 무손실이 아니며 세부 묘사·질감·움직임이 달라질 수 있다고 밝혔다. 출처: NVIDIA H3 Super Acceleration"
+/>
+
+**FastH3 Omni, 참조 이미지 1장**: 부엌에서 말하는 남자. 원본 35.4초, 경량 5.7초(GB200 8장).
+
+<VideoCompare
+  left={{ src: "/articles/ai-video-models-2026/kitchen-base.mp4", poster: "/articles/ai-video-models-2026/kitchen-base.jpg", label: "원본 H3", note: "35.4초" }}
+  right={{ src: "/articles/ai-video-models-2026/kitchen-fasth3.mp4", poster: "/articles/ai-video-models-2026/kitchen-fasth3.jpg", label: "FastH3 Omni", note: "5.7초" }}
+  caption="인물과 동작은 유지되고 배경은 달라졌다. 시드가 같아도 같은 영상이 나오지는 않는다. 출처: Hao AI Lab"
+/>
+
+**FastH3 Omni, 참조 이미지 3장**: 사람·선글라스·방을 각각 참조로 준 장면. 원본 73.1초, 경량 12.4초.
+
+<VideoCompare
+  left={{ src: "/articles/ai-video-models-2026/family-base.mp4", poster: "/articles/ai-video-models-2026/family-base.jpg", label: "원본 H3", note: "73.1초" }}
+  right={{ src: "/articles/ai-video-models-2026/family-fasth3.mp4", poster: "/articles/ai-video-models-2026/family-fasth3.jpg", label: "FastH3 Omni", note: "12.4초" }}
+  caption="선글라스를 다루는 방식과 카메라 구도를 비교해 보자. 출처: Hao AI Lab"
+/>
+
+- 만든 쪽이 고른 예시다. 두 파일의 압축률도 달라서 선명도만으로 우열을 가리기는 어렵다.
+- Pika가 스스로 밝힌 약점은 **물리 표현, 여러 장면의 일관성, 복잡한 참조 제어**다.
+
+### 한국에서 쓸 수 있나
+
+- **한국은 허용 지역이 아니다.** [라이선스](https://huggingface.co/FastVideo/FastVideo-Minimax-FastH3-Preview-v0.2/blob/main/LICENSE)가 한국·미국·EU·영국을 제외하며, 이 지역은 MiniMax에 따로 신청해야 한다.
+- H3를 고쳐 만든 공개 가중치도 같은 라이선스를 따른다.
+
+> 토론: 받을 수는 있는데 쓸 수는 없는 모델도 '오픈'인가?
+
+## 4. 내부 구조: Omni는 무엇이 다른가
+
+| | 디퓨전 전용 모델 | Gemini Omni |
+|------|------|------|
+| 예시 | MiniMax H3, Seedance 1.5 | Gemini Omni Flash |
+| 출발점 | 영상을 만들려고 따로 학습한 모델 | 글·이미지·소리·영상을 함께 이해하는 Gemini 계열 |
+| 글을 읽는 부분 | 별도 모델이 읽어서 넘겨준다 | 같은 모델 안에서 처리하는 것으로 추정 |
+| 잘하는 것 | 한 번에 고품질 영상 뽑기 | 대화를 이어 가며 고치기 |
+
+- H3는 Qwen3-VL이 프롬프트를 읽고, 디퓨전 트랜스포머가 영상을 만든다. 이름에 'Omni'가 있지만 Gemini Omni와는 다른 뜻이다.
+- Seedance는 1.5 버전에서 영상과 소리를 나눠 처리하는 [두 갈래 디퓨전 트랜스포머](https://arxiv.org/abs/2512.13507)라고 밝혔다.
+- Google은 Omni를 ["영상용 나노 바나나"](https://deepmind.google/models/gemini-omni/)라고 부른다. 앞서 한 수정을 기억하고 다음 수정을 쌓는다.
+- **공식으로 확인된 것**은 [트랜스포머 기반, 네이티브 멀티모달](https://deepmind.google/models/model-cards/gemini-omni-flash/)까지다. 단일 모델 구조라는 설명은 [외부 연구자의 추정](https://guochengqian.github.io/blog/gemini-omni-architecture/)이다.
+- 구조가 달라도 화질 순위가 높지는 않다. 텍스트→영상에서는 13위다.
+
+> 한 줄 정리: 다른 모델은 프롬프트를 받아 영상을 만들고, Omni는 대화하면서 영상을 고친다.
+
+## 5. Code to Video: GPT-Ada 1위
+
+LLM이 HTML이나 Blender 코드를 쓰고, 그 코드를 실행해 영상을 만드는 방식이다.
+
+<Figure
+  src="/articles/ai-video-models-2026/c2v-leaderboard.png"
+  alt="Higgsfield Code to Video 순위표. GPT-Ada 1301점, Opus 5.6 1179점, GPT-6.3 Astra 1127점"
+  caption="Higgsfield Arena의 Code to Video(LLM) 순위. 사람이 모델 이름을 모르고 투표한다. 2026년 12월 26일 캡처."
+/>
+
+- **GPT-Ada가 1301점으로 1위**, 2위 Opus 5.6(1179점)과 122점 차이다. 승률은 85.4%다.
+- 같은 보드에서 세대가 바뀔 때마다 점수가 크게 뛴다.
+  - OpenAI: GPT-6.2 Astra 989 → GPT-6.3 Astra 1127 → GPT-Ada 1301
+  - Anthropic: Opus 5.5 897 → Opus 5.6 1179
+- [Kaggle·HeyGen 벤치마크](https://www.kaggle.com/benchmarks/heygen/code2video)는 10월 22일 기준 Opus 5.5가 1위다. GPT-Ada가 나오기 전 결과다.
+
+| | 픽셀을 그리는 모델 | 코드로 만드는 모델 |
+|------|------|------|
+| 결과물 | 완성된 영상 파일 | 코드, 3D 장면, 영상 |
+| 수정 | 다시 생성하거나 편집 모델 사용 | 해당 값만 바꿔서 다시 렌더링 |
+| 강점 | 실사, 사람, 자연스러운 질감 | 글자, 그래픽, 정확한 타이밍, 3D |
+
+### GPT-Ada는 어떤 모델인가
+
+<ResourceLink
+  url="https://openai.com/index/voyager/"
+  title="Introducing OpenAI Voyager"
+  domain="openai.com"
+  description="GPT-Ada 공식 발표. 애니메이션, 게임, 칩 설계, 로봇 사례"
+/>
+
+- 12월 하순에 공개됐다. 영상 전용 모델이 아니라 **코드를 쓰는 범용 모델**이다.
+- [공식 데모](https://openai.com/index/animating-worlds/)에서는 3D 도구로 캐릭터, 배경, 카메라 움직임을 만들고 물의 흐름과 빛까지 계산했다.
+- 아직 일부 기업과 연구기관만 쓸 수 있다.
+
+> 토론: Sora를 접은 OpenAI가 코드로 영상에 돌아왔다. 영상 생성은 결국 코딩 문제가 될까?
+
+## 6. 로봇: VLA → WAM → LLM
+
+| | VLA | WAM | LLM이 직접 |
+|------|------|------|------|
+| 바탕 모델 | 이미지·글을 이해하는 모델 | **영상 생성 모델** | GPT 같은 범용 모델 |
+| 움직이는 방식 | 장면과 지시를 보고 바로 동작을 낸다 | 다음 장면을 예측하면서 동작을 낸다 | 보고, 생각하고, 도구나 코드로 조종한다 |
+| 예시 | π0.5 | 1X, Cosmos 3, FLUX 3 Action | GPT-6 Astra, AMP1(Apple) |
+| RoboLab-120 성공률 | 28.0% (π0.5) | 51.0% (Lakeside) | 66.3% (Astra), **86.0%** (AMP1) |
+| 성공 1회에 걸린 시간 | 62초 (π0.5) | 44초 (FLUX 3 Action) | 280초 (AMP1, 그중 생각 211초) |
+
+수치 출처: [NVIDIA 연구진의 ICLR 2027 로봇 연구 정리](https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/). 성공률은 시뮬레이션, 시간은 실제 로봇에서 쟀다.
+
+- **VLA → WAM**: 영상 모델은 물건이 어떻게 움직이는지 이미 배웠다. 그 지식을 로봇에 옮긴다. 관련 논문이 1년 사이 5편에서 260편으로 늘었다.
+  - [1X](https://www.1x.tech/discover/world-model-self-learning)의 NEO는 할 일을 먼저 영상으로 만들고, 그 영상에서 동작을 뽑는다.
+  - **[FLUX 3 Action](https://huggingface.co/blog/black-forest-labs/flux-3-action)**: 영상 모델 회사가 직접 로봇 모델을 냈다. 아래에서 따로 본다.
+  - [NVIDIA Cosmos 3](https://arxiv.org/abs/2606.02800)는 글, 이미지, 영상, 소리, 로봇 동작을 한 모델에서 다룬다.
+- **WAM → LLM**: 로봇용으로 따로 학습하지 않은 LLM이 전용 모델의 성공률을 넘었다. 대신 **느리고 비싸다**.
+  - 규칙이 엄격해지면 뒤집힌다. 편법을 막은 RoboDojo-Sim 순위에서는 LLM 37.3%, 전용 모델 40.9%다.
+  - [GPT-Ada](https://openai.com/index/voyager/)도 로봇 과제 50개에서 이전 OpenAI 모델보다 나았다. 피아노는 59개 음 중 12개를 놓치다가 20분 안에 모두 맞혔다.
+
+### FLUX: 그림에서 영상으로, 영상에서 행동으로
+
+- FLUX 3의 멀티모달 모델을 바탕으로 만든 **70억 파라미터 오픈 웨이트 WAM**이다. 사전학습 데이터의 95% 이상이 영상이다.
+- 카메라 화면과 지시문을 넣으면 **다음 2초 동안의 동작**이 나온다. 원하면 예상 영상도 함께 뽑는다.
+- RoboLab-120에서 약 42%. 9월 출시 당시 공개 모델 중 1위였다.
+
+| 모델 | 크기 | RoboLab-120 |
+|------|--:|--:|
+| **FLUX 3 Action** | 70억 | **42.9%** |
+| Cosmos 3 Nano Policy (NVIDIA) | 160억 | 36.8% |
+| π0.5 (VLA) | 33억 | 28.0% |
+
+- 로봇 팔뿐 아니라 드론과 게임 조작에도 같은 방식을 쓴다.
+- 영상 순위표에서는 중위권인 회사가 로봇에서는 앞섰다. **영상 모델의 쓸모가 영상만은 아니라는 예**다.
+
+> 영상에서 본 두 갈래가 로봇에서도 나온다. 미래를 영상으로 상상하는 WAM, 생각하고 조종하는 LLM. 빠른 손과 느린 머리를 합치는 게 다음 단계일까?
+
+## 정리
+
+- **화질은 평준화 중이다.** 1위와 2위는 사실상 동점이고, 1위와 9위도 3번 중 2번 이기는 차이다.
+- **돈은 제작 플랫폼에 먼저 모였다.** 모델 회사는 월드 모델과 게임으로 넓히고 있다.
+- **영상이 길어졌다.** 15초가 한계였던 모델들이 12월에 45~60초까지 왔다.
+- **경량화의 대가는 생각보다 작다.** H3 튜닝 버전들은 훨씬 빠르고도 원본과 비슷한 점수를 낸다.
+- **LLM이 영상으로 들어왔다.** Omni는 대화로, GPT-Ada는 코드로 들어왔다.
