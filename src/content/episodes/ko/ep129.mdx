@@ -1,0 +1,629 @@
+---
+episodeNumber: 129
+title: "GPT-Ada와 지치지 않는 창작의 리듬"
+description: "2026년 12월 26일에 녹화한 올해 마지막 에피소드로, 최승준 님과 박종현 님이 둘이서 진행합니다. GPT-Ada와 OpenAI Voyager 프로그램, 픽셀을 그리는 디퓨전 모델과 코드로 영상을 만드는 LLM, Sora 철수와 중국 영상 AI 경쟁, 로봇까지 넘보는 범용 모델을 살펴봅니다. 이어서 No-CoT 능력과 정렬 문제, 누구나 만들 수 있는 시대에 드러나는 '욕망의 해상도', Playdate와 형식 검증 공부로 되찾아 가는 지치지 않는 창작의 리듬을 이야기합니다."
+publishedAt: 2026-12-27
+duration: "1:00:02"
+youtubeId: "HrVQ5GRuDdA"
+thumbnail: "https://i.ytimg.com/vi/HrVQ5GRuDdA/maxresdefault.jpg"
+notionUrl: "https://erucipe.notion.site/441d5c9e7e5980e9bce6f64e7d50f63d"
+articles:
+  - ai-video-models-2026
+hosts:
+  - 최승준
+  - 박종현
+chapters:
+  - time: "0:27"
+    title: "오프닝 · 모자무싸"
+  - time: "1:23"
+    title: "GPT-Ada와 보이저 프로그램"
+  - time: "3:44"
+    title: "Code-to-Video 3D 시연"
+  - time: "5:09"
+    title: "영상 AI 두 갈래: 픽셀 vs 코드"
+  - time: "9:16"
+    title: "소라 철수와 중국 영상 AI 경쟁"
+  - time: "13:08"
+    title: "디퓨전 MoE와 서빙 효율"
+  - time: "15:48"
+    title: "힉스필드·런웨이와 MiniMax H3"
+  - time: "19:32"
+    title: "멀티모달 Omni와 생성 계보"
+  - time: "28:18"
+    title: "하이브리드 월드 모델의 방향"
+  - time: "30:59"
+    title: "로봇 VLA·WAM과 범용 모델"
+  - time: "36:18"
+    title: "METR 보고서와 No-CoT 정렬 위협"
+  - time: "40:37"
+    title: "실행 비용 0 시대의 새 병목"
+  - time: "45:10"
+    title: "Playdate와 지치지 않는 리듬"
+  - time: "47:56"
+    title: "형식 검증의 귀환과 게임 데모"
+  - time: "56:26"
+    title: "2026년 마무리와 내년 다짐"
+lang: "ko"
+alternateSlug: null
+series: "main"
+---
+
+## 오프닝 · 모자무싸    *00:27*
+
+<span class="paragraph-timestamp" data-ts="00:27">00:27</span> **최승준** 녹화를 하고 있는 오늘은 12월 26일 토요일. 올해 한 편 더 하게 됐네요. 오늘은 정석님은 자리에 안 계셔 가지고 종현님과 둘이서 진행하기로 했습니다.
+
+<span class="paragraph-timestamp" data-ts="00:40">00:40</span> 또 한 주 사이에 어마어마한 뉴스들이 나오다 보니까 이번 편을 끝으로 아마 올해를 마무리할 것 같고요. 어떻게, 종현님, 크리스마스 잘 보내셨나요?
+
+<span class="paragraph-timestamp" data-ts="00:51">00:51</span> **박종현** 네, 저는 집에서 그냥 책 보면서 뒹굴뒹굴하면서 보냈고요. 승준님 잘 보내셨나요?
+
+<span class="paragraph-timestamp" data-ts="00:58">00:58</span> **최승준** 예, 저도 뭐 이제 방학을 한지라 뭐 밀린 일들도 좀 하고, 재미있게 보내고 있습니다. 하지만 마음이 편하지는 않았어요.
+
+<span class="paragraph-timestamp" data-ts="01:10">01:10</span> 제목이 '모두가 자신의 무가치함과 싸우고 있다'라는 드라마인데, 그 제목에 대해서 요새 자꾸 생각하게 되거든요, 저 자신이. 그래서 오늘은 좀 그런 이야기를 후반에 할 건데요.
+
+## GPT-Ada와 보이저 프로그램    *01:23*
+
+<span class="paragraph-timestamp" data-ts="01:23">01:23</span> **최승준** 이번 주에도 굵직굵직한 것들이 또 나왔죠. 뭐 이거 상당히 이슈가 되지 않았나요, Ada라는 모델?
+
+<span class="paragraph-timestamp" data-ts="01:33">01:33</span> **박종현** 네, 심지어 풀어주질 않아 가지고 저도 이제 신청을 해놨는데 뭐 써보고 싶다는 생각을 하고 있긴 합니다.
+
+<span class="paragraph-timestamp" data-ts="01:42">01:42</span> **최승준** 예, 그래서 이거는 결국에는 Voyager 프로그램이라는 새로운 티어가 생겼다고 해야 될 거예요. 모두가 이걸 쓰게 열어주지는 않는 그런 건가 봐요. 그렇죠? 전략 자체가.
+
+<ResourceLink url="https://openai.com/index/voyager/" title="OpenAI Voyager 프로그램 공식 발표" domain="openai.com" description="GPT-Ada와 엔터프라이즈·로보틱스·엔지니어링 특화 신규 티어 안내" />
+
+<span class="paragraph-timestamp" data-ts="01:52">01:52</span> **박종현** 네네, 그런 것 같아요. 그냥 좀 모르겠네요. B2B로 많은 문제들을 좀 붙어서 해결하고 싶은가, 이런 생각이 들기도 하고요.
+
+<span class="paragraph-timestamp" data-ts="02:03">02:03</span> **최승준** 여기서 다루는 것도 로보틱스, 제품 엔지니어링, 예측, 소프트웨어 엔지니어링, 그런 것들을 전반적으로 다뤄내는데 그래프 대충 봤을 때는 지금 저희를 놀래켰던 Astra가 요 색이죠? 근데 저기 있네요.
+
+<span class="paragraph-timestamp" data-ts="02:21">02:21</span> 어쨌든 뭐 benchmark들 보면 다 한 단계 위의 것들이 나온 거가 있었고,
+
+<span class="paragraph-timestamp" data-ts="02:27">02:27</span> 근데 Ada가 나오고 몇 시간 뒤에 바로 Opus, 역시나 가위바위보로 준비됐던 Opus 5.6과 Sonnet 5.6을 내놨습니다. 뭐 타임라인에도 어마어마한 것들이 돌아다녀요.
+
+<ResourceLink url="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" title="Claude Opus 5.6 &amp; Sonnet 5.6 공식 발표" domain="anthropic.com" description="3D·코딩 성능이 강화된 Anthropic 차세대 모델 라인업" />
+
+<span class="paragraph-timestamp" data-ts="02:40">02:40</span> 그래서 요걸 그냥 여기서 한번 틀어볼까요? 요거 Alex Albert가 얘기했던 거. 그래서 Opus, 이게 몇이었나요? 올해 초에 4.5, 4.5로. 그 펠리컨 벤치를 했을 때 이랬다. 그런데 지금 5.6으로는 영화 같은 게 펼쳐지더라고요.
+
+<span class="paragraph-timestamp" data-ts="03:06">03:06</span> 이게 그냥 프롬프트 자체는 단순하다고 했는데 사실은 Alex Albert의 얘기를 들어보니까 쓸 수 있는 도구 다 써라, 뭐 그렇게 약간 디테일한 부분을 또 넣어주긴 한 것 같습니다.
+
+<span class="paragraph-timestamp" data-ts="03:20">03:20</span> 비디오 모델 Muse Video 2라는 것도 나왔나 본데 저는 모르고 있었어요. 근데 돈이 요거는 0.8달러밖에 안 들었는데, 46초에 훨씬 더 많은 돈을 태우지만 Astra 6.3으로 이 정도의 충실성, 3D 재현성을 할 수 있게 되는 어떤 방향 같은 거를 좀 보여주는 것 같습니다.
+
+<span class="paragraph-timestamp" data-ts="03:41">03:41</span> 종현님, 어떻게 뭐 좀 해보셨다고 하지 않았나요?
+
+## Code-to-Video 3D 시연    *03:44*
+
+<span class="paragraph-timestamp" data-ts="03:44">03:44</span> **박종현** 저도 이제 비슷하게 한번 만들어봤는데, Opus 5.6한테도 시켜보고 GPT-6.3 Astra한테도 시켜보고, 둘 다 시켜봤거든요.
+
+<span class="paragraph-timestamp" data-ts="03:52">03:52</span> 저희 팀이 연재하고 있는 스토리가 있습니다. 인스타그램에서 릴스를 올리고 있는 드라마 같은 게 있는데 그거를 이제 3D로 다 만들어 가지고 그 상황을 재현시키고, 이제 게임처럼 만들어봐라 했더니 거의 한 두세 번 정도밖에 안 했거든요.
+
+<span class="paragraph-timestamp" data-ts="04:10">04:10</span> 근데 도는 시간은 한 20시간 걸리긴 했습니다. 네, 그 정도 걸리면서 이런 영상들이 나오더라고요.
+
+<span class="paragraph-timestamp" data-ts="04:18">04:18</span> 그래서 아, 이런 게 진짜 되는구나. 나도 이제 이런 게임을... 좀 아쉬운 부분들이 없진 않은데 아직은, 이거는 이제 더 잡으면 될 것 같고, 이런 걸 개인이 만들 수 있는 시대가 되었구나라는 생각이 들더라고요.
+
+<span class="paragraph-timestamp" data-ts="04:31">04:31</span> **최승준** 무슨 약간 으스스한 게임 같은데요, 분위기 자체가.
+
+<span class="paragraph-timestamp" data-ts="04:35">04:35</span> **박종현** 이거는 이제 전쟁이 나고 난 그 아포칼립스 배경의 그런 스토리입니다. 네네, 포스트 아포칼립스입니다.
+
+<span class="paragraph-timestamp" data-ts="04:44">04:44</span> **최승준** 이게 인터랙션이 가능한 상태였어요, 아까?
+
+<span class="paragraph-timestamp" data-ts="04:47">04:47</span> **박종현** 아, 네네. 이거 인터랙션 가능합니다. 이런 거 이제 눌러보면 이게 뭔지 이렇게 나오고, 뭐 그냥 좀 설정집 같은 걸 만들려고 만든 거거든요. 그래서
+
+<span class="paragraph-timestamp" data-ts="04:58">04:58</span> **최승준** 이런 거 인스타그램에 연재를 하고 계신 거였어요?
+
+<span class="paragraph-timestamp" data-ts="05:01">05:01</span> **박종현** 네, 저희 창업한 회사인 SudoCut에서 연재하고 있습니다.
+
+## 영상 AI 두 갈래: 픽셀 vs 코드    *05:09*
+
+<span class="paragraph-timestamp" data-ts="05:09">05:09</span> **박종현** 그런 걸 보면서 이제 LLM과 그냥 원래 비디오 생성 모델, 이거 두 개를 이제 비교를 해보면서 찾아봤는데 이거는 이제 Artificial Analysis, 많이 보는 벤치.
+
+<ResourceLink url="https://aifrontier.kr/ko/articles/ai-video-models-2026" title="AI 영상 생성 모델, 지금 어디까지 왔을까 (2026년 12월)" domain="aifrontier.kr" description="박종현 님이 방송에서 해설한 2026년 픽셀·코드 영상 AI 총정리 아티클" />
+
+<span class="paragraph-timestamp" data-ts="05:20">05:20</span> 여기에도 이제 비디오 벤치가 있어요. 그래서 이 비디오 벤치를 보면 위에서부터 보면 Kling, Muse, Seedance, 뭐 PixVerse, Wan, 이렇게 쭈르륵 있는데 다 이번 달에 나왔습니다.
+
+<span class="paragraph-timestamp" data-ts="05:35">05:35</span> **최승준** Kling 4.5로 애니메이션 만드는 거 여러 개 본 것 같아요.
+
+<span class="paragraph-timestamp" data-ts="05:38">05:38</span> **박종현** 어, 맞아요. 애니메이션 만드는 거 엄청 잘됩니다.
+
+![2026년 영상 AI 두 갈래 비교표. 좌측 트랙 1(Diffusion 픽셀 생성)은 Kling 4.5(1269, 45초), Muse Video 2(1262, 30초), Seedance 2.6(1238), PixVerse V7(1208, 60초), HappyWan(1197) 상위 5종을, 우측 트랙 2(Code-to-Video)는 GPT-Ada(1301, 승률 85.4%), Opus 5.6(1179), GPT-6.3 Astra(1127), Opus 5.5(897) 순위를 대조한다.](/episodes/ep129/v02_g00_video_two_tracks.jpg)
+
+<span class="paragraph-timestamp" data-ts="05:42">05:42</span> 그다음에 비디오 생성 모델은 이 평가가 되게 힘들거든요. 그래서 대부분 다 이 Elo, 아레나 스타일이에요. 두 개 A/B 테스트 올려놓고 사람들이 어디를 투표하는지. Artificial Analysis에서도 이런 숫자들이 나오는데 이 가장 유명한 사이트인 이 Higgsfield, 네, Higgsfield 사이트에서 아레나가 되게 잘되어 있거든요.
+
+<ResourceLink url="https://artificialanalysis.ai/video/leaderboard/text-to-video" title="Artificial Analysis Text-to-Video 리더보드" domain="artificialanalysis.ai" description="Kling 4.5, Muse Video 2, Seedance 2.6 등 블라인드 Elo 영상 순위표" />
+
+<span class="paragraph-timestamp" data-ts="06:08">06:08</span> 그리고 아까 얘기해 주신 게 이제 애니메이션, 애니메이션 파트로 쏙 가면 이렇게 딱 바뀌거든요. Kling이 진짜 애니메이션을 되게 잘한다, 이렇게 나와 있고, 좀 압도적으로 잘하긴 하죠.
+
+<span class="paragraph-timestamp" data-ts="06:24">06:24</span> Kling이 거의 7~80% 확률로 다른 모델들보다 그냥 무조건 사람들이 뽑을 정도의 차이로 엄청 잘하고요.
+
+![Higgsfield Code-to-Video 리더보드 산점도와 순위표. 좌측 로그 축 그래프는 작업당 평균 크레딧 대비 점수를 표시하며 GPT-Ada가 1301점 기준선으로 1위, 우측 표는 1위 GPT-Ada(1301±35, 승률 85.4%)부터 2위 Opus 5.6(1179), 3위 GPT-6.3 Astra(1127), 10위 Gemini 4 Carbon(791)까지 10개 모델의 점수·승률·투표수를 나열한다.](/articles/ai-video-models-2026/c2v-leaderboard.png)
+
+<span class="paragraph-timestamp" data-ts="06:33">06:33</span> 여기서부터 넘어왔는데, 영상 생성 모델이 아니라 Higgsfield에도 이게 새로 생겼어요. 네, 여기서 이제 code-to-video, LLM이 코드를 짜서 그 코드로 영상을 다시 만드는, 아까 제가 보여드린 것도 같은 거였죠. 여기서 이제 GPT-Ada가 압도적으로 1등을 하고 있습니다, 여기도.
+
+<ResourceLink url="https://higgsfield.ai/arena" title="Higgsfield Arena (Code-to-Video 벤치마크)" domain="higgsfield.ai" description="LLM이 코드로 렌더링한 영상을 블라인드 평가하는 Code-to-Video 아레나" />
+
+<span class="paragraph-timestamp" data-ts="06:53">06:53</span> 그래서 GPT-6.3 Astra만 하더라도 이걸 엄청 잘했거든요. 그리고 사실 이거는 잘했던 순간이 이 Opus 5.5가 나오면서 그냥 갑자기 잘해졌어요. 이 전후가 완전히 다른 수준으로 잘해졌거든요.
+
+<span class="paragraph-timestamp" data-ts="07:07">07:07</span> 근데 그 이후로 지금 나온 모델들이 쭉쭉쭉쭉 성능이 올라가지고 GPT-Ada까지 이렇게 나와서 저도 이제 요걸 써보고 싶다, 이런 상황입니다.
+
+<span class="paragraph-timestamp" data-ts="07:20">07:20</span> **최승준** 이 방향은 계속 할리우드급으로, 또는 Pixar급으로 올라갈 때까지. 왜냐하면 그게 가능한 게 이미 사례가 있는 거잖아요. 인류가 해온 거에서. 모델링 코드로 애니메이션 만들고 영화 만들고 했던 것들을 했기 때문에 사실 거기까지 힐클라이밍 하는 거는 자명해 보이긴 하거든요.
+
+<span class="paragraph-timestamp" data-ts="07:44">07:44</span> **박종현** 그렇죠. 그냥 완전히 무에서부터 유로 만든 CG 같은 경우에는 뭐 그 정도 수준은 이제 인류가 해낸 수준이니까 LLM이 이제 시간만 있으면 당연히 다 하겠죠.
+
+<span class="paragraph-timestamp" data-ts="07:56">07:56</span> **최승준** 물론 이제 렌더링이 아니라 연출이라든가 어떤 감동을 주는 포인트는 조금 아직은 다른 얘기긴 한데, 방향성은 명확해 보이는 것 같아요.
+
+<span class="paragraph-timestamp" data-ts="08:07">08:07</span> **박종현** 여기서 이제 생각이 드는 포인트가, 이때까지 저희가 수학이나 코딩이나 이런 거 생각을 해보면 RLVR, 검증이 잘되는 것들만 잘 갈 거다, 이렇게 이야기를 했는데, 과연 이 비디오를 만드는 거는 검증이 잘돼서 이렇게 잘되는 건가 하면 아닌 것 같거든요.
+
+<span class="paragraph-timestamp" data-ts="08:30">08:30</span> **최승준** 뭔가 그래도 프록시가 있는 거 아닐까요?
+
+<span class="paragraph-timestamp" data-ts="08:32">08:32</span> **박종현** 그거는 맞는 것 같아요. 평가를 하는 거는 맞는 것 같아요. 저도 이제 이거를 만들 때, LLM이 만들어진 영상을 보고 다시 평가해서 다시 루프 돌리게 당연히 시켰거든요.
+
+<span class="paragraph-timestamp" data-ts="08:47">08:47</span> **최승준** 그게 뭐 후반부에도 할 얘기긴 하지만, 제가 이제 최근에 지인들에게 들은 것 중에 이제 스타트업 대표님인데 두 분 공동대표만 남고 직원들을 다 내보내셨대요. 그러니까 디자인이나 뭐 기획이나 실제로 코딩, 이런 거를 이제 직원들과 함께 했었는데, 이제는 대표가 다 혼자 할 수 있는 상황이 되다 보니까, 이게 무엇을 의미하나.
+
+## 소라 철수와 중국 영상 AI 경쟁    *09:16*
+
+<span class="paragraph-timestamp" data-ts="09:15">09:15</span> **박종현** 돌아와서 제가 이제 영상 생성 모델부터 다시 한번 가려고 하거든요. LLM으로 영상을 만드는 거랑 비디오 생성 모델로 영상을 만드는 게 지금은 두 갈래가 된 것 같아요.
+
+<span class="paragraph-timestamp" data-ts="09:28">09:28</span> Meta가 갑자기 Muse Video라는 거를 이렇게 휙 낼 줄 몰랐거든요. 나머지가 사실 다 중국 회사예요. 그래서 비디오 생성 모델은 중국 회사들이 엄청 잘하고 있었다. 네, 지금도 마찬가지고요.
+
+<span class="paragraph-timestamp" data-ts="09:41">09:41</span> **최승준** 그 2024년 초에 2월인가 Sora가 나왔었잖아요. 그 Sora를 똑같이 코드로 만든 사람이 있더라고요, Sora 데모를.
+
+<span class="paragraph-timestamp" data-ts="09:49">09:49</span> **박종현** 아, Sora 데모를요? 아, 그 영상을, 데모 영상을 이제...
+
+<span class="paragraph-timestamp" data-ts="09:53">09:53</span> **최승준** 예, 똑같이. 그러니까 vice versa인 거죠. 이게 양쪽이 다 호환되고 있고, 모델은 양쪽 다 좋아지고 있고.
+
+<span class="paragraph-timestamp" data-ts="10:00">10:00</span> **박종현** 그 Sora 얘기도 안 그래도 하려고 했는데, Sora는 접었어요. 네, 공식적으로는 compute 비용 때문에 접었다라고 하고 접었고, 저도 이제 잘 몰라서 조사를 한번 해봤는데 Sora 팀은 그 월드 모델 하는 팀으로 해서 로보틱스 쪽으로 빠졌다고 하더라고요.
+
+<span class="paragraph-timestamp" data-ts="10:20">10:20</span> 그다음에 이제 또 달라진 게 뭐가 있냐면 여기도 똑같이 이 컨텍스트 윈도우가 늘어나고 있어요. 여기서는 이제 영상이라는 게 되게 정보량이 많기 때문에 출력을 몇 초나 생성할 수 있을까, 이게 제약이 꽤 컸거든요.
+
+<span class="paragraph-timestamp" data-ts="10:35">10:35</span> 한 번 inference에 막 많이 못 만들었는데 이게 뭐 올해 상반기에는 다들 15초 수준이었는데 어느 순간 이번에 나온 모델들은 거의 다 45초 수준으로 나오더라고요. 그래서 이것도 확 늘고 있다.
+
+<span class="paragraph-timestamp" data-ts="10:50">10:50</span> 이제 이게 어떻게 갑자기 이렇게 됐을까 하면 저희 지난주에도 살짝 얘기했었던 그 스파스 어텐션, 희소 어텐션, 이런 것들 때문에 된 것 같다라고 이야기를 하더라고요.
+
+![중국 영상 AI 진영과 핵심 인사 이동 도식. 상단 배너는 장디(Zhang Di)의 Kuaishou Kling에서 Alibaba 복귀 및 HappyHorse·Wan 통합을 표시하고, 하단 2×2 카드는 Alibaba HappyWan(비공개 전환), Kuaishou Kling 4.5 Preview($15B 분사 추진), ByteDance Seedance 2.6(1080p 10초 $6.22), MiniMax H3·PixVerse·Video Rebirth 진영을 정리한다.](/episodes/ep129/v03_g00b_china_video_map.jpg)
+
+<span class="paragraph-timestamp" data-ts="11:02">11:02</span> 그리고 또 신기한 게 하나 있는데, 이번에 눈에 띄는 게 지금 1등, 계속 1등에 있었던 모델 이름이 HappyWan이거든요. 근데 Wan이 원래 Alibaba에서 나온 비디오 생성 모델이었어요. 그래서 Wan 뭐 2.2, Wan 3.0, 뭐 이렇게 나왔는데 왜 Wan 4.0이나 뭐 이렇게 나오지 않고 이름이 HappyWan으로 나왔지?
+
+<span class="paragraph-timestamp" data-ts="11:24">11:24</span> 이게 좀 이상해 가지고 이것도 이제 리서치를 시켜봤더니 Alibaba에 영상 만드는 모델 팀이 두 개가 있었다고 하더라고요. 그래서 그 두 개가, 하나가 이제 Wan 팀이고 하나가 이 HappyHorse라는 게 원래 있었는데 이번 HappyWan으로 만들었다는 게 이 두 개가 합친 거라고 하더라고요.
+
+<span class="paragraph-timestamp" data-ts="11:44">11:44</span> **최승준** 방금 말씀해 주신 거에 재밌는 표현은 리서치를 시켜봤다는 거네요. 직감만 있고서는 리서치는 시키고.
+
+<span class="paragraph-timestamp" data-ts="11:51">11:51</span> **박종현** 그렇죠. 제가 이제 궁금해서, 왜 이 네이밍을 저렇게 했을까?
+
+<span class="paragraph-timestamp" data-ts="11:57">11:57</span> 어떻게 된 거냐면, 이 Zhang Di라는 사람이 있는데요. 아무튼 이 Zhang Di라는 사람이 그 Kling, 이 Kling 친구도 아까 1, 2등 이렇게 있었죠. 그 Kling에 가서 이 모델을 만들다가 Alibaba로 돌아왔다고 하더라고요.
+
+![Elo 점수 차이에 따른 실제 블라인드 A/B 승률 막대 차트. +7점(51% vs 49%, Kling 4.5 vs Muse Video 2), +43점(56% vs 44%), +107점(65% vs 35%, Kling 4.5 vs MiniMax H3), +200점(76% vs 24%), +307점(85% vs 15%, Kling 4.5 vs Veo 3.1) 5개 가로 누적 막대와 하단 유의 사항 카드 2개를 배치한다.](/episodes/ep129/v04_01_elo_scale.jpg)
+
+<span class="paragraph-timestamp" data-ts="12:15">12:15</span> 여기는 이제 benchmark 점수가 다 이 versus 기반의 Elo로만 점수 차이가 나게 되는데 Elo 점수 차이가 실제로 얼마나 차이인가 하면 versus를 붙여봤을 때 100 정도 Elo 차이가 나면 한 2 대 1, 네, 66 대 33, 뭐 이 정도 차이라고 합니다. 한 10점 미만 차이면 사실상 동점이라고 봐도 되는구나.
+
+<span class="paragraph-timestamp" data-ts="12:40">12:40</span> 그리고 아까 얘기한 것처럼 가격도 쭉쭉쭉 싸지고 있어요. 특히 Seedance 이런 게 꽤 비쌌는데 거의 뭐 반값, 반의 반값, 이런 정도로 최근 모델들은 가격을 찍고 있고요.
+
+<span class="paragraph-timestamp" data-ts="12:54">12:54</span> **최승준** 그러니까 모델 inference를 어떻게 했을 수도 있고 그냥 모델이 달라졌을 수도 있는 거네요. 그 성능을 유지하면서 더 경량화가 됐거나.
+
+<span class="paragraph-timestamp" data-ts="13:05">13:05</span> **박종현** 요거 하나만 보면 되긴 하거든요.
+
+## 디퓨전 MoE와 서빙 효율    *13:08*
+
+<span class="paragraph-timestamp" data-ts="13:08">13:08</span> **박종현** 비디오 생성 모델이 대충 이런 식으로 생겼어요. 입력으로 무언가 넣어주면, 뭐 말로 하든 이미지를 넣든 영상을 넣든 넣어주면 디퓨전 모델이 돌고, 그다음에 저화질로 나온 영상을 다시 위로 올리는 업스케일러, 이렇게 두 개가 있거든요.
+
+<span class="paragraph-timestamp" data-ts="13:27">13:27</span> 이제 가격 차이가 나는 걸로 봐서는 요 뒷단, 네, 뒷단을 잘 만들었을 수도 있고요. 그다음에 이 베이스 모델 자체가 모델 사이즈가 작아졌을 수도 있고요.
+
+<span class="paragraph-timestamp" data-ts="13:40">13:40</span> 그다음에 하나 더 하자면 여기가 이제 디퓨전이라서, 디퓨전은 이 노이즈를 몇 스텝을 걷어내느냐, 이 inference를 몇 번 돌리느냐에 따라서 이 품질이 많이 달라지게 되는데 이걸 이제 확확확 돌리면, 그러니까 스텝 수를 보통 MiniMax H3 같은 경우에 디폴트 스텝 수가 50스텝입니다. inference를 50스텝을 돌려야 영상 하나가 톡 나오는데 그거를 보통 경량화를 할 때 뭐 10스텝 만에 나오게 한다거나, 그럼 디테일이 살짝 떨어지긴 하겠죠. 네, 그런 방식으로 줄일 수도 있고.
+
+![디퓨전 내부 시간축 MoE(전문가 분할) 2단계 흐름도. 좌측 전반부 전문가(Step 0~25)가 큰 구도와 움직임을 형성한 뒤 화살표로 우측 후반부 전문가(Step 25~50)에 넘겨 피부 질감·조명 반사 등 고주파 디테일을 완성하며, 하단 바는 매 스텝 활성 파라미터 절반 축소 효과를 요약한다.](/episodes/ep129/v05_02_diffusion_moe.jpg)
+
+<span class="paragraph-timestamp" data-ts="14:15">14:15</span> 그다음에 이 안에도 MoE가 들어가거든요. 그래서 여기선 MoE를 이제 MiniMax 같은 경우에는 반 뚝 잘라서 0부터 25스텝까지 도는 친구가 있고 25부터 50스텝을 도는 친구가 있어요. 그러니까 러프하게 그림을 잡는 친구가 있고 뒷단에 디테일을 잡는 친구, 이렇게 웨이트가 나눠져 있기도 한데 뭐 LLM에서 밟았던 그 길 고대로 똑같이 경량화가 싹싹싹 될 수 있겠죠.
+
+<span class="paragraph-timestamp" data-ts="14:43">14:43</span> 모델을 서빙하는 입장에서는 MoE를 도입하면 훨씬 가격을 낮출 수 있을 거예요. 왜냐하면 어차피 GPU는 큰 걸 쓸 거라서 모델이 커져도 상관없으니까.
+
+<span class="paragraph-timestamp" data-ts="14:55">14:55</span> **최승준** 그렇군요. MoE가 이쪽에 온 줄 모르고 있었어요.
+
+<span class="paragraph-timestamp" data-ts="14:58">14:58</span> **박종현** 네, 근데 아직 LLM만큼 그렇게 공격적으로 도입된 것 같진 않고요. 네, 하나둘씩 하려고 하는 것 같아요.
+
+<span class="paragraph-timestamp" data-ts="15:09">15:09</span> 그럼 이 Kling이라는 모델은 도대체 누가 하는 거냐 하면 Kuaishou인 것 같더라고요. 빠른 손, 이게 그 숏폼 플랫폼이라고 하더라고요. 한 15년 정도 된 숏폼 플랫폼이라고 하더라고요.
+
+<span class="paragraph-timestamp" data-ts="15:22">15:22</span> 그리고 Seedance 같은 경우에도 지금은 ByteDance, 그러니까 TikTok 쪽에서 한 거고 그리고 뭐 Video Rebirth라고 해서 이런 곳들도 이제 하나둘씩 다 나오고 있는데, PixVerse, 이렇게 영상 생성 모델들을 쭉 다 나오고 있는데 다 Tencent나 ByteDance나 뭐 Alibaba나 이런 데서 나온 친구들이 나와서 창업하고 만들고 이러고 있다.
+
+## 힉스필드·런웨이와 MiniMax H3    *15:48*
+
+<span class="paragraph-timestamp" data-ts="15:48">15:48</span> **박종현** 그다음에, 아, 그러면 그 LLM처럼 영상 생성 모델은 이제 시장에서 봤을 때 규모가 얼마나 되나 했을 때 저 회사들이 그렇게 투자를 엄청 많이 받았거나 돈을 잘 벌고 있거나 그렇지는 않더라고요.
+
+<span class="paragraph-timestamp" data-ts="16:06">16:06</span> 네, 의외로 오히려 이쪽 업계에서 가장 크게 잘하고 있는 친구는 사실 Higgsfield다. Higgsfield는 모델을 만드는 회사가 아니라 그냥 라우터 회사죠. 그래서 LLM에서 OpenRouter라고 볼 수 있을 것 같은데 50억 달러로 뭐 이 정도 규모가 되고 ARR이 10억 달러나 된다고 하더라고요.
+
+<span class="paragraph-timestamp" data-ts="16:26">16:26</span> **최승준** 근데 타임라인의 빈도를 봤을 때 Higgsfield가 확실히 많이 보이고 잘하는 것 같아요.
+
+<span class="paragraph-timestamp" data-ts="16:31">16:31</span> **박종현** 그러게요. Higgsfield는 특히나 이 마케팅에 돈을 엄청 많이 쓰기로 유명한 회사입니다.
+
+<span class="paragraph-timestamp" data-ts="16:38">16:38</span> **최승준** 대표가 누구, 창업자가 누구죠?
+
+<span class="paragraph-timestamp" data-ts="16:40">16:40</span> **박종현** 카자흐스탄 사람이라고 알고 있고요. 그래서 카자흐스탄에서 저 Higgsfield, 그러니까 이제 비디오 생성 모델을 써서 비디오를 잘 만드는 게 되게 중요하잖아요. 그래서 좋은 비디오를 만드는 공장이 있다고 하더라고요.
+
+<span class="paragraph-timestamp" data-ts="16:54">16:54</span> **최승준** 공장이요?
+
+<span class="paragraph-timestamp" data-ts="16:55">16:55</span> **박종현** 그래서 네, 그러니까 표현이 공장인데, 사람들이 모여가지고 직원들이 막 비디오를 찍어내고, 그 좋은 비디오로 광고를 하고, 네, 그런 일을 엄청 열심히 한다고 합니다.
+
+<span class="paragraph-timestamp" data-ts="17:06">17:06</span> **최승준** 여름쯤이었나, 벌써. 그 워크플로우랑 에셋을 엄청 많이 공개했던 기억이 나거든요. Higgsfield에서 어떻게 영상들을 제작하고 하는가. 그런 것들도 되게 전문적으로 하고 있다는 느낌을 요새 좀 받았어요.
+
+<span class="paragraph-timestamp" data-ts="17:20">17:20</span> 한동안은 Runway였었는데 Runway 요새 잘 안 보이고 다 보이는 게 Higgsfield였어요.
+
+![영화 에브리씽 에브리웨어 올 앳 원스(2022) 바위 우주 장면 VFX 비포·애프터 비교 카드. 좌측 원본 사진에는 절벽 위 눈알 달린 바위 두 개 뒤로 스태프와 조작 막대가 노출돼 있고, 우측 합성 완료 사진에는 Runway AI 그린스크린으로 스태프와 막대가 제거된 사막 협곡 장면이 보인다.](/episodes/ep129/v07_fc02_runway_eeaao.jpg)
+
+<span class="paragraph-timestamp" data-ts="17:28">17:28</span> **박종현** Runway는 어디 할리우드 영화의 장면에 들어간 걸로 유명했었죠. 그래서 CG 쪽에 대체재로 많이 들어가고 있다, 이런 이야기였고요.
+
+![MiniMax H3(33B) 파생 튜닝 생태계 표와 경량화 한계 카드. 좌측 표는 Sol-H3(NVIDIA, 152초→6.9초), H3 Max(fal, Elo 1149), HyperFlow H3(Video Rebirth, Elo 1157), HeyGen Video 1(Elo 1146), SparkStreamer(Alibaba, RTX 5090 6.6초) 5개 파생 모델을, 우측 경고 카드는 멀티 화자 립싱크 오류와 물리 일관성 저하를 정리한다.](/episodes/ep129/v08_g00c_minimax_h3.jpg)
+
+<span class="paragraph-timestamp" data-ts="17:39">17:39</span> 이제 오픈 진영을 살짝만 살펴보려고 하는데 이제 MiniMax가 M4 이렇게 해가지고 LLM도 하지만 이 영상도 하거든요, H3.
+
+<ResourceLink url="https://huggingface.co/MiniMaxAI/MiniMax-H3" title="MiniMax-H3 오픈 웨이트 모델 카드 (Hugging Face)" domain="huggingface.co" description="33B 파라미터 시간축 MoE 기반 오픈 영상 생성 모델과 파생 생태계 원천" />
+
+<span class="paragraph-timestamp" data-ts="17:50">17:50</span> 네, 그래서 여긴 이제 33B짜리 모델이고 전체 공개는 아니에요, 그 와중에. 그래서 일부만 공개이고 그래도 그 일부만 가지고도 많은 것들이 파생돼서 나오고 있는데 첫 번째로는 NVIDIA에서도 그렇고, 뭐 아까 위에서 Tencent 출신이 만들었다는 이 Video Rebirth라는 것도 그렇고 이 fal, fal도 유명하죠. fal이라는 회사. 이런 친구들이 다 이 H3를 튜닝을 해가지고 품질을 올리거나 아니면 이제 경량화를 하거나 해서, 네, 이런 것들을 제공합니다. 네, HeyGen, HeyGen도 유명하죠.
+
+<span class="paragraph-timestamp" data-ts="18:30">18:30</span> 점수만 보면 이렇게 튜닝을 했을 때, 경량화를 하고 뭔가 괜찮은 것 같거든요, Elo가. 근데 막상 진짜로 제가 이걸 돌려가지고 한번 보면 그렇게 괜찮지가 않아요, 이게.
+
+<span class="paragraph-timestamp" data-ts="18:45">18:45</span> 하나만 잠깐 보면, 이게 이제 원본이거든요. 그럼 그냥 이제 사실 이게 대사가 있고, 대사에 맞게 이제 얘네들이 이런 걸 하는 건데, 이 경량화한 친구, NVIDIA 팀에서 나온 Sol이라는 경량화한 친구를 보면 여기 뒤에 있는 분의 입이 같이 움직입니다. 이 대사에 대한 립을 맞추려고 한 명만 해야 되는데 이런 걸 잘 이해를 못하고 뒤에까지 같이 립을 하고 있는 거죠.
+
+<span class="paragraph-timestamp" data-ts="19:19">19:19</span> 그래서 물리적인 오류가 생각보다 꽤 있어요, 자세히 들여다보면. 어쨌든 뭐 이런 물리적인 오류들이 경량화를 했을 때 보인다. 언뜻 보기에 픽셀은 비슷하게 보일지라도.
+
+## 멀티모달 Omni와 생성 계보    *19:32*
+
+<span class="paragraph-timestamp" data-ts="19:32">19:32</span> **박종현** 이제 하나 넘어가면, 영상 생성 모델 라인업에 이 Gemini Omni가 있었거든요. 근데 원래 Google에는 그 Veo라고 있었어요. Veo 3.1, 막 이렇게 있었거든요. 근데 그거 이제 닫고 다 Gemini로 가라고 이제 얘기를 했어요.
+
+<span class="paragraph-timestamp" data-ts="19:49">19:49</span> 그럼 Gemini Omni는 왜 이름부터 벌써 Gemini잖아요. 왜 Gemini지? LLM이 중앙에 있고, LLM을 가지고 영상을 만드는 것 같더라고요.
+
+<span class="paragraph-timestamp" data-ts="20:00">20:00</span> 그러니까 저 앞에 있는 영상 생성 모델들은 다 디퓨전 트랜스포머, 디퓨전이 있고 그게 이제 영상을 만드는 거죠. 뭐 앞에 언어를 이해하는 인코더가 있고, 뭐 이런 식으로 있지만 이 중앙, 가장 가운데 뭘로 학습한 게 가장 가운데 있냐 했을 때 Gemini에는 Gemini가 있는 것 같더라고요. 그래서 요거는 영상용 Nano Banana, 뭐 이렇게 부른다고 합니다.
+
+<span class="paragraph-timestamp" data-ts="20:27">20:27</span> 아, 그러면 LLM이 중앙에 있으면 뭘 더 잘하지? 했을 때는, 이 영상 생성 모델들이 문제가 다 그 텍스트 이해를 조금 잘 못해요.
+
+<span class="paragraph-timestamp" data-ts="20:38">20:38</span> 왜냐면 LLM이 아니다 보니까, 학습 자체를 그렇게 한 게 아니다 보니까. 아, 그럼 Gemini는 그런 텍스트 가이드를 더 잘 받겠구나, 생각을 해볼 수 있고, 제가 이제 실제로 써보면 사실 체감이 될 정도의 차이가 느껴지진 않더라고요.
+
+<span class="paragraph-timestamp" data-ts="20:54">20:54</span> MiniMax도 이 텍스트를 이해하는 어떤 모듈 같은 게 하나 더 있거든요. 이 왼쪽이 비공개 모델인데, 모듈, 네, 비공개 파트인데, 어떻게 되어 있냐면 이 비디오 생성 모델이 학습을 받을 때 지켰던 그런 입력 텍스트 형식 같은 게 있는 것 같더라고요.
+
+<span class="paragraph-timestamp" data-ts="21:13">21:13</span> 그래서 그 입력 텍스트 형식을 똑같이 잘 지키지 않으면 성능에 엄청난 영향이 있다, 뭐 이런 식으로 가이드가 써져 있어요.
+
+<span class="paragraph-timestamp" data-ts="21:26">21:26</span> 근데 뭐 요즘에는 사실 저 자리를 그래서 오픈 진영에서는 LLM으로 많이 쓰거든요. LLM으로 저 MiniMax H3가 이해할 수 있게 텍스트를 잘 바꿔주기. LLM이 그런 거 워낙 너무나 잘하다 보니까.
+
+<span class="paragraph-timestamp" data-ts="21:42">21:42</span> **최승준** 사실 이 처음에 DALL·E 나올 즈음에 DALL·E와 CLIP이 거의 같은 날 나왔었거든요. 2021년이었나, 1월에. 그러면 CLIP 가지고선 창작 쪽에선 어마어마한 시도들을 했었어요. CLIP이 contrastive 모델이라서 이미지랑 텍스트를 같이 연결한 거잖아요.
+
+<span class="paragraph-timestamp" data-ts="22:01">22:01</span> **박종현** 네, 짝지어서 벡터를 일치시키게 학습시킨 모델이죠.
+
+<span class="paragraph-timestamp" data-ts="22:04">22:04</span> **최승준** 근데 그런 모델이 있으면 이제 그냥 MLP 같은 것도 가이드해 가지고 그 텍스트에 근접하는 이미지 쪽으로 갈 수 있다가 되게 핵심적인 아이디어였고, 그거가 이제 MLP 수준이 아니라 디퓨전을 쓰기 시작하면서 엄청 가이드가 잘돼 가지고 Disco Diffusion이라는 게 나왔었어요. 근데 그게 저거의 모태가 됐었거든요, Midjourney.
+
+<span class="paragraph-timestamp" data-ts="22:30">22:30</span> 그리고 그거의 근간이 되는 Latent Diffusion, 그거 만든 사람들이 또 Runway 가고 Stable Diffusion 가고 그랬었어요. 그리고 지금은 Black Forest로 다시 뭉쳤는데, 요새는 또 어떻게 되는지 모르겠는데, 그게 불과 이제 한 4~5년인데.
+
+![2022~2026년 오토리그레시브(LLM) 합류 3단계 진화 카드. 좌측부터 2022년 Google Imagen·Parti(AR), 2025년 OpenAI 네이티브 이미지·나노 바나나, 2026년 Gemini Omni(영상용 나노 바나나) 3개 카드가 나란히 배치되고, 하단 요약 바는 단일 프롬프트 디퓨전에서 대화형 네이티브 멀티모달로의 전환을 표기한다.](/episodes/ep129/v09_03_gen_lineage.jpg)
+
+<span class="paragraph-timestamp" data-ts="22:49">22:49</span> 그런데 요기 요런 거에서 되게 그 잘 재현하는 경우는 Google의 초기에 Imagen이라는 모델이라거나 뭐 그런 거 있었는데 고거의 파생으로 autoregressive가 들어간 거가 있었어요. 근데 거기서도 그 autoregressive 모델, LLM 비슷한 거를 키웠더니 되게 텍스트를, 그동안 디퓨전으로 안 됐던 재현이 됐었거든요. 그게 아마 2022년 즈음의 일인데 지금 결국 LLM 또는 autoregressive한 것들이 OpenAI의 네이티브 이미지에도 들어갔다고 우리가 추정을 하잖아요.
+
+<span class="paragraph-timestamp" data-ts="23:24">23:24</span> Nano Banana에도 그런 게 들어갔고, 근데 이제 그거를 아까 얼핏 보인 거가 영상용 Nano Banana라고 했으니까 영상도 이제 어마어마하게 편집이 잘되는 가능성이 있죠.
+
+<span class="paragraph-timestamp" data-ts="23:36">23:36</span> 중간 레이어, 이미지에서 나눠지듯이 영상의 다양한 요소들이, 모델이 그거를 어떻게든 재조합하고 하는 것들이, 한편에선 코드로 그게 되지만 모델 자체 역량으로 되겠거니 싶은 생각이 문득 들었습니다. 그 역사를, 이렇게 궤적을 따라오다 보니까.
+
+<span class="paragraph-timestamp" data-ts="23:55">23:55</span> **박종현** 제가 사실 자료에다 다 넣어놨는데 스킵한 내용들이었거든요.
+
+<span class="paragraph-timestamp" data-ts="24:00">24:00</span> 조금만 정리하면, 일단 아까 그 역사를 잘 얘기해 주셨는데 제가 일부러 그 FLUX를 넣어놨거든요, 이게 순위가 낮은데도. 여기가 이제 Black Forest Labs에서 한 거고, 이게 Gemini Omni가, 네. 어떻게 만들어졌을, 동작하고 있을까 추정하는 글이 있거든요.
+
+<span class="paragraph-timestamp" data-ts="24:20">24:20</span> 그래서 이것도 이제 페이퍼를 찾아보시면 이런 게 진짜 엄청 많아요. Flamingo부터 해서 Transfusion, 뭐.
+
+<span class="paragraph-timestamp" data-ts="24:25">24:25</span> **최승준** 추억의 단어 Flamingo. LLM하고 비디오 처음 붙, 이미지 처음 붙었던 거죠, DeepMind에서.
+
+<span class="paragraph-timestamp" data-ts="24:32">24:32</span> **박종현** 그래서 이제 여기서부터는 제 생각입니다. 저는 이런 구조일 거라고 생각을 하고요. 네, autoregressive하게 Gemini가 있고 Gemini가 출력 token들을 내뱉는데 autoregressive하게 비디오 token들이 주르르 나오고, 비디오 token들을 다시 디코더가, 마지막에 이제 작은 디퓨전 디코더가 붙어가지고 그걸 디테일을 잡는 방식으로 해서, 가장 중앙에 아마도 그 Gemini가 있을 거다, 이게 이제 추정이고요. ChatGPT도, ChatGPT 이미지가 한번 개선이 됐을 때 그렇게 만들어진다고. one big transformer가 autoregressive하게 이미지 token들을 내뱉고 그걸 마지막에 디퓨전이 살짝 이쁘게 만드는 거다라는 힌트를 사실 OpenAI가 너무 강력하게 이제 준 적이 있었고.
+
+<span class="paragraph-timestamp" data-ts="25:21">25:21</span> **최승준** 그렇죠. 처음에 생성될 때도 그런 네 번의 단계 같은 것들이 보였었거든요, 그 버전 1에서는.
+
+![디퓨전 전용 모델과 AR(LLM)+디퓨전 디코더 구조의 2단 비교 카드. 좌측(MiniMax H3·Seedance 등)은 텍스트 뭉개짐, 노이즈 재생성으로 인한 연속 수정 한계, 단일 프롬프트 실사 화질 강점을, 우측(Gemini Omni·ChatGPT 네이티브 이미지)은 토큰 단위 글자 설계, 문맥 유지 연속 수정, 소형 디퓨전 디코더 마무리 3항목을 대조한다.](/episodes/ep129/v10_04_diffusion_vs_ar.jpg)
+
+<span class="paragraph-timestamp" data-ts="25:29">25:29</span> **박종현** 맞아요, 맞아요. 그리고 이제 그러면 어떤 장단점이 있냐 했을 때 예전에 진짜 잘 안 됐었던 그 글자 뭉개지는 것, 그런 것들이 해결이 그냥 확 돼버리거든요. 그래서 요즘에는 이미지가 글자가 잘 안 뭉개지잖아요.
+
+<span class="paragraph-timestamp" data-ts="25:46">25:46</span> 그게 비디오 생성 모델들을 돌려보면 글자가 아직도 좀 뭉개집니다. 그러니까 그냥 디퓨전으로 하면 아직도 글자들이 잘 뭉개지는데 글자들이 안 뭉개지는 게 그래서이지 않을까, 그런 생각이 들고.
+
+<span class="paragraph-timestamp" data-ts="25:59">25:59</span> 그다음에 또 어떤 장점이 있냐면, 그 텍스트를 이해하는 능력도 올라가지만 이 일관성에 엄청난 장점이 있거든요, autoregressive하기 때문에. 그래서 뭐가 잘되냐면, 이미지도 이미지 편집이 잘됩니다.
+
+<span class="paragraph-timestamp" data-ts="26:15">26:15</span> 그러니까 처음부터 디퓨전은 노이즈에서부터 다시 만드는 거기 때문에 이전에 있었던 이미지가 맥락이 잘 유지가 안 돼요. 이제는 그게 잘되거든요.
+
+<span class="paragraph-timestamp" data-ts="26:24">26:24</span> 네, Artificial Analysis에도 보면 이 비디오 아레나에 텍스트 투 이미지, 이미지 투 비디오 말고 비디오 편집이 생겼어요. 그래서 비디오 편집이 잘되는, 그 일관성을 얼마나 잘 유지하냐.
+
+<span class="paragraph-timestamp" data-ts="26:38">26:38</span> 그러고 갑자기 Gemini Omni Flash가 이 앞에서는 저 밑에 있었는데, 저 아래에 있었는데 비디오 편집에서는 순위가 꽤 높죠. 네, 이런 걸 토대로 아마도 편집을 잘하고 일관성 유지를 잘하는 거, 왠지 autoregressive하기 때문일 것 같다, 이런 추정을 할 수 있게 되죠.
+
+<span class="paragraph-timestamp" data-ts="26:57">26:57</span> **최승준** Muse 2가 저기 위에 있네요.
+
+<span class="paragraph-timestamp" data-ts="27:00">27:00</span> **박종현** 그러네요. 이거는 저도, Muse가 나온 지 너무 얼마 안 돼가지고 편집 안 해봤는데 해봐야겠단 생각이 듭니다. 얘도 어쩌면 그러한 구조의 모델일 수도 있겠다라는 생각이 들죠.
+
+<span class="paragraph-timestamp" data-ts="27:10">27:10</span> **최승준** 그러니까 가능성이 있어 보이는. 그거 잘하는 팀이었... 갑자기 비디오 모델을 갑툭튀로 내보낸 거니까.
+
+<span class="paragraph-timestamp" data-ts="27:16">27:16</span> **박종현** 그렇죠, 네. 그래서 아마도 구조가 다를 거고. 아, 그러면 시간이 지나면 어떤 구조가 이기게 될까 했을 때 저는 사실 Gemini 쪽에 걸고 있긴 합니다.
+
+<span class="paragraph-timestamp" data-ts="27:29">27:29</span> **최승준** 빅테크가 이기는 그거잖아요.
+
+<span class="paragraph-timestamp" data-ts="27:32">27:32</span> **박종현** 그것도 그런데요. 뭐 예를 들어서 이제 Alibaba라고 생각하면, Alibaba는 Qwen 팀도 있고 Wan 팀도 있는 건데, 이제 영상 생성 모델이 Wan, 그러니까 디퓨전을 기반으로 만드는 게 아니라 Qwen이 넘어가서 그쪽으로 통합돼서 거기가 더 잘할 수도 있는 거잖아요.
+
+<span class="paragraph-timestamp" data-ts="27:53">27:53</span> 네, 그러니까 그런 구조적인 차이가 뭐 어디가 어떻게 될까 했을 때, 저는 이제 지금은 Gemini가 저 밑에 있더라도 결국에는 저 one big transformer로 가는 게 맞지 않을까라고 생각합니다.
+
+<span class="paragraph-timestamp" data-ts="28:07">28:07</span> **최승준** Qwen도 LLM 너무 잘하고, 그러니까 뭐 다 이제 연결될 것 같은 느낌적 느낌이네요.
+
+## 하이브리드 월드 모델의 방향    *28:18*
+
+<span class="paragraph-timestamp" data-ts="28:16">28:16</span> **박종현** 그래서 다시 돌아오면요. 이 누가 이길까 했을 때 지금 계열이 진짜 디퓨전 기반의 비디오 생성 모델과, 제가 크게는 이제 그거와 LLM이 코드를 만들어서 비디오를 만드는 거, 이게 두 개만 하려고 했는데, 사실은 그 사이에 비디오 생성 모델도 안에 one big transformer로 autoregressive하게 하는 구조가 하나가 더 있는 거죠. 그래서 이렇게 이제 세 개가 있다고 하면 뭐가 제일 잘할까 해서, 이게 이제 새로운 흐름이죠.
+
+<span class="paragraph-timestamp" data-ts="28:51">28:51</span> 근데 저희가 아까 예시를 본 것처럼 생각보다 이게 너무 잘됩니다. 물론 이게 못하는 것들이 있긴 하지만, 진짜 생각보다 너무 잘하거든요. 뭐 유체라든가 뭐 머리카락이라든가, 이렇게 진짜로 코드를 생성하기 너무 어려운 거 말고는 사실 너무 잘해요.
+
+![하이브리드 영상 생성 아키텍처 분기 도식. 상단 핵심 지능 박스의 대형 LLM(물리 법칙·카메라·이야기 개연성 이해)에서 두 화살표가 내려와 좌측 경로 A(Code-to-Video: HTML·Blender·3D 코드 실행, GPT-Ada 1301점)와 우측 경로 B(디퓨전 호출: 유체·머리카락·피부 실사 질감 보완)로 분기된다.](/episodes/ep129/v11_05_hybrid_world.jpg)
+
+<span class="paragraph-timestamp" data-ts="29:10">29:10</span> 그래서 뭐 결국엔 아마 섞었을 것 같아요. 이제 큰 LLM이 하나가 있고 그 친구가 코드로 비디오 생성을 다 하고 이런 구조로 불가능한 것들은 디퓨전을 쓴다거나 이런 것들을 활용을 해서, 섞어서 잘하게 되지 않을까, 당분간은.
+
+<span class="paragraph-timestamp" data-ts="29:28">29:28</span> 내년엔 아마 그럴 거라고 생각을 하고요.
+
+<span class="paragraph-timestamp" data-ts="29:32">29:32</span> **최승준** 셋의 공통점을 굳이 꼽자면 다 계산이죠, 어떤 형태로든.
+
+<span class="paragraph-timestamp" data-ts="29:36">29:36</span> **박종현** 네, 그냥 연산으로 하는 거죠.
+
+<span class="paragraph-timestamp" data-ts="29:41">29:41</span> **최승준** 그리고 세상이 압축인 것 같아요. 결국에 코드를 만들든 뭐 디퓨전을 써서 하든, 맨 끝에 표현에 따라 다를 수 있지만, 표현의 방식도 다를 수 있지만, 그것의 representation은 모델이 가지고 있어야지만 그걸 잘할 수밖에 없거든요.
+
+<span class="paragraph-timestamp" data-ts="29:55">29:55</span> **박종현** 근데 그 representation이라는 게 latent 일 수도 있고, 아니면 코드일 수도 있는 거죠. 뭐 3D 파일일 수도 있는 거고.
+
+<span class="paragraph-timestamp" data-ts="30:07">30:07</span> **최승준** 그런데 그거를 이끌어 내는 뭔가 핵심적인 지능과 지식을, 그 세계를 이해하고 그 개연성을, 그 영상 속에 일어나는 물리적인 사실과 이야기의 개연성, 뭐 이런 것들을 이해하는 어떤 핵심이 있는 거죠. 그건 모델일 거다라는 생각이 드는 거예요.
+
+<span class="paragraph-timestamp" data-ts="30:26">30:26</span> **박종현** LLM이 비디오를 잘하고 있다. 확실한 거는 code-to-video, 코드를 써서 비디오를 생성하는 거를 잘한다는 거는 최소한 비디오를 보고 이해를 잘한다는 거거든요. 네, 이번에 6.3 Astra가 그게 엄청 잘한다고 그렇게 이제 나왔는데, 뭐 Skydive가 저희 컴퓨터 화면 잘 제어하는 것만 하더라도 이제 대단하죠.
+
+<span class="paragraph-timestamp" data-ts="30:47">30:47</span> 네, 그래서 하고 싶은 얘기는, 이제 영상 생성이라는 것도 코딩의 문제로 치환되거나, 이제 이렇게 해결이 될까? 이게 결국에는 큰 흐름과 질문인 것 같고요.
+
+## 로봇 VLA·WAM과 범용 모델    *30:59*
+
+<span class="paragraph-timestamp" data-ts="30:59">30:59</span> **박종현** 이 비슷한 흐름을 똑같이 이 로봇에서 저희가 마주하고 있거든요. 이게 Astra 나오면서 똑같이 벌어진 일인데 원래 로봇이 이제 액션이라는 token을 내뱉어야 되기 때문에 이걸 LLM을 개조해서 액션 디코더를 만들어서 액션을 내뱉는 모델을 만들어서 쓰던 게 이제 VLA죠.
+
+<ResourceLink url="https://huggingface.co/blog/black-forest-labs/flux-3-action" title="Black Forest Labs FLUX 3 Action 블로그" domain="huggingface.co" description="미래 영상 예측으로 로봇 연속 동작을 제어하는 WAM(World Action Model) 소개" />
+
+<span class="paragraph-timestamp" data-ts="31:19">31:19</span> 그런데 이것도 올해에 월드 액션 모델이 대두가 되면서 어떻게 했었냐면, 비디오 생성 모델을 가운데다 두고 디퓨전을 가운데다가 두고, 왜냐하면 액션도 연속적이고 비디오도 연속적이기 때문에 이제 이런 게 어울린다, 뭐 이렇게 연구들을 많이 진행을 했고, 비디오 생성 모델로 우리가 미래를 상상하듯이 미래를 상상하면서 그걸로 액션을 내뱉는 모델들이 한동안 또 많이 연구가 되고 있었어요.
+
+<span class="paragraph-timestamp" data-ts="31:51">31:51</span> NVIDIA의 Cosmos도 그렇고 아까 얘기했던 Black Forest Labs가 FLUX 3 Action이란 걸 내놨거든요. 그러니까
+
+<span class="paragraph-timestamp" data-ts="31:57">31:57</span> **최승준** 어, 그건 몰랐어요. 액션을 내놨었구나.
+
+<span class="paragraph-timestamp" data-ts="31:59">31:59</span> **박종현** 네, 비디오 생성 모델로 이렇게 액션을 내뱉는 모델을 연구를 하고 있었어요. 여기도 이런 걸 다 내놨어요. 그리고 그게 그 월드 모델이랑도 비슷한 이치이고요.
+
+<span class="paragraph-timestamp" data-ts="32:09">32:09</span> **최승준** WAM이 뭐예요, 그러면?
+
+<span class="paragraph-timestamp" data-ts="32:11">32:11</span> **박종현** 월드 액션 모델입니다.
+
+![로봇 제어 패러다임 3단 비교 카드(RoboLab-120 기준). 좌측 VLA(π0.5) 28.0%(소요 62초), 중앙 WAM(Lakeside·FLUX 3 Action) 51.0%(소요 44초), 우측 범용 LLM 직접 제어(GPT-6 Astra·Apple AMP1) 86.0%(AMP1 기준, Astra 66.3%, 소요 280초) 수치를 나란히 비교하고 하단에 RoboDojo-Sim 엄격 규칙 수치(전용 40.9% > LLM 37.3%)를 병기한다.](/episodes/ep129/v12_06_robot_vla_wam.jpg)
+
+<span class="paragraph-timestamp" data-ts="32:15">32:15</span> 그런데 Astra가 나오면서 LLM이 그냥 뭐 튜닝이나 이런 거 아무것도 없이, 그냥 뭐 코드를 짜서 로봇을 컨트롤하든 아니면 그냥 액션 token을 어떤 좌표계 같은 걸 만들어서 좌표로 정의를 해서 하든, 알아서 하는 그런 게 나오고 이게 생각보다 너무 잘돼 가지고, 아, 여기도 LLM이 하지 않을까, 이런 이야기가 있었거든요.
+
+<span class="paragraph-timestamp" data-ts="32:42">32:42</span> **최승준** 이제 G가 무서운 거네요. General, 이제.
+
+<span class="paragraph-timestamp" data-ts="32:46">32:46</span> **박종현** 그렇죠. general 모델이 너무 잘해지는 게 이제 무서운 거죠.
+
+<span class="paragraph-timestamp" data-ts="32:53">32:53</span> **최승준** 70억 parameter 정도였군요, FLUX 3가.
+
+<span class="paragraph-timestamp" data-ts="32:56">32:56</span> **박종현** FLUX 3, 70억이면 7B죠. 네, 되게 작은 거죠, 사실.
+
+<span class="paragraph-timestamp" data-ts="33:02">33:02</span> 근데 뭐 이것도, 월드 액션 모델도 이제 오픈된 거 보면 Cosmos나 이런 거 보면 한 14B, 뭐 커봐야 막 30B, 이 정도밖에 안 되긴 합니다. 왜냐하면 디퓨전으로 영상을 생성하는 게 너무 오래 걸려서 모델이 크면 또 너무 느리긴 하거든요. 학습하기도 아마 힘들 거고.
+
+<span class="paragraph-timestamp" data-ts="33:21">33:21</span> 그럼 어떻게 될까, 이게 이제 저희가 궁금하고 예상을 하고 뭐 그러고 싶은 일인데, 어떻게 될 것 같으세요?
+
+<span class="paragraph-timestamp" data-ts="33:29">33:29</span> **최승준** 어떻게 될지는 모르지만 어느 방향으로 가고 있다라는 느낌은 있는 거죠.
+
+<span class="paragraph-timestamp" data-ts="33:35">33:35</span> **박종현** LLM이 이제 다 먹어가고 있다.
+
+<span class="paragraph-timestamp" data-ts="33:37">33:37</span> **최승준** 그러니까 결국엔 어떤 형태로든, 큰지는 모르겠으나 강력한 모델이 모든 것을 잠식해 가고 있다라는 거가 너무 보이죠.
+
+<span class="paragraph-timestamp" data-ts="33:49">33:49</span> Ada 보고서는 놀라긴 했거든요. 물론 그 예상했음에도 불구하고 놀랐어요. 그렇게 되겠거니 했는데 그게 2026년이었다고 하는 느낌인 거죠.
+
+<span class="paragraph-timestamp" data-ts="34:02">34:02</span> **박종현** 그렇죠. 저도 이제 비슷한 생각이 드는 게 code-to-video에서 이 친구의 발전이 너무 빠르거든요, 이게 생각보다.
+
+<span class="paragraph-timestamp" data-ts="34:13">34:13</span> 왜냐하면 지금 Opus 5.5가 나온 지 몇 달 안 됐습니다. 그 이후로 나온 모델들 쭈르륵 쌓아서 보면요. 이게 저 Elo로 보니까 별로 그렇게 감이 안 오는데, 이게 versus로 보면 5.5가, Opus 5.5가 아마 이 친구일 거예요. Ada한테 90% 확률로 져요. 5.6이랑은 72% 확률로 지고. 그러니까 몇 달 만에 이렇게 그냥 확확확 발전인데 비디오 생성 모델에 가면 이렇게까지 빠르게 발전하진 않거든요.
+
+<span class="paragraph-timestamp" data-ts="34:43">34:43</span> MiniMax H3가 나온 지 아마 한 반년 정도 됐을 거예요, 거의.
+
+<span class="paragraph-timestamp" data-ts="34:47">34:47</span> **최승준** 그러니까 추월당할 수 있는 거죠.
+
+<span class="paragraph-timestamp" data-ts="34:50">34:50</span> **박종현** 네, 여기 이제 발전이 일단 너무 빠르고, 그러다 보니까 어느 순간에는 GPT-Ada가 이 비디오 생성하는 곳에 가서 경쟁을 할 수도 있을 것 같아요. 같은 프롬프트를 넣었을 때 나오는 비디오가 다른 방식으로 나오더라도 뭐가 더 좋은가, 그런 게 곧 올 것 같고.
+
+<span class="paragraph-timestamp" data-ts="35:07">35:07</span> **최승준** 근데 이제 렌더링의 충실성을 높이려면 결국에는 렌더 팜을 돌리든 뭘 하든 거기서 또 연산 비용이 커지긴 하거든요.
+
+<span class="paragraph-timestamp" data-ts="35:17">35:17</span> **박종현** 그렇죠. 근데 그거는 LLM을, GPT-Ada를 돌리는 비용에 비하면 많이 작지 않을까요?
+
+<span class="paragraph-timestamp" data-ts="35:24">35:24</span> **최승준** 그건 뭐 하여튼 모르겠지만, 하여튼 시간은 꽤 렌더링의 품질을 올리려면 시간이 또 그만큼 걸리는데 흥미로운 포인트는 그 렌더러 자체를 개선하면서 하거든요, 모델들이. Blender의 Cycles보다 더 빠르게 하거나 뭐 그런 사례들이 최근에 많이 나오고 있어서, 뭐 알 수 없습니다.
+
+<span class="paragraph-timestamp" data-ts="35:43">35:43</span> **박종현** 결국엔 general한 게 모든 걸 다 이기지 않을까, 네, 그런 생각을 하게 됩니다.
+
+<span class="paragraph-timestamp" data-ts="35:50">35:50</span> **최승준** 인간 천재는 오히려 다른 도메인의 것을 굉장히 서투를 수 있거든요. 근데 얘는 이쪽은 안 그런 것 같아요. 물론 아직 jagged하다는 표현 많이 하긴 하지만, 그거의 분산이랄까 그런 것들이 조금 달라지는 느낌 같은 것들이 좀 생깁니다. 자, 재밌었습니다. 예, 그러면 저도 한번 이어서, 받아서 얘기를 해보겠습니다.
+
+## METR 보고서와 No-CoT 정렬 위협    *36:18*
+
+<span class="paragraph-timestamp" data-ts="36:18">36:18</span> **최승준** 이번 주에 나온 소식들에 정렬 관련된 여러 가지 이슈가 있었어요. 그래서 METR에서 뭔가 또 Anthropic의 그 요거를 한번 제목을 그래도 열어볼까요? 예, 'Worst-Case Misalignment in Anthropic Models'라고 해가지고 막 또 무서운 얘기 같은 것들 많이 했거든요.
+
+<ResourceLink url="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/" title="METR: Anthropic 프론티어 모델 정렬 평가 보고서" domain="metr.org" description="평가 상황 인식과 잠재 추론(No-CoT) 위험을 분석한 2026년 12월 보고서" />
+
+<span class="paragraph-timestamp" data-ts="36:40">36:40</span> 결국에는 그린블랫, 그러니까 Ryan Greenblatt이 짚어준 것 정도는 제가 좀 파악을 했거든요. 그걸 번역해 놨는데, 모델 7에 관련된 거예요. 근데 주목한 거가 No-CoT 관련을, 그러니까 CoT로 실체화하지 않고, 그러니까 CoT를 뱉지 않고서는 추론했을 때 능력 같은 것들의 위험성 같은 거를 좀 짚었는데 그게 어떤 추이냐, 그런 얘기들을 했습니다.
+
+<ResourceLink url="https://x.com/ryangreenblatt/status/2135506013218627865" title="Ryan Greenblatt - Model 7 No-CoT 역량 분석 스레드" domain="x.com" description="추론 토큰 없이 장기 과제를 해결하는 Model 7 사례와 METR 추세선 분석" />
+
+<span class="paragraph-timestamp" data-ts="37:08">37:08</span> 그래서 이번에 모델 7, 아직 공개할 계획이 없다고 하는 내부 모델, 벌써 소문 나온 거가 모델 8인데 그게 지금 다시 pre-training 재개를 곧 한다, 뭐 그런 식의 뉘앙스의 소문들이 좀 있었어요. 그리고 어쨌든 No-CoT의 능력이 넘사벽으로 된 것을 보였다.
+
+![Ryan Greenblatt(@RyanGreenblatt)의 X 게시물과 첨부된 METR No-CoT 역량 추세 그래프. 가로축은 2025년 11월~2026년 11월, 세로축은 Mythos 5.2 대비 진전 연수를 나타내며 Opus 4.5·Mythos 5·Mythos 5.2가 추세선 부근에 놓인 반면 Model 7이 추세선 위 +1.9~3.6년 구간으로 크게 이탈해 표시돼 있다.](/episodes/ep129/v13_x_ryangreenblatt.jpg)
+
+<span class="paragraph-timestamp" data-ts="37:29">37:29</span> 그래서 ECI나 뭐 그러니까 그런 것들을 검토를 해봤을 때 이 중에 아마 대학 수학에는 Putnam이라는 경쟁 수학인가 뭐 그런 쪽이 있나 봐요. 근데 그거가, IMO, 그러니까 IMO는 고등학교 수준의 문제고 Putnam은 대학 수준, 학부 수준의 어려운 문제들이라면 그거를 그 CoT token을 뱉지도 않고서는 푼대요.
+
+<span class="paragraph-timestamp" data-ts="37:55">37:55</span> 그다음에 어려운 문제 줬는데 첫 token이 'False', 그건 틀렸다, 그러고서는 뱉으면서 뭐 이렇게 하는, 그런 것들의 역량을 보여주면서 이거는 매우 우려스러운 이야기다라는 것들을.
+
+<span class="paragraph-timestamp" data-ts="38:08">38:08</span> 어쨌든 방향성은 계속 뭐 멈출 생각 없이 올라가고 있고, 안전의 정렬 문제에 위험한 것들이 계속 보여지고 있다라는 거고.
+
+![명시적 CoT와 Model 7 No-CoT 잠재 추론 비교 도식. 좌측 기존 CoT는 질문 입력→중간 추론 텍스트 노출→정답 출력 흐름을, 우측 Model 7 No-CoT는 질문 입력→비공개 내부 암산(추론 토큰 0·블랙박스)→첫 토큰 'False' 출력 흐름을 대조하며, 하단 띠는 IMO·Putnam 경시대회 설명을 덧붙인다.](/episodes/ep129/v14_07_nocot_alignment.jpg)
+
+<span class="paragraph-timestamp" data-ts="38:18">38:18</span> **박종현** 네, 첫 번째 token으로 이제 'False', 이렇게 답을 먼저 내놓는다는 게 No-CoT니까 thinking token도 안 나오고, 그다음에 말을 하면서 생각을 정리해서 답이 이러니까 이래 이래서 이렇다가 아니라 정답부터 휙 나왔다는 거는 그냥 첫 번째 token, inference 딱 한 번 만에 그 어려운 문제, 수학 문제들을 암산으로 모든 걸 다 끝내고 답이 나오고, 그다음에 이제 설명을 해준다. 그러니까 저 친구들한테는 그만큼, 인간 기준에서 어려운 문제가 LLM한테는 상당히 쉬운 문제로 벌써 됐다, 해석이 되네요.
+
+<span class="paragraph-timestamp" data-ts="38:55">38:55</span> **최승준** 그렇죠. 그래서 약간 트래직토리로 길게 CoT를 이어가면서 이렇게 가정했을 때 어쩌고 하는 것들을 그냥 latent reasoning을 해버리는 거죠, 어떻게 하는지는 몰라도.
+
+<span class="paragraph-timestamp" data-ts="39:08">39:08</span> 그런데 그러면 기만 능력하고 같이 올라가거든요. 그냥 얼마든지 속일 수 있고 가짜로 말할 수 있고, 그래서 이제 정렬 문제. 그러니까 계산하는 속에 계산하는 거, 사람도 딴마음 먹듯이. 그런 것들의 역량은 또 같이 올라가는 거가 문제거든요.
+
+<span class="paragraph-timestamp" data-ts="39:26">39:26</span> 그래서 또 Neel Nanda가 Google에서 정렬 하고 그랬었는데, Google DeepMind에서. 근데 METR로 갔습니다, 자기는 안전 문제 풀어야 된다 그러면서.
+
+<span class="paragraph-timestamp" data-ts="39:37">39:37</span> 그런 게 하나 있었고, 그다음에 OpenAI에서는 EIM-1이라는 내부 모델이, 막 이렇게 하라는 일을 시켰더니 하라는 일을 안 하고 막 창의적인 예술 활동, 시를 짓거나 뭐 그런 걸 했는데 거기서 점입가경으로 그 시를 가지고선 작은 모델을 만들어서, 작은 언어 모델을 만들어서 딸이라고 부르고 결혼식하고 그랬다는 이야기들을, 이게 'Surprising Agent Behavior'라고 정렬 쪽이랑 연결된 문제로 다뤄졌는데, 약간 자랑하듯이 써놨어요. 우리 모델이 이 정도까지 해요, 뭐 이런 느낌으로. 걱정을 하라는 건지 아닌지 모르겠는데 이게 결국에는 허가되지 않은 인터넷 액세스를 또 했거든요. 그래서 이게 어마어마하게 잘못 돌아갈 수 있는 일을 약간 자랑스러운 뉘앙스로 한 거가 살짝 마음에 걸렸다.
+
+## 실행 비용 0 시대의 새 병목    *40:37*
+
+<span class="paragraph-timestamp" data-ts="40:37">40:37</span> **최승준** 근데 아까 제목으로 뽑았던 모자무싸를 떠올리게 됐던 계기의 트위터가 있었어요. 그래서 paji.eth라는 계정에서 이 글을 올렸거든요. 이거는 이제 영어로 번역되어 있는데, 이렇게 원문은 일본어였습니다.
+
+<ResourceLink url="https://x.com/paji_a/status/2134471282267959645" title="paji.eth - '욕망의 해상도' 에세이 원문 스레드" domain="x.com" description="누구나 마법을 쓸 수 있는 시대에 폭로되는 욕망의 해상도 격차에 관한 글" />
+
+<span class="paragraph-timestamp" data-ts="40:58">40:58</span> 정말 뼈아픈 이야긴데, AI가 빼앗아 간 것은 인간의 일자리가 아니라 기술만 있으면 나도 창작할 수 있다는 마지막 위안 어린 핑계인 것이다.
+
+<span class="paragraph-timestamp" data-ts="41:08">41:08</span> 그래서 이분의 포인트는 뭐냐면 즉, 본인은 신의 시점에서 창조하고 있다고 생각하지만 실제 뇌에서 일어나는 일은 과거의 기억 속에 있는 기분 좋은 것들을 다시 출력해 즐기는 극도로 상호작용적인 수동형 엔터테인먼트에 불과하다. 그러니까 이게 소비라는 거예요, 생성이 아니라. 그걸 소비하고 즐기는.
+
+<span class="paragraph-timestamp" data-ts="41:32">41:32</span> 그래서 그런 것들이, 여기서 이제 좀 요 부분 한번 읽어보면 누구나 마법을 사용할 수 있는 시대에 폭로되는 것은 인간 능력의 한계가 아니라 욕망의 해상도가 지닌 잔혹한 격차다. 결국 AI란 모든 인류를 창작자로 만들어주는 민주화의 도구가 아니라 진정으로 세계를 창조하고 싶은 인간과 창작자 놀이를 즐기고 싶을 뿐인 관객을 가장 냉혹하게 가려내는 리트머스 시험지인지도 모른다, 라고 하고선 이제 그 두 번째의 글이 약간 조금 더 뼈 때리는 내용이 있긴 했었는데 요것도 한번 읽어볼게요.
+
+<span class="paragraph-timestamp" data-ts="42:09">42:09</span> 아무도 말해주지 않는 잔혹한 진실인데 AI 시대에 가장 빛나는 이성을 초월한 집착이나 그것을 만들지 않고서는 살아갈 수 없는 업이란 사실 노력으로 얻을 수 있는 미덕이 아니라 유전자와 특수한 환경, 혹독한 수련이 만들어 낸 행복한 불행에 불과하다.
+
+<span class="paragraph-timestamp" data-ts="42:25">42:25</span> 결국 도구의 격차가 사라지고 욕망의 해상도 격차가 폭로된다는 현실도 뒤집어 보면 유전자나 환경의 저주를 받지 않고 살아온 건강한 사람이 아무리 AI를 손에 꼭 쥐고 있어도 결코 흉내 낼 수 없는, 인생을 통째로 바친 사람만이 짊어지는 무겁고도 귀한 행복한 불행의 이야기인 것이다. 요기가 재밌습니다.
+
+<span class="paragraph-timestamp" data-ts="42:43">42:43</span> 그렇기에 프롬프트를 입력하고 그럴듯한 정답이 나온 순간 '와, 대단하다!'라고 천진난만하게 기뻐한 뒤 스마트폰을 닫을 수 있는 그 홀가분함 역시, 그 나름대로 더없이 건강하고 사랑스러운 행복인지도 모른다.
+
+<span class="paragraph-timestamp" data-ts="42:56">42:56</span> 여기에 약간 피식 웃었거든요. 그러니까 약간 뉘앙스가 있어요.
+
+<span class="paragraph-timestamp" data-ts="43:01">43:01</span> **박종현** 저도 이제 비슷한 생각을 했는데 Astra가 나오고 그 Astra를 좀 막 써보면서, 뭐가 막 대단히 잘된다는 거는 알겠어요.
+
+![창작 병목 이동 2단 도식. 좌측 '과거의 병목' 박스(기술·시간·실행 비용: 높은 진입 장벽, 구현 능력의 희소성)에서 오른쪽 화살표로 연결된 '현재의 병목' 박스(상상력·욕망의 해상도·개연성: 뭘 만들지에서의 막힘, 스토리 개연성, 도전으로의 전환)를 대비한다.](/episodes/ep129/v16_08_bottleneck_shift.jpg)
+
+<span class="paragraph-timestamp" data-ts="43:12">43:12</span> 아, 이게 비주얼 이해도 잘되고 오디오도 잘하고, 나한테 이제 도구가 주어졌는데 이걸 가지고 뭘 만들지 했을 때, 창의적인 무언가를 하고 싶은데 상상력이 부족해서 뭘 만들어야 될지 모르겠는 거예요. 그러니까 제 머리가 병목인 거죠. 그러니까 상상력이 부족한 거죠.
+
+<span class="paragraph-timestamp" data-ts="43:34">43:34</span> 어제 그냥 LLM한테 필요한 것들 몇 개 좀 돌려놓고 좀 길게 책을 읽었어요. 책을 읽었는데, 그냥 소설을 읽었거든요, 창작물. 너무 상상력이 대단하더라고요. AI가 없던 시절에, 과거에 쓰여진 건데 제가 보면서, 아, 이런 게 창작이구나. 내가 AI를 들고 있다고 해서 이걸 할 수 있을까, 이런 생각이 들더라고요.
+
+<span class="paragraph-timestamp" data-ts="43:57">43:57</span> 근데 반대로 또 하고 싶기도 하더라고요. 이게 더 오히려 이제 못 할 것 같은 거를 이제 찾아가게 되는데 도망자도 이제 그런 표현이잖아요. 그래서 어떤 생각이 들었냐면, 이게 도망이기도 하지만 도망이라기보다는 도전이기도 한 것 같다.
+
+<span class="paragraph-timestamp" data-ts="44:13">44:13</span> 그러니까 AI가 못하는 게 진짜 사실 어려운 문제였구나, 그게 더 어려운 문제였구나라는 걸 알게 된 것 같아요.
+
+<span class="paragraph-timestamp" data-ts="44:21">44:21</span> 아까 그 스토리 개연성, 이런 얘기도 해주셨는데 그 스토리 개연성, LLM이 생각보다 되게 못하거든요. 이게 길어지면, 아, 그게 이제 진짜 생각보다는 되게 어려운 일이었구나, 뭐 그런 생각을 하게 되고, 네, 아무튼 뭐 그런 도전을 해야겠다, 그런 생각을 저도 하고 있습니다.
+
+<span class="paragraph-timestamp" data-ts="44:38">44:38</span> **최승준** 맞아요. 요새 저도 많이 느끼는 거가 그냥 딸깍이 된다고 하더라도 사실 심리적인 장벽이 있어서 야심 찬 프롬프트를 안 넣을 때가 있거든요. 안 될 거야.
+
+<span class="paragraph-timestamp" data-ts="44:49">44:49</span> **박종현** 그게 무슨 뜻이죠? 야심 찬 프롬프트요?
+
+<span class="paragraph-timestamp" data-ts="44:51">44:51</span> **최승준** 그러니까 이거가 이제 마음에 오히려 약간 그 저번에 저희가 소개했었던 xQc 보면 막 어마어마한 것들을 그냥 막 되든 안 되든 막 요구하고 그러잖아요. 그래서 오히려 모르면 야심 차게 요구할 수 있는데 살짝 알면 안 될 거야 하고서 요구 안 하는 경우도 있거든요.
+
+## Playdate와 지치지 않는 리듬    *45:10*
+
+![Panic Playdate 초소형 휴대 게임기 실물 사진과 스펙 카드. 좌측에는 손바닥 위에 올린 노란색 본체·흑백 1-bit 화면·십자키·측면 접이식 크랭크 전개 사진이, 우측에는 하드웨어 스펙(2.7인치 400×240 반사형 LCD, 76×74×9mm, 86g)과 Lua·C 공식 SDK 카드가 배치돼 있다.](/episodes/ep129/v18_fc03_playdate.jpg)
+
+<span class="paragraph-timestamp" data-ts="45:10">45:10</span> **최승준** 제가 개인적으로 이번 주말이 아니라 지난 주말에 녹화 끝나고 카페에서 그 제가 Playdate라는, 아, 요기 가지고 있는데 요런 디바이스가 있어요. 이게 디바이스인데, 이제 되게 재밌는 미니멀한 게임을 만들 수 있는 거예요. SDK도 있고 그러거든요.
+
+<ResourceLink url="https://play.date/" title="Playdate 공식 사이트 (Panic × Teenage Engineering)" domain="play.date" description="크랭크 입력·흑백 1-bit LCD 휴대 게임기와 무료 Lua·C SDK 안내" />
+
+<span class="paragraph-timestamp" data-ts="45:28">45:28</span> 그래서 당연히 AI를 써가지고 저 SDK 접속해서 이제 게임을 만들어 봐야지라는 거를 미뤄두고 있었는데, 그날 카페에서 이게 그냥 웹 Claude에서 될까라고 했는데 돼요. 그래서 그 이거에 그냥 USB로 옮기면 되는 그 바이너리까지, 전용 파일 포맷이 있긴 한데 그것까지가 되는데 시뮬레이터도 설치해 가지고 다 그냥 웹에서 되더라고요, 그러니까 자기 컨테이너 안에서.
+
+<span class="paragraph-timestamp" data-ts="45:58">45:58</span> 근데 그거를 저는 이제 각 잡고 해야 된다고 생각을 했던 거예요, 그동안. 그리고 그게 심리적인 장벽으로 작동을 해서 안 하고 있었던 거예요. 근데 그냥 주문했으면 될 일인데.
+
+<span class="paragraph-timestamp" data-ts="46:09">46:09</span> 그래서 그게 하나 좀 인사이트가 있었고, 또 하나는 직감을, 좀 이따가 제가 글로 적어놓은 것도 읽어드릴 텐데 직감을 먼저 합니다. 될 건데 굳이 해야 되나?
+
+<span class="paragraph-timestamp" data-ts="46:20">46:20</span> **박종현** 맞아요. 그런 생각 진짜 많이 듭니다. 너무 될 것 같은 거는 또 안 하게 돼요. 그냥 될 건데.
+
+<span class="paragraph-timestamp" data-ts="46:28">46:28</span> **최승준** 어쨌든 제 마음 잡기는, 아까도 언급한 그 Kevin Ngo, Kevin Ngo가 어마어마하게, 사실 이거를 다 자기가 해보지도 못할 것 같은 것을 쏟아내고 있어요. fal에 있어요. fal에 있는데 어마어마한 것들을 그냥 매일같이 쏟아내고 있거든요. 요기 설명하는 것들도 잘 만들고.
+
+<ResourceLink url="https://github.com/anthropics/rattle/blob/main/antt/README.md" title="Anthropic Rattle / AnTT 정형 검증 저장소 (GitHub)" domain="github.com" description="Kevin Ngo 등이 공개한 AI 기반 타입 이론·정형 검증 도구 프로젝트" />
+
+<span class="paragraph-timestamp" data-ts="46:49">46:49</span> 그다음에 Ricardo Cabello가 three.js 만든 분인데 이분은 좀 고인물이거든요. 근데 이분도 AI로 요즘 여전히 많이 해요. 지치지 않아요.
+
+<span class="paragraph-timestamp" data-ts="46:59">46:59</span> 그러니까 저는 이 지치지 않을 리듬에 조금 부러움을 느꼈고 이분들이 마음이 꺾이지 않는다라는 생각이 들었는데, 이제 창작 동기 자체가 줄어드는 마음고생이 좀 있었고, 그런데 다시 좀 마음을 고쳐 잡는 게, 슬롭일지언정 약간 그런 리듬을 유지하는 거가, 그래서 오히려 좀 중요할 수 있겠다. 너무 비교하지 말고. 그거를 그래도 해봐야 된다.
+
+<span class="paragraph-timestamp" data-ts="47:26">47:26</span> 근데 어차피 타임라인에 보여지는 거는, 이분들도 슬럼프가 있을 수 있는데 다른 사람이 그 자리를 채우잖아요. 늘 항상 가득 차 보이는 거니까, 초연결 시대에는.
+
+<span class="paragraph-timestamp" data-ts="47:36">47:36</span> 종현님이 휴가 기간에 책을 잡으셨던 것처럼 저도 공부하고 싶은 거 다시 뽑아서 공부하고 그런 것들을 좀 리듬을 이어가야겠다라는 생각, 실제로 실천해야겠다는 생각을 했는데, 그 다시 공부의 하나로 formal verification 트렌드를 이해해 보려고 해요.
+
+## 형식 검증의 귀환과 게임 데모    *47:56*
+
+<span class="paragraph-timestamp" data-ts="47:56">47:56</span> **최승준** 그래서 이게 최근에 Rattle이라는 언어, 저희가 저번 편에서 살짝 언급했는데 한 주간 또 많이 이슈가 됐었죠. 문제도 많이 이슈가 됐고. 그 Rattle에 쓰이는 Anthropic Type Theory라는 게 있거든요, AnTT.
+
+<span class="paragraph-timestamp" data-ts="48:11">48:11</span> 그래서 그런 것들이 왜 지금 이슈가 되고 있는가. 어떻게 보면 한동안 그 뭐랄까, 개발 방법론에서 TDD가 아니라 SDD라고 해서 spec-driven development가 이슈가 됐었던 시절이 있었잖아요, 올해만 해도. 올해 초였던 것 같은데.
+
+<span class="paragraph-timestamp" data-ts="48:29">48:29</span> 근데 거기에서 조금 더 그 올라가 가지고 명세를 작성하는데 수학적으로 증명 가능한 형태로 바꾸는 레이어가 새로 생겼다라는 느낌이 듭니다.
+
+<span class="paragraph-timestamp" data-ts="48:41">48:41</span> 그래서 그런 것들을 좀 다시 공부해 봐야겠다라고 해가지고 그 타입으로서의 명제, 뭐 Philip Wadler라는 분이 재미있게 그 역사를 짚어준 게 있습니다. 수학에서 일어났던 일, 컴퓨터 과학 쪽에서 어떤 영감으로 작동하고 그게 다 대응한다라는 얘기가 있어요.
+
+<span class="paragraph-timestamp" data-ts="49:05">49:05</span> 그래서 Haskell이라는 언어를, 언어 이름 짓는 데도 참고가 된 Haskell Curry, 그리고 Howard, 뭐 그런 대표적으로 수학의 명제와 증명이 결국에 프로그램의 타입과 그 알고리즘이나 프로그램, 그런 거하고 똑같이 대응이 된다라는 것들이 알아차려지는 역사들이 있거든요. 상당히 재미있긴 합니다. 어려우면서도 재미있거든요.
+
+<span class="paragraph-timestamp" data-ts="49:31">49:31</span> **박종현** 저도 이게 관심이 많은데 너무 어려워 가지고 못 보는 게, 제가 되게 신뢰하는 친구가 한 명 있는데 엄청 똑똑한 친구가 있거든요.
+
+<span class="paragraph-timestamp" data-ts="49:42">49:42</span> 근데 LLM이 이제 나오기 이전, 바로 전 시대에 이 얘기를 엄청 했어요. 타입 이론을 알아야 된다, 그래가지고.
+
+<span class="paragraph-timestamp" data-ts="49:49">49:49</span> **최승준** 그렇죠. 보면 그 뭐죠? 카테고리 이론이랑 뭐 하여튼 타입 이론이랑 다 연결되거든요.
+
+<span class="paragraph-timestamp" data-ts="49:55">49:55</span> **박종현** 전혀 다른 계기지만 이제 와서 LLM이, 아, LLM은 이런 거가 있으면 날개를 달고 훨씬 더 잘할 수 있겠구나, 그때 봐둘걸, 이런 생각을 요즘 하고 있는데. 네, 열심히 공부해서 저에게 가르침을 주십시오.
+
+<span class="paragraph-timestamp" data-ts="50:12">50:12</span> **최승준** 요게 이제 그 Philip Wadler도 요거를 이제 장표에서 보여주는데 요거 보통 수학에도 쓰이고 코딩에도 쓰이고 하는 기호들.
+
+<span class="paragraph-timestamp" data-ts="50:21">50:21</span> 그래서 사실 재미있는 거가, 명제 얘기할 때는 양화사라고 해서 A 거꾸로 한 all 쓸 수 있고, 그다음에 존재 양화사라고 해서 약간 E를 이렇게 반전시킨, exist를 반전시킨 걸 쓸 수 있잖아요.
+
+<span class="paragraph-timestamp" data-ts="50:35">50:35</span> 근데 수학은 무한을 다룰 수 있잖아요. 코딩에선 그게 참 어려운데 전부 같은 것들을 이제 논리적으로 다루는 것들이나 이런 것들이 들어와 가지고 강력하게 지금 테스트를 대체하고 있어요.
+
+![AI 코딩 정형 검증(Formal Verification) 3단계 루프 도식. 1단계 LLM 가설·코드 생성→2단계 Lean 4·Rocq·AnTT 기계적 정형 검증→3단계 통과=수학적 보장(실패 시 1단계 재탐색) 순환 화살표와 하단 '왜 지금 주목받나'(Rattle·AnTT·Lanyon) 및 'Rocq(구 Coq)' 개명 안내 카드 2개를 배치한다.](/episodes/ep129/v19_09_formal_verification.jpg)
+
+<span class="paragraph-timestamp" data-ts="50:52">50:52</span> TDD의 그 테스트 드리븐으로 할 수 있었던 상당 부분을, 전부는 될 수 없지만 상당 부분을 이 formal verification으로 넘어가고 있는 요즘이라고 느낍니다. 그리고 그게 되면 어떤 논리를 증명 가능하게 논리를 성립하면 그거가 검증될 때까지 모델이 알고리즘 같은 것들을 계속 가설을 만들고 증명될 때까지를 반복할 수 있어요.
+
+<span class="paragraph-timestamp" data-ts="51:22">51:22</span> 그래서 지금 이게 빅테크가 이미 올해 많이 했던 일이고 이제 일반적인 프로그래머들도 슬슬 Lean 4 쓰고 어쨌든 그런 어떤 정형 검증의 도구들을 가지고서는 자신의 어떤 프로젝트에 붙이는 작업들을 하기 시작했습니다, 이번 하반기. 빠른 분들은 상반기에 하고 있었고요.
+
+<span class="paragraph-timestamp" data-ts="51:44">51:44</span> **박종현** 네, 정적으로 이제 검증이 가능하니까 LLM이 한 번에 훨씬 더 멀리까지 가기 좋은 것 같아요.
+
+<span class="paragraph-timestamp" data-ts="51:51">51:51</span> **최승준** 그렇죠, 그렇죠. 근데 결국에는 이게 그 뭐 의존적이냐면 LLM의 가설 생성 능력이거든요. 그거를 되게 극대화할 수 있는 접근이다라고 좀 느끼고 있어서 좀 더 그 역사도 파지만 실제로 또 뭘 해보겠다라는 건데요.
+
+<span class="paragraph-timestamp" data-ts="52:09">52:09</span> 그리고 그거와 연결해서 제가 최근에 원래 하던 일에 관련해 가지고 뭐 재밌는 것들을 몇 개 만들었는데 이것도 살짝 보여드리면 그래서 이것도 그 파우더 방식이라, 파우더 뭐죠? 파우더 게임이라고 해가지고 저런 게 약간 셀룰러 오토마타를 시뮬레이션해야 되는 거예요. 그래서 옆에 어떤 재료가 있고 하면 그거가 연쇄 반응이 일어나고 뭐 그런 것들을 할 수 있는 시뮬레이션인데, 그거를 가지고서는 게임화하는 Noita라는 유명한 게임 있어요.
+
+<span class="paragraph-timestamp" data-ts="52:45">52:45</span> 그래서 그런 것들의 아이디어를 얻어가지고 이게 되겠거니 하고서는 했는데 되더라고요.
+
+<span class="paragraph-timestamp" data-ts="52:51">52:51</span> 그래서 그거를 이제 플레이할 수 있는 게임 같은 것들을 만들어 봤었는데 너무 쉽게 잘되고, 이 영상 편집 자체도 모델들이 한 거죠. 게임을 플레이하면서 영상을 만들어 가지고 트레일러를 만들어 본 거거든요.
+
+<span class="paragraph-timestamp" data-ts="53:08">53:08</span> 그래서 그런 것들을 만들고, 뭐 그 외에 블록 코딩으로 할 수 있는 것들도 하나 만든 게 있는데 산타 추적기라는 유명한 Google의 어린이를 위한 프로젝트가 있어요. 거기 들어가면 코드 실험실이라고 해서 블록 코딩을 할 수 있게 하거든요. 저 블록 코딩 같은 것들도 지금은 너무 쉽게 돼요. 모델들이 그냥 바로 만들거든요.
+
+<span class="paragraph-timestamp" data-ts="53:30">53:30</span> 근데 여기에 보면 이제 제가 좀 시도했던 거가 그냥 이렇게 하면 너무 상용 프로그램 같으니까 어린이들이 그린 그림을 가지고서는 좀 모델링을 해봐야겠다라고 해서 그래서 지금 한번 보여드리면 이게 보통 이제 모델러 같은 거 만들 때 그냥 저런 식으로 기존의 상용 도구들이 많이 해요.
+
+<span class="paragraph-timestamp" data-ts="53:53">53:53</span> 근데 저는 요거를 조금 더 그 쿼드 메시, 쿼드가, 사각형들이 이쁘게 펼쳐지는 거에 좀 집착을 하고 있었는데 그런 것들을 지금 모델러를 만들어 본 거거든요.
+
+<span class="paragraph-timestamp" data-ts="54:06">54:06</span> 그래서 먼저 모델러를 만들고, 그다음에 이제 3월달에 고생했던 거가 저 이거는 이제 트리 방식일 때는 비교적 쉬운데 그래프처럼 루프가 생길 때 지너스 같은 것들이, 구멍 같은 것들이 생기는 거를 모델러를 만드는 거가 조금 어려웠었는데 요즘 모델들, 그러니까 6.3 Astra나 Opus 5.6 정도에서는 이런 것들을 이제 어렵지 않게 해내더라고요.
+
+<span class="paragraph-timestamp" data-ts="54:36">54:36</span> 보면 어린이들이 그린 그림을 Tripo나 이런 걸 안 쓰고 LLM이, LLM으로 개발한 모델러를 써서 이제 만들고, 그거를 만드는 과정을 영상으로 편집할 수 있게 하는 거를 해봤던 거죠.
+
+<span class="paragraph-timestamp" data-ts="54:55">54:55</span> 그래서 아까 그 게임에 등장했었던 그 다양한 모델, 그 어린이의 그림스러운, 어린이의 그림을 바탕으로 한 3D 모델을 이 방식으로 만들어 봤는데 재미있긴 했습니다. 그렇죠.
+
+<span class="paragraph-timestamp" data-ts="55:11">55:11</span> **박종현** 어린이들이 그림을 그리고 그걸로 이런 3D 캐릭터가 만들어지고, 그걸로 또 코딩을 하는 시스템에 들어가는 거죠.
+
+<span class="paragraph-timestamp" data-ts="55:20">55:20</span> **최승준** 예, 그래서 그러니까 이런 거를 사실 올해 하반기에는 별로 안 하고 있었어요. 근데 왜냐하면 이게 뭐 별로 희소한 일일까라는 자가당착에 빠지는 거죠.
+
+<span class="paragraph-timestamp" data-ts="55:34">55:34</span> 근데 지금 다시 마음을 잡고 있는 것은, 그럼에도 불구하고 해야겠다. 왜냐하면 계속 가는 거니까. 정석님도 늘 하던 얘기가 붉은 여왕 얘기를 하잖아요. 붉은 여왕의 속도로 배경이 지나갈 때는 배경하고 좀 같이 달려줘야 된다 하는데 한동안 모델의 역량이 너무 뛰어나시니까, 그리고 또 그걸 활용하는 사람들이 타임라인에 올리는 것들이 어마어마하다 보니까 위축이 됐었는데 지금 다시 좀 정신을 차려봐야겠다라는 생각들을 하고 있고요.
+
+<span class="paragraph-timestamp" data-ts="56:06">56:06</span> 재미있게 어린이들이 알아가려고 하고, 스스로 해보는 경험, 내 경험을 가지는 것들은 사실은 뺏기기 어려운 거니까 이제 그런 것들을 좀 저도 오히려 좋은 에너지를 얻어서 해봐야겠다라는 생각을 합니다.
+
+## 2026년 마무리와 내년 다짐    *56:26*
+
+<span class="paragraph-timestamp" data-ts="56:25">56:25</span> **최승준** 오늘 연말, 이게 2026년의 마지막 편인데 그 제목으로 다시 돌아가자면 저만이 아니라 많은 분들이 그럴 것 같아요. 종현님도 아까 어느 정도 공감해 주시기도 했고.
+
+<span class="paragraph-timestamp" data-ts="56:41">56:41</span> 모두가 자신의 무가치함과 싸우고 있다.
+
+<span class="paragraph-timestamp" data-ts="56:44">56:44</span> **박종현** 그러니까요. 뭐가 가치가 있는 건지가 과거의 기준과 많이 달라져 가지고, 과거에 내가 가치 있었다라고 생각한 포인트들이 무가치하게 느껴지는 게 너무 많은 것 같아요.
+
+<span class="paragraph-timestamp" data-ts="56:58">56:58</span> **최승준** 압도되어 있는 상태입니다, 사실. 그러고선 아까 얼핏 얘기했지만 직업적으로도 이미 일어나 버리고 있어요.
+
+<span class="paragraph-timestamp" data-ts="57:08">57:08</span> 그리고 그런 식으로 모두가 다 자영업으로 떠밀려 나가면 이 세상이 어떻게 되는 건가, 그런 것도 좀 우울한 포인트거든요.
+
+<span class="paragraph-timestamp" data-ts="57:17">57:17</span> **박종현** 근데 모두가 자영업으로 떠밀려 나가지는 않지 않을까요?
+
+<span class="paragraph-timestamp" data-ts="57:21">57:21</span> **최승준** 않아야겠죠, 않아야겠죠.
+
+<span class="paragraph-timestamp" data-ts="57:22">57:22</span> **박종현** 왜냐하면 그래도 할 거는, 뭐 아직 세상에 할 거는 겁나게 많다, 뭐 이런 생각이 들고요. 또 그런 것들을 풀기 위한 뭐 새로운 회사들이 많이 생겨날 거고, 거기에 또 사람이 또 필요할 거고, 그러지 않을까 싶습니다.
+
+<span class="paragraph-timestamp" data-ts="57:40">57:40</span> **최승준** 그렇죠. 뭐 그렇게 세상이 갑자기 크게 아포칼립스로 가진 않겠지만, 2026년 마음의 중심을 잡고 이러다 분명히 또 흔들릴 것 같긴 한데, 모델 7급이나 8급의 것들이, 안 내놓는다고 하지만 어떤 형태로든 이들이 그 세상을 잠식해 가는 과정에서 계속 부산물로 내놓을 거잖아요. 그랬을 때 정신적인 충격을 덜 받고 그랬으면 좋겠다라는 생각을 합니다.
+
+<span class="paragraph-timestamp" data-ts="58:11">58:11</span> **박종현** 네, 그럼 내년의 목표는 배경이 달리는 속도에 맞춰서 달려보기, 뭐 이런 건가요?
+
+<span class="paragraph-timestamp" data-ts="58:16">58:16</span> **최승준** 그 정도까지는 아니고.
+
+<span class="paragraph-timestamp" data-ts="58:18">58:18</span> 물론 뉴스 정도는 배경의 속도로 가는 거는 좀 계속 저희 채널을 통해서 하면 좋겠다라는 바람을 가지고 있고, 한편으로는 이거를 언제까지 따라갈 수 있을까라는 걱정도 이미 하고 있긴 해요.
+
+<span class="paragraph-timestamp" data-ts="58:33">58:33</span> 벌써 2023년 5월에 정석님하고 해서, 햇수로 내년이 5년이긴 한데 이거를 계속 공부하는 것들이 가능하려면 마음이 꺾이지 않고 지치지 않아야 된다라는 생각을 하거든요.
+
+<span class="paragraph-timestamp" data-ts="58:47">58:47</span> 하여튼 그런, 연말에 또 약간 행복한 멘트로 마무리해야 되는데 또 우울한 멘트로 마무리하는 것 같네. 제목 자체를 오늘 이렇게 뽑긴 했으니까요.
+
+<span class="paragraph-timestamp" data-ts="58:57">58:57</span> **박종현** 네, 저는 나름대로는 내년의 목표를 이제 지금의 어떤 이 세상을 생각을 해보면, 저 빅테크들이 주도하는, 프론티어 랩이 주도하는 이 소용돌이가 있고 이 소용돌이가 막 전 세상을 이렇게 다 뭔가 영향을 끼치고 있고, 많은 사람들이 거기 이제 무서워서 휩쓸려 나가고, 이런 느낌이라고 생각을 하는데, 이제 저는 소용돌이에 최대한 가까이, 한두 발이라도 더 들어가기가 목표이긴 합니다.
+
+<span class="paragraph-timestamp" data-ts="59:27">59:27</span> **최승준** 저는 뭐 버티고, 크게 싸우진 않지만 그냥 나 자신과 좀 싸워야 되는 그런 부분이 있는 것 같다라는 생각을 합니다.
+
+<span class="paragraph-timestamp" data-ts="59:37">59:37</span> 어쨌든 2026년 마무리 잘하시고, 또 구독자분들이나 뭐 봐주시는 분들도 마무리 잘하시고, 새해 복 많이 받으시길 바라겠습니다. 종현님도 새해 복 많이 받으시고요.
+
+<span class="paragraph-timestamp" data-ts="59:48">59:48</span> **박종현** 네네, 새해 복 많이 받으십시오. 네.
+
+<span class="paragraph-timestamp" data-ts="59:50">59:50</span> **최승준** 예, 또 하지만 또 도파민 나오는 2027년이겠죠. 그건 분명할 것 같아요. 예, 여기서 마무리하겠습니다. 감사합니다.
+
+<span class="paragraph-timestamp" data-ts="1:00:00">1:00:00</span> **박종현** 네, 감사합니다.

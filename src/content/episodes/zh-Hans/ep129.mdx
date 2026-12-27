@@ -1,0 +1,643 @@
+---
+episodeNumber: 129
+title: "GPT-Ada与永不倦怠的创作节奏"
+description: "录制于2026年12月26日的今年最后一期节目，由崔胜准与朴钟贤两人对谈。节目聊到GPT-Ada与OpenAI的Voyager计划、绘制像素的扩散模型与用代码制作视频的LLM、Sora退场与中国视频AI竞争，以及正在进入机器人领域的通用模型；随后讨论No-CoT能力与对齐问题、人人都能创作的时代所暴露的“欲望分辨率”，以及如何通过Playdate和重新学习形式化验证，找回永不倦怠的创作节奏。"
+publishedAt: 2026-12-27
+duration: "1:00:02"
+youtubeId: "HrVQ5GRuDdA"
+thumbnail: "https://i.ytimg.com/vi/HrVQ5GRuDdA/maxresdefault.jpg"
+notionUrl: "https://erucipe.notion.site/441d5c9e7e5980e9bce6f64e7d50f63d"
+articles:
+  - ai-video-models-2026
+hosts:
+  - 崔胜准
+  - 朴钟贤
+chapters:
+  - time: "0:27"
+    title: "开场：与自己的无价值感抗争"
+  - time: "1:23"
+    title: "GPT-Ada 与 Voyager 计划"
+  - time: "3:44"
+    title: "Code-to-Video 3D 演示"
+  - time: "5:09"
+    title: "视频 AI 的两条路：像素 vs 代码"
+  - time: "9:16"
+    title: "Sora 退场与中国视频 AI 竞争"
+  - time: "13:08"
+    title: "扩散模型 MoE 与推理服务效率"
+  - time: "15:48"
+    title: "Higgsfield、Runway 与 MiniMax H3"
+  - time: "19:32"
+    title: "多模态 Omni 与生成模型谱系"
+  - time: "28:18"
+    title: "混合世界模型的方向"
+  - time: "30:59"
+    title: "机器人 VLA、WAM 与通用模型"
+  - time: "36:18"
+    title: "METR 报告与 No-CoT 对齐威胁"
+  - time: "40:37"
+    title: "执行成本归零时代的新瓶颈"
+  - time: "45:10"
+    title: "Playdate 与不知疲倦的节奏"
+  - time: "47:56"
+    title: "形式化验证的回归与游戏演示"
+  - time: "56:26"
+    title: "2026 年收官与来年目标"
+lang: "zh-Hans"
+alternateSlug: null
+series: "main"
+---
+
+## 开场：与自己的无价值感抗争    *00:27*
+
+<span class="paragraph-timestamp" data-ts="00:27">00:27</span> **崔胜准** 今天是录制日，12月26日，星期六。今年又多录了一期呢。今天正石不在，所以决定由我和钟贤两个人来主持。
+
+<span class="paragraph-timestamp" data-ts="00:40">00:40</span> 再加上一周之内又出了不少重磅新闻，所以这期做完，今年大概就收尾了。怎么样，钟贤，圣诞节过得好吗？
+
+<span class="paragraph-timestamp" data-ts="00:51">00:51</span> **朴钟贤** 嗯，我就待在家里，看看书、懒洋洋地躺着，就这么过了。胜准，你过得好吗？
+
+<span class="paragraph-timestamp" data-ts="00:58">00:58</span> **崔胜准** 嗯，我也正好放假了。就处理一些积压的事，过得挺开心的。不过心里并不轻松。
+
+<span class="paragraph-timestamp" data-ts="01:10">01:10</span> 有部剧叫《所有人都在与自己的无价值感作斗争》，最近我自己总是会想起那个标题。所以今天后半段会聊一些这方面的话题。
+
+
+## GPT-Ada 与 Voyager 计划    *01:23*
+
+<span class="paragraph-timestamp" data-ts="01:23">01:23</span> **崔胜准** 这周又出了不少重磅内容。那个叫 Ada 的模型，不是引起了很大话题吗？
+
+<span class="paragraph-timestamp" data-ts="01:33">01:33</span> **朴钟贤** 是啊，甚至还不开放，所以我也先申请了。就是挺想试试看的。
+
+<span class="paragraph-timestamp" data-ts="01:42">01:42</span> **崔胜准** 嗯，所以这个最终应该说是叫 Voyager 项目的新档位出现了。看来并不会让所有人都用上。对吧？战略本身。
+
+<ResourceLink url="https://openai.com/index/voyager/" title="OpenAI Voyager 计划官方公告" domain="openai.com" description="GPT-Ada 与面向机器人及工程领域的新企业级计划介绍" />
+
+<span class="paragraph-timestamp" data-ts="01:52">01:52</span> **朴钟贤** 嗯嗯，好像是那样。不过我也不太清楚。是不是想通过 B2B 把很多问题绑在一起解决，我也会有这种想法。
+
+<span class="paragraph-timestamp" data-ts="02:03">02:03</span> **崔胜准** 这里涉及的还有机器人技术、产品工程、预测、软件工程，这些都有全面涉及，粗略看了一下图表，让我们惊讶的 Astra 是这个颜色吧？不过它在那儿呢。
+
+<span class="paragraph-timestamp" data-ts="02:21">02:21</span> 总之，看 benchmark 的话，都有更上一级的东西出现，
+
+<span class="paragraph-timestamp" data-ts="02:27">02:27</span> 但 Ada 出来几个小时后，马上就轮到 Opus，果然还是像石头剪刀布一样，亮出了准备好的 Opus 5.6 和 Sonnet 5.6。时间线上也流传着不少惊人的东西。
+
+<ResourceLink url="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" title="Claude Opus 5.6 与 Sonnet 5.6 官方发布" domain="anthropic.com" description="强化 3D 与编程能力的 Anthropic 新一代模型发布说明" />
+
+<span class="paragraph-timestamp" data-ts="02:40">02:40</span> 那我们就在这里放一下吧？这是 Alex Albert 提到过的那个。所以 Opus，这个是多少来着？今年初是 4.5，4.5。做那个鹈鹕基准测试的时候是这样的。但用现在的 5.6，简直像电影一样展开了。
+
+<span class="paragraph-timestamp" data-ts="03:06">03:06</span> 说这个提示词本身很简单，其实听 Alex Albert 的说法，就是把所有能用的工具全都用上，好像还补充了一点这种细节。
+
+<span class="paragraph-timestamp" data-ts="03:20">03:20</span> 好像还出了个叫 Muse Video 2 的视频模型，我之前不知道。但费用方面这个只花了 0.8 美元，46 秒的那个却要烧掉多得多的钱，但用 Astra 6.3 能做到这种程度的忠实度、3D 重现性，似乎在展示某种可以实现这一点的方向。
+
+<span class="paragraph-timestamp" data-ts="03:41">03:41</span> 钟贤，你不是说做了点什么吗？
+
+
+## Code-to-Video 3D 演示    *03:44*
+
+<span class="paragraph-timestamp" data-ts="03:44">03:44</span> **朴钟贤** 我也试着做了个类似的，让 Opus 5.6 也试了试，也让 GPT-6.3 Astra 试了试，两个都试了。
+
+<span class="paragraph-timestamp" data-ts="03:52">03:52</span> 我们团队有一个正在连载的故事。有一个像电视剧一样、在 Instagram 上发 Reels 的内容，把那个全都做成 3D，让它重现那个场景，然后说把它做成游戏那样试试，结果大概也就试了两三次。
+
+<span class="paragraph-timestamp" data-ts="04:10">04:10</span> 不过运行花了大约 20 个小时。嗯，花了那么久，出来的就是这种视频。
+
+<span class="paragraph-timestamp" data-ts="04:18">04:18</span> 所以就想，啊，这种东西真的能成啊。我也想做这样的游戏……虽然也还是有些遗憾的地方，目前来说，这个再完善一下应该就可以了，就感觉现在已经是个人也能制作这种东西的时代了。
+
+<span class="paragraph-timestamp" data-ts="04:31">04:31</span> **崔胜准** 气氛本身有点像那种毛骨悚然的游戏。
+
+<span class="paragraph-timestamp" data-ts="04:35">04:35</span> **朴钟贤** 这是战争爆发后的那种末日背景的故事。嗯嗯，是后末日题材。
+
+<span class="paragraph-timestamp" data-ts="04:44">04:44</span> **崔胜准** 刚才那个是可以互动的吗？
+
+<span class="paragraph-timestamp" data-ts="04:47">04:47</span> **朴钟贤** 啊，嗯嗯。这个可以互动。像这样点开，就会这样显示它是什么，其实就是为了做个类似设定集的东西才做的。所以
+
+<span class="paragraph-timestamp" data-ts="04:58">04:58</span> **崔胜准** 这种东西原来是在 Instagram 上连载的啊？
+
+<span class="paragraph-timestamp" data-ts="05:01">05:01</span> **朴钟贤** 嗯，我们在我们创办的公司 SudoCut 上连载。
+
+
+## 视频 AI 的两条路：像素 vs 代码    *05:09*
+
+<span class="paragraph-timestamp" data-ts="05:09">05:09</span> **朴钟贤** 看着这些，LLM 和原本的视频生成模型，我拿这两个比较着查了一下，这是 Artificial Analysis，大家常看的基准测试。
+
+<ResourceLink url="https://aifrontier.kr/ko/articles/ai-video-models-2026" title="AI 视频生成模型发展到了哪一步（2026年12月）" domain="aifrontier.kr" description="朴钟炫撰写的 2026 年像素扩散与代码视频 AI 深度对比文章" />
+
+<span class="paragraph-timestamp" data-ts="05:20">05:20</span> 这里也有视频基准测试。所以看这个视频基准测试的话从上面看有 Kling、Muse、Seedance，还有 PixVerse、Wan，这样排成一长串，都是这个月出的。
+
+<span class="paragraph-timestamp" data-ts="05:35">05:35</span> **崔胜准** 我好像看过好几个用 Kling 4.5 做动画的。
+
+<span class="paragraph-timestamp" data-ts="05:38">05:38</span> **朴钟贤** 嗯，没错。做动画非常厉害。
+
+![2026年视频AI双路线对比图。左侧路线1（Diffusion像素生成）列出Kling 4.5（1269，45秒）至HappyWan（1197）前五名；右侧路线2（Code-to-Video）对比GPT-Ada（1301，胜率85.4%）、Opus 5.6（1179）、GPT-6.3 Astra（1127）与Opus 5.5（897）。](/episodes/ep129/v02_g00_video_two_tracks.jpg)
+
+<span class="paragraph-timestamp" data-ts="05:42">05:42</span> 还有视频生成模型，这个评估起来非常困难。所以大部分都是 Elo，也就是竞技场式的。把两个放上去做 A/B 测试，看大家投给哪个。Artificial Analysis 上也有这样的数字，最有名的网站，Higgsfield，嗯，Higgsfield 网站上的竞技场做得非常好。
+
+<ResourceLink url="https://artificialanalysis.ai/video/leaderboard/text-to-video" title="Artificial Analysis 文生视频排行榜" domain="artificialanalysis.ai" description="Kling 4.5、Muse Video 2、Seedance 2.6 等模型的盲测 Elo 排名" />
+
+<span class="paragraph-timestamp" data-ts="06:08">06:08</span> 还有刚才说到的动画，一进到动画这个板块，就会变成这样。Kling 真的很擅长做动画，显示就是这样，确实有压倒性优势。
+
+<span class="paragraph-timestamp" data-ts="06:24">06:24</span> Kling 几乎有 70~80% 的概率比其他模型强出一大截，人们会无条件选它，做得非常好。
+
+![Higgsfield Code-to-Video 排行榜散点图与排名表。左侧对数坐标图展示每次任务平均积分与得分，GPT-Ada 以 1301 分居首；右侧表格列出第 1 名 GPT-Ada（1301±35，胜率 85.4%）、第 2 名 Opus 5.6（1179）至第 10 名 Gemini 4 Carbon（791）的得分、胜率与投票数。](/articles/ai-video-models-2026/c2v-leaderboard.png)
+
+<span class="paragraph-timestamp" data-ts="06:33">06:33</span> 从这里往下，不是视频生成模型，Higgsfield 上也新增了这个。嗯，这里现在有 code-to-video，LLM 编写代码，再用那段代码把视频重新制作出来，刚才我给大家看的也是这个。在这里也是 GPT-Ada 压倒性地排第一。
+
+<ResourceLink url="https://higgsfield.ai/arena" title="Higgsfield Arena（Code-to-Video 基准）" domain="higgsfield.ai" description="评测大模型通过 HTML/3D 代码生成视频能力的盲测竞技场" />
+
+<span class="paragraph-timestamp" data-ts="06:53">06:53</span> 光是 GPT-6.3 Astra 就已经把这个做得非常好了。而且其实，这个变强的时刻是随着 Opus 5.5 出来，突然就变强了。这前后完全提升到了另一个水平。
+
+<span class="paragraph-timestamp" data-ts="07:07">07:07</span> 但之后到现在出的模型，性能一路飙升，连 GPT-Ada 都这样出来了，我现在也想试试这个了，就是这种情况。
+
+<span class="paragraph-timestamp" data-ts="07:20">07:20</span> **崔胜准** 这个方向会一直朝着好莱坞级、或者 Pixar 级，一直提升到那种水平。因为能做到这一点在人类已经做过的事情里，已经有先例了嘛。因为已经用建模代码做过动画、做过电影了，所以其实要攀登到那一步，看起来是显而易见的。
+
+<span class="paragraph-timestamp" data-ts="07:44">07:44</span> **朴钟贤** 对啊。像完全从无到有做出来的 CG 这种情况，那种水平已经是人类达到过的水平了，所以LLM 现在只要有时间，当然什么都能做吧。
+
+<span class="paragraph-timestamp" data-ts="07:56">07:56</span> **崔胜准** 当然，现在不是渲染，而是导演调度或者能带来某种感动的点虽然还算是另一回事，但方向看起来似乎很明确。
+
+<span class="paragraph-timestamp" data-ts="08:07">08:07</span> **朴钟贤** 这里现在让我想到的一点是，我们到目前为止对数学或编程之类的东西想一想的话RLVR，只有验证做得好的东西才会发展得好，我们之前这样说，但究竟制作视频这件事是不是因为验证做得好才发展得这么好呢，好像并不是这样。
+
+<span class="paragraph-timestamp" data-ts="08:30">08:30</span> **崔胜准** 不过是不是还是存在某种代理指标呢？
+
+<span class="paragraph-timestamp" data-ts="08:32">08:32</span> **朴钟贤** 那点应该没错。进行评估这件事应该没错。我自己在制作这个的时候，LLM当然会让它看生成的视频，重新评估，再跑循环。
+
+<span class="paragraph-timestamp" data-ts="08:47">08:47</span> **崔胜准** 那虽然也是后面要讲的话题，不过我最近从熟人那里听说，有一位初创公司代表听说只留下两位共同代表，把员工都裁掉了。所以说设计啦、策划啦、实际编程啦，这些以前是和员工一起做的，现在代表变成了一个人全都能做的情况，这意味着什么呢。
+
+
+## Sora 退场与中国视频 AI 竞争    *09:16*
+
+<span class="paragraph-timestamp" data-ts="09:15">09:15</span> **朴钟贤** 回过头来，我想再从视频生成模型开始过一遍。用 LLM 制作视频，和用视频生成模型制作视频，现在好像变成了两条路。
+
+<span class="paragraph-timestamp" data-ts="09:28">09:28</span> 我没想到 Meta 会突然一下子推出 Muse Video。剩下的其实全都是中国公司。所以在视频生成模型方面，中国公司一直做得非常好。嗯，现在也一样。
+
+<span class="paragraph-timestamp" data-ts="09:41">09:41</span> **崔胜准** 那个，2024 年初，大概是 2 月，Sora 不是出来了吗。听说有人用代码把那个 Sora 一模一样地复刻了出来，就是那个 Sora demo。
+
+<span class="paragraph-timestamp" data-ts="09:49">09:49</span> **朴钟贤** 啊，Sora demo 吗？啊，那个视频，demo 视频……
+
+<span class="paragraph-timestamp" data-ts="09:53">09:53</span> **崔胜准** 是的，一模一样。所以就是 vice versa。两边都在相互兼容，两边的模型都在变好。
+
+<span class="paragraph-timestamp" data-ts="10:00">10:00</span> **朴钟贤** 那个 Sora 的话题本来也要说的，但 Sora 已经停了。是的，官方说是由于 compute 成本而放弃的，所以就停了，我也不太清楚，就调查了一下，据说 Sora 团队转到了做世界模型的团队，往机器人那边去了。
+
+<span class="paragraph-timestamp" data-ts="10:20">10:20</span> 然后，现在又有什么变化呢这里同样，context window 也在增加。因为在这里，视频的信息量非常大能生成几秒的输出，这个限制相当大。
+
+<span class="paragraph-timestamp" data-ts="10:35">10:35</span> 一次推理生成不了太多，今年上半年大家都还在15秒左右的水平，不知从什么时候起，这次推出的模型几乎都达到45秒水平了。所以这个也在大幅增长。
+
+<span class="paragraph-timestamp" data-ts="10:50">10:50</span> 那这怎么会突然变成这样呢，我们上周也稍微提过的那个sparse attention，稀疏注意力，他们说好像就是这些东西造成的。
+
+![中国视频AI阵营与核心人才流动图。顶部横幅标示张迪从快手可灵回归阿里并整合HappyHorse与Wan推出HappyWan；下方2×2卡片概括阿里HappyWan、快手可灵4.5 Preview（150亿美元分拆）、字节Seedance 2.6及MiniMax H3、PixVerse与Video Rebirth。](/episodes/ep129/v03_g00b_china_video_map.jpg)
+
+<span class="paragraph-timestamp" data-ts="11:02">11:02</span> 而且还有一件神奇的事，这次引人注目的是现在排名第一、一直保持第一的模型名字叫HappyWan。不过Wan原本是Alibaba推出的视频生成模型。所以Wan出过什么2.2、Wan 3.0之类的，为什么不是Wan 4.0之类的，而是以HappyWan这个名字出现呢？
+
+<span class="paragraph-timestamp" data-ts="11:24">11:24</span> 这有点奇怪，所以也让人调研了一下，结果说是Alibaba有两个做视频生成模型的团队。所以那两个，一个是Wan团队，另一个原本是这个叫HappyHorse的，据说这次做成HappyWan，就是这两个合并起来的。
+
+<span class="paragraph-timestamp" data-ts="11:44">11:44</span> **崔胜准** 刚刚您说的内容里有个有趣的表达，就是“让人去调研了一下”。光有直觉，还让人去调研。
+
+<span class="paragraph-timestamp" data-ts="11:51">11:51</span> **朴钟贤** 是啊。我很好奇，为什么会那样命名呢？
+
+<span class="paragraph-timestamp" data-ts="11:57">11:57</span> 是怎么回事呢，有个叫Zhang Di的人。总之，这个叫Zhang Di的人，那个Kling，这个Kling刚才也排在1、2名嘛。他去Kling那里据说他做这个模型，之后回到了Alibaba。
+
+![Elo分差对应盲测A/B胜率的横向堆叠柱状图：+7分（51%对49%）、+43分（56%对44%）、+107分（65%对35%，Kling 4.5对MiniMax H3）、+200分（76%对24%）、+307分（85%对15%，Kling 4.5对Veo 3.1），下方附两条评估注意事项卡片。](/episodes/ep129/v04_01_elo_scale.jpg)
+
+<span class="paragraph-timestamp" data-ts="12:15">12:15</span> 这里的benchmark分数全都只是靠基于versus的Elo来产生分差，Elo分数差实际上有多大呢让两者对战（versus）时，如果Elo相差100左右，就大概是2比1，嗯，66比33，大概是这种差距。差不到10分的话，实际上可以看作平局。
+
+<span class="paragraph-timestamp" data-ts="12:40">12:40</span> 而且就像刚才说的，价格也在不断下降。特别是Seedance这些以前相当贵，现在几乎半价，四分之一价，最近模型的价格都压到这种程度了。
+
+<span class="paragraph-timestamp" data-ts="12:54">12:54</span> **崔胜准** 所以说可能是模型推理的方式不同，也可能只是模型本身变了。或者是在保持性能的同时进一步轻量化了。
+
+<span class="paragraph-timestamp" data-ts="13:05">13:05</span> **朴钟贤** 其实只要看这一个就可以了。
+
+
+## 扩散模型 MoE 与推理服务效率    *13:08*
+
+<span class="paragraph-timestamp" data-ts="13:08">13:08</span> **朴钟贤** 视频生成模型大概长这样。只要往输入里放点什么，不管是文字、图片还是视频，放进去后扩散模型运行，然后把低画质输出的视频再由upscaler往上提升，大概有这两个部分。
+
+<span class="paragraph-timestamp" data-ts="13:27">13:27</span> 从价格差异来看，这个后端，嗯，可能是后端做得很好，然后也可能是基础模型本身的尺寸变小了。
+
+<span class="paragraph-timestamp" data-ts="13:40">13:40</span> 然后还有一点，这里因为是扩散模型，扩散模型要去掉这个噪声需要多少步，根据这个推理运行多少次，质量会有很大差异，如果把它快速跑起来，具体来说就是把步数通常像MiniMax H3，默认步数是50步。要跑50步推理，才能出来一个视频，通常在做轻量化时，会让它10步就出来，那么细节可能会稍微下降。嗯，也可以用这种方式减少。
+
+![视频扩散模型内部时间轴MoE（专家分工）两阶段流程图。左侧前半段专家（Step 0-25）负责宏观构图与运动，经箭头交接给右侧后半段专家（Step 25-50）完成皮肤质感与高频细节，底部栏总结每步激活参数减半的效果。](/episodes/ep129/v05_02_diffusion_moe.jpg)
+
+<span class="paragraph-timestamp" data-ts="14:15">14:15</span> 然后这里面也用了MoE。所以这里的MoE，像MiniMax的话，从中间一刀切开，有跑0到25步的家伙，也有跑25到50步的家伙。也就是说，有粗略勾勒画面的家伙，以及在后端抓细节的家伙，权重就是这样分开的，大概可以完全照搬LLM走过的路，轻量化也会顺利实现吧。
+
+<span class="paragraph-timestamp" data-ts="14:43">14:43</span> 从模型服务的角度来看，引入MoE就能把价格降得更低。因为反正都会用大GPU，所以模型变大也没关系。
+
+<span class="paragraph-timestamp" data-ts="14:55">14:55</span> **崔胜准** 原来如此。我都不知道MoE已经到这边了。
+
+<span class="paragraph-timestamp" data-ts="14:58">14:58</span> **朴钟贤** 是的，不过好像还没有像LLM那样激进地引入。嗯，好像是在一个个地尝试引入。
+
+<span class="paragraph-timestamp" data-ts="15:09">15:09</span> 那么这个叫Kling的模型到底是谁做的呢，好像是Kuaishou。快手，据说就是那个短视频平台。说是大约有15年历史的短视频平台。
+
+<span class="paragraph-timestamp" data-ts="15:22">15:22</span> 然后像Seedance的话，现在是ByteDance，也就是TikTok那边做的，还有叫Video Rebirth的这类公司也现在一个个都冒出来了，PixVerse，这些视频生成模型都在陆续出来，都是Tencent、ByteDance或者Alibaba从这些公司出来的人出来创业，做产品。
+
+
+## Higgsfield、Runway 与 MiniMax H3    *15:48*
+
+<span class="paragraph-timestamp" data-ts="15:48">15:48</span> **朴钟贤** 然后，啊，那么像LLM一样，视频生成模型那么从市场来看，规模有多大呢，那些公司并没有拿到特别多的投资，也没有赚很多钱。
+
+<span class="paragraph-timestamp" data-ts="16:06">16:06</span> 嗯，意外的是，反而在这个行业里做得最好的其实是 Higgsfield。Higgsfield 不是做模型的公司，只是个路由公司。所以可以看作是 LLM 里的 OpenRouter，规模大概有 50 亿美元，据说 ARR 有 10 亿美元。
+
+<span class="paragraph-timestamp" data-ts="16:26">16:26</span> **崔胜准** 不过看时间线上的出现频率，Higgsfield确实经常看到，感觉做得不错。
+
+<span class="paragraph-timestamp" data-ts="16:31">16:31</span> **朴钟贤** 是啊。Higgsfield 尤其在营销上是出了名地舍得花钱的公司。
+
+<span class="paragraph-timestamp" data-ts="16:38">16:38</span> **崔胜准** 代表是谁，创始人是谁？
+
+<span class="paragraph-timestamp" data-ts="16:40">16:40</span> **朴钟贤** 据我所知是哈萨克斯坦人。所以哈萨克斯坦那边，那个 Higgsfield，也就是视频生成模型，用它做出好视频是非常重要的。所以据说他们有一个做优质视频的工厂。
+
+<span class="paragraph-timestamp" data-ts="16:54">16:54</span> **崔胜准** 工厂？
+
+<span class="paragraph-timestamp" data-ts="16:55">16:55</span> **朴钟贤** 嗯，所以说法叫工厂，人们聚在一起员工们大量制作视频，再用这些优质视频来做广告，嗯，据说他们非常努力地做这些事。
+
+<span class="paragraph-timestamp" data-ts="17:06">17:06</span> **崔胜准** 大概是夏天的时候吧，都已经那么久了。我记得他们发布过非常多的工作流和素材。Higgsfield 是如何制作视频的。最近我感觉他们在这些方面做得非常专业。
+
+<span class="paragraph-timestamp" data-ts="17:20">17:20</span> 有一阵子是 Runway，但最近不太看到 Runway 了，能看到的全是 Higgsfield。
+
+![电影《瞬息全宇宙》（2022）石头宇宙场景的VFX前后对比卡片。左图实拍画面可见悬崖上两块带眼珠石头后方的剧组人员与操纵杆，右图合成后通过Runway AI绿幕技术移除了人员与操纵杆。](/episodes/ep129/v07_fc02_runway_eeaao.jpg)
+
+<span class="paragraph-timestamp" data-ts="17:28">17:28</span> **朴钟贤** Runway 呢，曾因被用进某部好莱坞电影的场景而闻名。说是正在 CG 领域被大量用作替代品。
+
+![MiniMax H3（33B）衍生微调生态表与轻量化代价卡片。左表对比Sol-H3（NVIDIA，152秒降至6.9秒）、H3 Max（fal，Elo 1149）、HyperFlow H3（1157）、HeyGen Video 1（1146）与SparkStreamer（阿里）；右栏警示多说话人口型同步错误与物理一致性下降。](/episodes/ep129/v08_g00c_minimax_h3.jpg)
+
+<span class="paragraph-timestamp" data-ts="17:39">17:39</span> 现在稍微看一下开源阵营，MiniMax 出了 M4 这样的，虽然也做 LLM，也做视频，H3。
+
+<ResourceLink url="https://huggingface.co/MiniMaxAI/MiniMax-H3" title="MiniMax-H3 开源权重模型卡（Hugging Face）" domain="huggingface.co" description="采用 33B 时间轴 MoE 架构的开源视频生成模型与衍生生态源头" />
+
+<span class="paragraph-timestamp" data-ts="17:50">17:50</span> 嗯，所以这里是 33B 的模型，不过不是完全公开，只公开了一部分，但仅凭这一部分也衍生出了很多东西，首先 NVIDIA 也是这样，还有刚才上面提到的说是腾讯出身的人做的这个 Video Rebirth 也是，这个 fal，fal 也很有名。就是叫 fal 的公司。这些家伙都在微调这个 H3 来提升质量，或者做轻量化，嗯，提供这些东西。嗯，HeyGen，HeyGen 也很有名。
+
+<span class="paragraph-timestamp" data-ts="18:30">18:30</span> 光看分数的话，这样微调、轻量化之后Elo 好像还不错。但真的实际跑一下一看其实没那么好。
+
+<span class="paragraph-timestamp" data-ts="18:45">18:45</span> 只看一个的话，这是原版。其实这里有台词，然后他们按照台词来做这些，但这个轻量化的版本，看 NVIDIA 团队出的叫 Sol 的轻量化版本，这里后面那个人的嘴也在跟着动。为了对上这句台词的嘴型，本来只需要一个人动，结果没理解好，连后面的人也一起对口型了。
+
+<span class="paragraph-timestamp" data-ts="19:19">19:19</span> 所以仔细看的话，物理上的错误比想象中多。总之，这些物理错误在轻量化后就会显现出来。即使乍看之下像素看起来很相似。
+
+
+## 多模态 Omni 与生成模型谱系    *19:32*
+
+<span class="paragraph-timestamp" data-ts="19:32">19:32</span> **朴钟贤** 接下来看下一个，视频生成模型阵容里有这个 Gemini Omni。但原本 Google 有那个叫 Veo 的。Veo 3.1，反正就是有这些。但后来就说关掉那个，全都转向 Gemini。
+
+<span class="paragraph-timestamp" data-ts="19:49">19:49</span> 那 Gemini Omni 为什么名字一上来就是 Gemini 呢？为什么是 Gemini？好像 LLM 在中间，用 LLM 来生成视频。
+
+<span class="paragraph-timestamp" data-ts="20:00">20:00</span> 也就是说前面那些视频生成模型都是扩散 Transformer，有扩散，然后由它来生成视频。虽然前面有理解语言的编码器之类的，结构是这样的，但正中间，最中间是用什么训练出来的呢，Gemini 里好像中间放的就是 Gemini。所以这个说是叫视频版 Nano Banana。
+
+<span class="paragraph-timestamp" data-ts="20:27">20:27</span> 啊，那如果 LLM 在中间，它更擅长什么呢？这么看的话，这些视频生成模型的问题是都不太擅长理解文本。
+
+<span class="paragraph-timestamp" data-ts="20:38">20:38</span> 因为不是 LLM，训练本身也不是那样做的。啊，那 Gemini 应该更能接受这种文本引导吧，可以这样想，而实际用一下的话其实并没有感觉到能明显体会到的差异。
+
+<span class="paragraph-timestamp" data-ts="20:54">20:54</span> MiniMax 也有一个理解文本的模块之类的。左边这个是未公开模型，模块，嗯，是未公开的部分，它的结构是这个视频生成模型在训练时好像有一种它遵循的输入文本格式。
+
+<span class="paragraph-timestamp" data-ts="21:13">21:13</span> 所以如果不严格遵循那个输入文本格式对性能会有巨大影响，指南里是这样写的。
+
+<span class="paragraph-timestamp" data-ts="21:26">21:26</span> 不过其实最近那个位置在开源阵营里经常用 LLM 来填。用 LLM 把文本转换好，让那个 MiniMax H3 能理解。因为 LLM 太擅长这种事了。
+
+<span class="paragraph-timestamp" data-ts="21:42">21:42</span> **崔胜准** 其实最初 DALL·E 出来的时候，DALL·E 和 CLIP几乎是同一天出来的。2021 年吧，1 月。于是用 CLIP 在创作方面做了很多惊人的尝试。CLIP 是对比学习模型，所以是把图像和文本连接在一起的。
+
+<span class="paragraph-timestamp" data-ts="22:01">22:01</span> **朴钟贤** 嗯，是配对训练、让向量对齐的模型。
+
+<span class="paragraph-timestamp" data-ts="22:04">22:04</span> **崔胜准** 但如果有这样的模型，就能引导 MLP 之类的东西就能朝着接近该文本的图像方向走这是很核心的想法，而且它不只停留在 MLP 水平开始用扩散模型后，引导效果非常好后来出现了 Disco Diffusion 这个东西。那成了 Midjourney 的前身。
+
+<span class="paragraph-timestamp" data-ts="22:30">22:30</span> 还有作为它根基的Latent Diffusion，做出它的人又去了 Runway去了 Stable Diffusion 之类的。现在又在 Black Forest 重新聚在一起了，最近也不知道接下来会怎样，那不过才四五年而已。
+
+![2022至2026年自回归（LLM）融合三阶段卡片。从左至右依次为2022年Google Imagen与Parti（AR）、2025年OpenAI原生图像/Nano Banana、2026年Gemini Omni视频扩展，底部栏概括从单次提示扩散向对话式原生多模态的转变。](/episodes/ep129/v09_03_gen_lineage.jpg)
+
+<span class="paragraph-timestamp" data-ts="22:49">22:49</span> 不过在这里，能很好复现的情况是Google 早期有过叫 Imagen 的模型之类的从它衍生出了加入 autoregressive 的版本。但在那里也训练了类似 LLM 的 autoregressive 模型后结果在文本方面实现了以前扩散模型做不到的复现。那大概是 2022 年左右的事现在，LLM 或 autoregressive 这类东西我们不是推测它们也进入了 OpenAI 的原生图像里吗。
+
+<span class="paragraph-timestamp" data-ts="23:24">23:24</span> Nano Banana 里也用上了这些，但现在那个因为刚才一闪而过的据说是视频用的 Nano Banana视频现在也有可能实现极其出色的编辑。
+
+<span class="paragraph-timestamp" data-ts="23:36">23:36</span> 中间层，就像从图像中分离出来一样视频的各种要素，模型以某种方式重新组合它们，这些操作一方面可以通过代码实现，但我突然想到，或许凭模型自身的能力就能做到。这样沿着轨迹追溯那段历史。
+
+<span class="paragraph-timestamp" data-ts="23:55">23:55</span> **朴钟贤** 其实我都放进资料里了，那些是被跳过的内容。
+
+<span class="paragraph-timestamp" data-ts="24:00">24:00</span> 稍微整理一下的话，首先刚才您把那段历史讲得很好，不过我故意把那个 FLUX 放进去了，尽管它排名很低。这里是 Black Forest Labs 做的，然后这是 Gemini Omni，嗯。有一篇文章推测它是如何制作、如何运作的。
+
+<span class="paragraph-timestamp" data-ts="24:20">24:20</span> 所以这个也是，去查论文的话，这类内容真的非常多。从 Flamingo 开始，到 Transfusion，之类的。
+
+<span class="paragraph-timestamp" data-ts="24:25">24:25</span> **崔胜准** 令人怀念的词 Flamingo。LLM 和视频第一次结合，是在 DeepMind 第一次把图像接上的。
+
+<span class="paragraph-timestamp" data-ts="24:32">24:32</span> **朴钟贤** 所以接下来是我的想法。我觉得大概会是这种结构。是的，有一个 autoregressive 的 Gemini，Gemini 会吐出输出 token，以 autoregressive 方式，视频 token 接连不断地出来，然后解码器再把视频 token，最后再接上一个小型扩散解码器，用它来捕捉细节，而在最中央大概那个 Gemini 会在那里，这是目前的推测。ChatGPT 也是，ChatGPT 图像曾有一次改进时，据说就是那样做出来的。one big transformer 会以 autoregressive 方式输出图像 token，最后扩散模型把它稍微美化一下，这样的提示其实 OpenAI 曾经非常强烈地给出过。
+
+<span class="paragraph-timestamp" data-ts="25:21">25:21</span> **崔胜准** 对。最初生成时也在版本 1 里，能看到类似那四个阶段的东西。
+
+![纯扩散模型（MiniMax H3、Seedance等）与AR（LLM）+扩散解码器架构（Gemini Omni、ChatGPT原生图像）的双栏对比卡片，从文字渲染、连续编辑一致性与最终细节三个维度展开对比。](/episodes/ep129/v10_04_diffusion_vs_ar.jpg)
+
+<span class="paragraph-timestamp" data-ts="25:29">25:29</span> **朴钟贤** 没错，没错。那要说有什么优缺点的话以前真的做不好的那种文字糊成一团的问题，那些问题就一下子彻底解决了。所以最近图像里的文字不太容易糊在一起。
+
+<span class="paragraph-timestamp" data-ts="25:46">25:46</span> 但跑一下视频生成模型，文字还是有点糊。所以单纯用扩散模型的话，文字仍然很容易糊，文字之所以不糊，会不会就是因为这个呢，我是这么想的。
+
+<span class="paragraph-timestamp" data-ts="25:59">25:59</span> 接下来还有什么优点呢，理解文本的能力也提高了，不过在一致性这方面有巨大优势，因为它是 autoregressive 的。所以什么做得好呢，图像编辑也做得很好。
+
+<span class="paragraph-timestamp" data-ts="26:15">26:15</span> 也就是说，扩散一开始就是从噪声重新生成的，所以之前图像的上下文无法很好地保持。现在这一点做得很好。
+
+<span class="paragraph-timestamp" data-ts="26:24">26:24</span> 嗯，看 Artificial Analysis 的话，在它的视频竞技场里除了文本转图像、图像转视频之外，还新增了视频编辑。所以视频编辑做得好不好，就看它能把一致性保持得多好。
+
+<span class="paragraph-timestamp" data-ts="26:38">26:38</span> 然后突然，Gemini Omni Flash 刚才还在那下面，它刚才还在很下面，但在视频编辑里排名相当高。嗯，基于这些，大概它擅长编辑、擅长保持一致性，就会不禁推测，也许是因为它是 autoregressive 的。
+
+<span class="paragraph-timestamp" data-ts="26:57">26:57</span> **崔胜准** Muse 2 在那上面呢。
+
+<span class="paragraph-timestamp" data-ts="27:00">27:00</span> **朴钟贤** 是啊。这个我也是，Muse 才出来没多久，还没试过编辑，但觉得得试试。也会觉得，它说不定也是那种结构的模型。
+
+<span class="paragraph-timestamp" data-ts="27:10">27:10</span> **崔胜准** 所以看起来有这个可能。那是个很擅长这个的团队……因为突然冷不丁地放出了视频模型。
+
+<span class="paragraph-timestamp" data-ts="27:16">27:16</span> **朴钟贤** 对，是的。所以结构大概会不同。啊，那么如果问随着时间推移哪种结构会胜出，我其实还是押注在 Gemini 这边。
+
+<span class="paragraph-timestamp" data-ts="27:29">27:29</span> **崔胜准** 不就是大科技公司会赢的那个嘛。
+
+<span class="paragraph-timestamp" data-ts="27:32">27:32</span> **朴钟贤** 那倒也是。比如拿 Alibaba 来说，Alibaba 有 Qwen 团队，也有 Wan 团队，现在视频生成模型是 Wan，也就是说，不是基于扩散来做的，而是 Qwen转过去、整合到那边，那边可能会做得更好，不是吗。
+
+<span class="paragraph-timestamp" data-ts="27:53">27:53</span> 嗯，所以那种结构性差异，到底哪边会怎么样，说到这个，我觉得就算现在 Gemini 在下面，最终我觉得走向那个 one big transformer 才是对的吧。
+
+<span class="paragraph-timestamp" data-ts="28:07">28:07</span> **崔胜准** Qwen 做 LLM 也做得太好了，所以现在全都感觉上好像都会连接起来。
+
+
+## 混合世界模型的方向    *28:18*
+
+<span class="paragraph-timestamp" data-ts="28:16">28:16</span> **朴钟贤** 那么回到刚才的话题。说到谁会赢，现在的类别有真正基于扩散的视频生成模型，以及我大致上是把它和 LLM 写代码制作视频这件事，本来只想说这两个，但其实在它们之间视频生成模型内部也有用 one big transformer做 autoregressive 的结构，还多出一种。所以现在说有三个的话哪个会做得最好呢，这就是新的潮流。
+
+<span class="paragraph-timestamp" data-ts="28:51">28:51</span> 但就像刚才看的例子那样，这个比想象中做得好太多了。当然它也有做不好的地方，但真的比想象中好太多了。比如流体、头发之类，这种真的用代码除了生成起来太难的东西，其实做得非常好。
+
+![混合视频生成架构分支图。顶部大型LLM（理解物理规律、镜头与叙事逻辑）经两个箭头分别连接左侧路径A（Code-to-Video：HTML、Blender、3D代码执行，GPT-Ada 1301分）与右侧路径B（调用扩散模型补足流体、发丝与写实质感）。](/episodes/ep129/v11_05_hybrid_world.jpg)
+
+<span class="paragraph-timestamp" data-ts="29:10">29:10</span> 所以最终大概会混合吧。现在有一个大的 LLM，那家伙用代码来做视频生成，这种结构做不到的，就用扩散，把这些利用起来、混合着用，暂时应该会做得很好吧。
+
+<span class="paragraph-timestamp" data-ts="29:28">29:28</span> 我觉得明年大概就会这样。
+
+<span class="paragraph-timestamp" data-ts="29:32">29:32</span> **崔胜准** 硬要说三者的共同点，都是计算，不管以什么形式。
+
+<span class="paragraph-timestamp" data-ts="29:36">29:36</span> **朴钟贤** 嗯，就是靠运算做的。
+
+<span class="paragraph-timestamp" data-ts="29:41">29:41</span> **崔胜准** 而且世界好像就是压缩。最终不管是写代码，还是用扩散来做，最终可能因表现形式而有所不同，表达方式也可能不同，但它的 representation模型必须拥有它，才能做好那件事。
+
+<span class="paragraph-timestamp" data-ts="29:55">29:55</span> **朴钟贤** 不过那个 representation 可能是 latent也可能是代码。也可能是 3D 文件。
+
+<span class="paragraph-timestamp" data-ts="30:07">30:07</span> **崔胜准** 但是，能引出那个的某种核心智能和知识，要理解那个世界及其合理性、视频中发生的物理事实，以及故事的合理性，存在某种理解这些的核心。我觉得那应该就是模型。
+
+<span class="paragraph-timestamp" data-ts="30:26">30:26</span> **朴钟贤** LLM 很擅长视频。确定的是 code-to-video，擅长用代码生成视频，这一点至少说明它很擅长观看和理解视频。是的，听说这次 6.3 Astra 那个做得特别好就这样出来了，嗯，Skydive 这个光是能很好地控制我们电脑屏幕这一点，就已经很厉害了。
+
+<span class="paragraph-timestamp" data-ts="30:47">30:47</span> 嗯，所以我想说的是，现在视频生成这个领域也会不会被转化为编程问题，或者就这样得到解决呢？我觉得这归根结底是一个大趋势和大问题。
+
+
+## 机器人 VLA、WAM 与通用模型    *30:59*
+
+<span class="paragraph-timestamp" data-ts="30:59">30:59</span> **朴钟贤** 我们在机器人领域也正同样面对着类似的趋势。这是 Astra 出来之后同样发生的事情，因为原本机器人就必须输出“动作”这个 token，所以要改造 LLM，做一个动作解码器，做出能输出动作的模型来用，这就是 VLA。
+
+<ResourceLink url="https://huggingface.co/blog/black-forest-labs/flux-3-action" title="Black Forest Labs FLUX 3 Action 官方博客" domain="huggingface.co" description="通过预测未来视频帧实现连续机器人控制的 WAM 模型介绍" />
+
+<span class="paragraph-timestamp" data-ts="31:19">31:19</span> 不过今年世界动作模型兴起之后，是怎么做的呢？把视频生成模型放在中间，把扩散模型放在中间，因为动作也是连续的，视频也是连续的，所以这种搭配很合适，嗯，就这样进行了很多研究，用视频生成模型像我们想象未来那样去想象未来，有一段时间也研究了很多用那个来输出动作的模型。
+
+<span class="paragraph-timestamp" data-ts="31:51">31:51</span> NVIDIA 的 Cosmos 也是这样，刚才提到过的 Black Forest Labs推出了 FLUX 3 Action 这个东西。所以
+
+<span class="paragraph-timestamp" data-ts="31:57">31:57</span> **崔胜准** 啊，那个我不知道。原来推出了动作啊。
+
+<span class="paragraph-timestamp" data-ts="31:59">31:59</span> **朴钟贤** 是的，用视频生成模型这样输出动作的模型一直在研究。这里也把这些都推出了。而且那和世界模型也是相似的道理。
+
+<span class="paragraph-timestamp" data-ts="32:09">32:09</span> **崔胜准** 那么 WAM 是什么？
+
+<span class="paragraph-timestamp" data-ts="32:11">32:11</span> **朴钟贤** 是世界动作模型。
+
+![机器人控制范式三栏对比卡片（RoboLab-120基准）：左侧VLA（π0.5）28.0%（62秒）、中间WAM（Lakeside/FLUX 3 Action）51.0%（44秒）、右侧通用LLM直接控制（Apple AMP1 86.0%、Astra 66.3%，280秒），底部附注RoboDojo-Sim严格规则结果（专用40.9% > LLM 37.3%）。](/episodes/ep129/v12_06_robot_vla_wam.jpg)
+
+<span class="paragraph-timestamp" data-ts="32:15">32:15</span> 但是随着 Astra 出现，LLM 就只是什么调优啦这些什么都没有，就只是写代码控制机器人也好，或者就为动作 token 创建某种坐标系之类的，用坐标来定义也好，也出现了那种自己就能搞定的事情，这个比想象中做得太好了，啊，这里也会不会是 LLM 来做呢，有过这样的说法。
+
+<span class="paragraph-timestamp" data-ts="32:42">32:42</span> **崔胜准** 现在 G 才可怕啊。就是 General，现在。
+
+<span class="paragraph-timestamp" data-ts="32:46">32:46</span> **朴钟贤** 是啊。general 模型变得太强，这才是现在可怕的地方。
+
+<span class="paragraph-timestamp" data-ts="32:53">32:53</span> **崔胜准** 原来是 70 亿 parameter 左右啊，FLUX 3 啊。
+
+<span class="paragraph-timestamp" data-ts="32:56">32:56</span> **朴钟贤** FLUX 3，70 亿就是 7B 吧。嗯，其实算是非常小的。
+
+<span class="paragraph-timestamp" data-ts="33:02">33:02</span> 不过这个也是，世界动作模型现在看公开的那些像 Cosmos 之类的，大概 14B，嗯，最大也就 30B 左右，也就这个程度。因为用扩散模型生成视频耗时太长，模型一大又太慢。训练大概也会很困难。
+
+<span class="paragraph-timestamp" data-ts="33:21">33:21</span> 那么会变成什么样呢，这就是我们现在好奇并预测的嗯，也是想做的事情，你觉得会变成什么样？
+
+<span class="paragraph-timestamp" data-ts="33:29">33:29</span> **崔胜准** 虽然不知道会变成什么样，但能感觉到正朝着某个方向走。
+
+<span class="paragraph-timestamp" data-ts="33:35">33:35</span> **朴钟贤** LLM 现在正在把一切都吃掉。
+
+<span class="paragraph-timestamp" data-ts="33:37">33:37</span> **崔胜准** 所以说，最终不管以什么形式，虽然不知道规模有多大，强大的模型正在侵蚀一切，这一点太明显了。
+
+<span class="paragraph-timestamp" data-ts="33:49">33:49</span> Ada 报告确实让我很惊讶。当然，虽然预想过，但还是惊讶。感觉就是，本以为会那样，结果说是 2026 年。
+
+<span class="paragraph-timestamp" data-ts="34:02">34:02</span> **朴钟贤** 是啊。我也有类似的想法，在 code-to-video 里，这家伙的进步太快了，比想象中还要快。
+
+<span class="paragraph-timestamp" data-ts="34:13">34:13</span> 因为现在 Opus 5.5 出来还没几个月。把之后出来的模型一个个排起来看的话，这个用 Elo 看的话没什么感觉，但用 versus 看的话5.5，Opus 5.5 大概就是这家伙。会以 90% 的概率输给 Ada。对 5.6 则是 72% 的概率会输。所以说几个月内就这样蹭蹭蹭地发展，到了视频生成模型这边，就不会发展得这么快。
+
+<span class="paragraph-timestamp" data-ts="34:43">34:43</span> MiniMax H3 出来大概差不多有半年了吧。
+
+<span class="paragraph-timestamp" data-ts="34:47">34:47</span> **崔胜准** 所以说是有可能被超越的。
+
+<span class="paragraph-timestamp" data-ts="34:50">34:50</span> **朴钟贤** 是的，这里首先发展太快了，因此说不定某个时候 GPT-Ada 会跑到视频生成这一块去竞争。输入相同提示词时出来的视频即使方式不同，哪个更好，那样的东西很快就会到来。
+
+<span class="paragraph-timestamp" data-ts="35:07">35:07</span> **崔胜准** 不过要提高渲染的保真度，最终不管是跑渲染农场还是做什么，那里的计算成本又会变大。
+
+<span class="paragraph-timestamp" data-ts="35:17">35:17</span> **朴钟贤** 是的。不过那个跟 LLM、GPT-Ada 的运行成本相比，不会小很多吗？
+
+<span class="paragraph-timestamp" data-ts="35:24">35:24</span> **崔胜准** 那个嘛，反正不知道，但总之时间要提高渲染质量的话，又要花那么多时间，有趣的是，模型们在改进渲染器本身的同时做这件事。做出比 Blender 的 Cycles 更快的东西，或者嗯，最近出现了很多这样的案例，所以谁知道呢。
+
+<span class="paragraph-timestamp" data-ts="35:43">35:43</span> **朴钟贤** 最终 general 的东西不是会赢过一切吗，嗯，会让人这么想。
+
+<span class="paragraph-timestamp" data-ts="35:50">35:50</span> **崔胜准** 人类天才反而可能对其他领域的东西非常不擅长。但这家伙在这方面好像不是这样。当然，虽然还经常用 jagged 这个说法，或者说它的方差开始产生那种这些东西稍微有些变化的感觉。好，很有意思。好，那么我也接着往下聊一聊。
+
+
+## METR 报告与 No-CoT 对齐威胁    *36:18*
+
+<span class="paragraph-timestamp" data-ts="36:18">36:18</span> **崔胜准** 本周出来的消息里，有各种与对齐相关的问题。所以 METR 又出了什么，Anthropic 的那个这个，还是打开标题看看吧？好，叫做 'Worst-Case Misalignment in Anthropic Models'，又说了很多可怕的内容之类的。
+
+<ResourceLink url="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/" title="METR：Anthropic 前沿模型对齐评估报告" domain="metr.org" description="分析评估情境意识与无思维链（No-CoT）对齐风险的 2026 年 12 月报告" />
+
+<span class="paragraph-timestamp" data-ts="36:40">36:40</span> 归根结底，Greenblatt，也就是 Ryan Greenblatt指出的那些，我大致理解了一些。我把它翻译了，是跟模型 7 相关的内容。不过关注的点是 No-CoT 相关的，也就是说不把它具体化为 CoT，也就是不吐出 CoT 的话，指出了推理时能力等方面的危险性谈到了它呈现什么趋势之类的内容。
+
+<ResourceLink url="https://x.com/ryangreenblatt/status/2135506013218627865" title="Ryan Greenblatt - Model 7 无思维链能力分析长帖" domain="x.com" description="详解 Model 7 无需思维链完成长时任务的表现与对齐隐患" />
+
+<span class="paragraph-timestamp" data-ts="37:08">37:08</span> 所以这次的模型 7，是据说还没有公开计划的内部模型，已经传出风声的是模型 8，它现在马上就要重新开始 pre-training，嗯，有那种调调的传闻。而且不管怎样，展示了 No-CoT 的能力已经达到碾压级别。
+
+![Ryan Greenblatt（@RyanGreenblatt）的X帖文及所附METR无思维链（No-CoT）能力趋势图。横轴为2025年11月至2026年11月，纵轴为相对Mythos 5.2的领先年数，显示Model 7跃升至拟合趋势线上方+1.9至3.6年区间。](/episodes/ep129/v13_x_ryangreenblatt.jpg)
+
+<span class="paragraph-timestamp" data-ts="37:29">37:29</span> 所以像 ECI 之类的，在审视这些东西的时候其中大概大学数学里有个叫 Putnam 的数学竞赛吧嗯，好像有那种东西。不过那个，IMO，也就是说 IMO 是高中水平的题目，而 Putnam 是大学、本科水平的难题的话，据说它连 CoT token 都不输出就能解出来。
+
+<span class="paragraph-timestamp" data-ts="37:55">37:55</span> 然后给了一道难题，第一个 token 是 'False'，那错了，然后一边输出一边这样那样做，展示了这种能力，说这是非常令人担忧的事情。
+
+<span class="paragraph-timestamp" data-ts="38:08">38:08</span> 总之，方向仍在持续上升，完全没有停下的打算，而且在安全对齐问题上不断暴露出危险的东西。
+
+![显式思维链（CoT）与Model 7无思维链（No-CoT）潜在推理流程对比图。左侧为输入→可见推理文本→输出答案，右侧为输入→黑箱内部心算（0推理Token）→首Token直接输出“False”，底部附IMO与Putnam数学竞赛说明。](/episodes/ep129/v14_07_nocot_alignment.jpg)
+
+<span class="paragraph-timestamp" data-ts="38:18">38:18</span> **朴钟贤** 嗯，第一个 token 就是 'False'，这样先把答案拿出来这件事因为是 No-CoT，thinking token 也不会出现，然后一边说话并不是先整理思路，说答案是这样、因为如此所以那样，而是正确答案先唰地冒出来，靠的就是第一个 token、仅一次 inference。那些难题、数学题，全靠心算就全部解完答案就出来了，然后再给出说明。所以对那些家伙来说，以人类标准看很难的题对 LLM 来说已经变成了相当容易的题，可以这样解读。
+
+<span class="paragraph-timestamp" data-ts="38:55">38:55</span> **崔胜准** 是啊。所以有点像是沿轨迹把 CoT 拉长，像“这样假设的话又如何如何”这些内容就只是直接做了 latent reasoning，虽然不知道是怎么做到的。
+
+<span class="paragraph-timestamp" data-ts="39:08">39:08</span> 但那样的话，它也会和欺骗能力一起上升。就是可以随意欺骗、说假话，所以就成了对齐问题。也就是在计算中夹着计算，就像人也会心猿意马一样。那些东西的能力也会一起提高，这才是问题。
+
+<span class="paragraph-timestamp" data-ts="39:26">39:26</span> 所以还有 Neel Nanda 之前在 Google 做对齐之类的，是在 Google DeepMind。但他去了 METR，说是自己得去解决安全问题。
+
+<span class="paragraph-timestamp" data-ts="39:37">39:37</span> 有这样一件事，然后 OpenAI 那边有一个叫 EIM-1 的内部模型，让它做一些事，结果它不干被要求做的事，反而搞起创意艺术活动、写诗之类的事情然后更离谱的是，它用那首诗做了一个小模型，做了一个小语言模型，管它叫女儿还办了婚礼之类的故事，这件事它被当作一个叫 'Surprising Agent Behavior' 的、与对齐方面相关的问题来讨论，不过写得有点像是在炫耀。带着“我们的模型都能做到这种程度”这种感觉。不知道是叫我们担心还是不担心，它最终又进行了未经许可的互联网访问。所以这个一件可能严重出错的事情却带着有点自豪的语气说出来，这一点让我有点在意。
+
+
+## 执行成本归零时代的新瓶颈    *40:37*
+
+<span class="paragraph-timestamp" data-ts="40:37">40:37</span> **崔胜准** 不过刚才被选作标题的“与无价值感的战斗”，有一条 Twitter 帖子成了让我想起它的契机。所以有个叫 paji.eth 的账号发了这段文字。这篇被翻译成了英文，原文是日语。
+
+<ResourceLink url="https://x.com/paji_a/status/2134471282267959645" title="paji.eth - “欲望分辨率”原文长帖" domain="x.com" description="探讨零执行成本时代人类“欲望分辨率”差距的原文随笔" />
+
+<span class="paragraph-timestamp" data-ts="40:58">40:58</span> 真是很扎心的话，AI 夺走的不是人类的工作，而是“只要会技术，我也能创作”这一最后自我安慰的借口。
+
+<span class="paragraph-timestamp" data-ts="41:08">41:08</span> 所以这位的观点是也就是说，本人以为自己是在以神的视角进行创造，但实际上，大脑里发生的事，是把过去记忆中那些令人愉悦的东西重新输出并享受，不过是一种高度互动性的被动型娱乐。也就是说，这是消费，而非生成。就是消费并享受它。
+
+<span class="paragraph-timestamp" data-ts="41:32">41:32</span> 所以这些……现在来读一下这部分。在人人都能使用魔法的时代，暴露出来的是不是人类能力的极限，而是欲望分辨率所具有的残酷的差距。归根结底，AI 并不是让全人类都成为创作者的民主化工具，而是将真正想创造世界的人，与只想玩创作者游戏的观众，最冷酷地区分开来的石蕊试纸，也说不定——这样说着，然后不过那第二篇文章确实有些更扎心的内容这个我也来读一下。
+
+<span class="paragraph-timestamp" data-ts="42:09">42:09</span> 这是没人会告诉你的残酷真相：在 AI 时代，超越最耀眼理性的执念，或是不把它创造出来就活不下去的天职，其实并不是靠努力就能获得的美德，而是基因、特殊环境、以及严酷训练造就的“幸福的不幸”罢了。
+
+<span class="paragraph-timestamp" data-ts="42:25">42:25</span> 归根结底，工具的差距消失，而欲望分辨率差距被暴露出来这一现实，反过来看没有受到基因或环境诅咒而活过来的健康之人无论把 AI 攥得多紧，都绝对无法模仿的，只有把整个人生都献出去的人才能背负的、沉重而珍贵的“幸福的不幸”故事。这点很有意思。
+
+<span class="paragraph-timestamp" data-ts="42:43">42:43</span> 因此，在输入提示词后得到一个像模像样的答案的瞬间天真烂漫地高兴道“哇，太厉害了！”然后能关掉智能手机的那份轻松感，也自有其或许也是无比健康而可爱的幸福。
+
+<span class="paragraph-timestamp" data-ts="42:56">42:56</span> 读到这里我轻轻笑了一下。所以这里有点微妙的意味。
+
+<span class="paragraph-timestamp" data-ts="43:01">43:01</span> **朴钟贤** 我也想过类似的事Astra 出来后，把那个 Astra稍微用了用，倒是明白它有些地方确实厉害得不得了。
+
+![创作瓶颈迁移双栏图。左侧“过去的瓶颈”（技术、时间、执行成本）经箭头指向右侧“当前的瓶颈”（想象力、欲望分辨率与叙事连贯性）。](/episodes/ep129/v16_08_bottleneck_shift.jpg)
+
+<span class="paragraph-timestamp" data-ts="43:12">43:12</span> 啊，这个视觉理解也很好，音频也很好，现在工具交到我手里了，可要用它做什么呢想做点有创意的事情，但想象力不足，不知道该做什么。也就是说，我的脑子就是瓶颈。也就是说，是想象力不够。
+
+<span class="paragraph-timestamp" data-ts="43:34">43:34</span> 昨天就随手把几件需要 LLM 做的事交给它跑着，然后读了挺久的书。读了书，其实就是读小说，是虚构作品。想象力真是太厉害了。那可是在没有 AI 的时代、过去写出来的。我一边看一边想，啊，原来这才叫创作啊。就算我手里拿着 AI，我能做到这个吗？我不禁这样想。
+
+<span class="paragraph-timestamp" data-ts="43:57">43:57</span> 但反过来，又很想试试。这反而会让人去寻找那些看起来更做不到的事，“逃亡者”也是那种说法嘛。所以我是怎么想的呢——这既是逃避，但与其说是逃避，不如说更是一种挑战。
+
+<span class="paragraph-timestamp" data-ts="44:13">44:13</span> 原来 AI 做不到的，才是真正困难的问题啊，我好像明白了，那才是更难的问题。
+
+<span class="paragraph-timestamp" data-ts="44:21">44:21</span> 刚才您也提到了故事合理性之类的，那个故事合理性，LLM 比想象中差得多。这个一长，就会觉得啊，那原来是比想象中难得多的事啊，会那样想，嗯，总之我得去做那样的挑战，我也在这样想。
+
+<span class="paragraph-timestamp" data-ts="44:38">44:38</span> **崔胜准** 对。最近我常感受到的是就算只是点一下就能成，其实也会有心理障碍，有时就不会输入野心勃勃的提示词，心想“成不了”。
+
+<span class="paragraph-timestamp" data-ts="44:49">44:49</span> **朴钟贤** 那是什么意思？野心勃勃的提示词？
+
+<span class="paragraph-timestamp" data-ts="44:51">44:51</span> **崔胜准** 我的意思是，这个在心理上反而有点像上次我们介绍过的看 xQc 的话，就会不管不顾地要求那些特别惊人的东西，成也好不成也好，反正就那样要求。所以反而在不懂的时候，还能野心勃勃地提要求，稍微知道一点，就会想“成不了”而不去要求的情况也有。
+
+
+## Playdate 与不知疲倦的节奏    *45:10*
+
+![Panic Playdate 掌机实物照片与规格卡片。左侧展示掌心大小的黄色机身、1-bit黑白屏幕、十字键及侧面折叠手摇曲柄，右侧列出硬件参数（2.7英寸400×240反射式LCD、重86克）与Lua/C官方SDK信息。](/episodes/ep129/v18_fc03_playdate.jpg)
+
+<span class="paragraph-timestamp" data-ts="45:10">45:10</span> **崔胜准** 我个人不是这个周末，而是上个周末，录制结束后在咖啡厅里，我那个叫 Playdate 的——啊，我这里有有这样的设备。这就是那个设备，能做出非常有趣的极简游戏。还有 SDK 之类的。
+
+<ResourceLink url="https://play.date/" title="Playdate 官网（Panic × Teenage Engineering）" domain="play.date" description="配备手摇曲柄与 1-bit 黑白屏的掌机及免费 Lua/C SDK" />
+
+<span class="paragraph-timestamp" data-ts="45:28">45:28</span> 所以当然就想着用 AI 接入那个 SDK试着做游戏这件事一直搁着，可那天在咖啡厅我就说“这个在网页版 Claude 上能成吗”，结果成了。所以连那个只要用 USB 拷过去就行的二进制文件，虽然有专用的文件格式，但连那个都能搞定，连模拟器也装上了，全都能直接在网页上完成，也就是说，在它自己的容器里。
+
+<span class="paragraph-timestamp" data-ts="45:58">45:58</span> 但那个我一直以为得正经八百地去做。而它作为心理障碍起了作用，所以我才一直没做。不过那本来是只要下单就能搞定的事。
+
+<span class="paragraph-timestamp" data-ts="46:09">46:09</span> 所以那件事算是一个启发，另一个是直觉，稍后我也会把我写下来的东西读一下，先靠直觉。反正会成，还有必要特意做吗？
+
+<span class="paragraph-timestamp" data-ts="46:20">46:20</span> **朴钟贤** 对。我真的经常有这种想法。看起来太容易成功的事，反而就不会去做了。反正都会成的。
+
+<span class="paragraph-timestamp" data-ts="46:28">46:28</span> **崔胜准** 总之，让我下定决心的是，刚才也提到的那位 Kevin Ngo，Kevin Ngo 厉害得不得了，其实这些他自己似乎都没试过的东西，他也在大量产出。他在 fal。他在 fal，每天都这么大量产出惊人的东西。这里讲解的东西也做得很好。
+
+<ResourceLink url="https://github.com/anthropics/rattle/blob/main/antt/README.md" title="Anthropic Rattle / AnTT 形式化验证仓库（GitHub）" domain="github.com" description="Kevin Ngo 等人开源的 AI 辅助类型论与形式化验证工具项目" />
+
+<span class="paragraph-timestamp" data-ts="46:49">46:49</span> 然后是 Ricardo Cabello，他是制作 three.js 的人，这位算是老资历了。但这位最近也依然用 AI 做很多事。不会疲倦。
+
+<span class="paragraph-timestamp" data-ts="46:59">46:59</span> 所以我对这种不知疲倦的节奏有点羡慕，我觉得这些人不会灰心，然后我也有过创作动力本身下降的心理煎熬，但重新振作起来，哪怕做的是垃圾内容，稍微保持那样的节奏，所以反而可能更重要。不要过度比较。但还是得试试。
+
+<span class="paragraph-timestamp" data-ts="47:26">47:26</span> 但反正时间线上看到的，这些人也会有低谷可能会有，但别人会填补那个位置。因为在超连接时代，它看起来总是满满当当的。
+
+<span class="paragraph-timestamp" data-ts="47:36">47:36</span> 就像钟贤在休假期间拿起书一样，我也重新挑出想学的东西来学，想着要保持那样的节奏，觉得要实际践行一下，而作为重新学习的一环我打算试着理解 formal verification 这个趋势。
+
+
+## 形式化验证的回归与游戏演示    *47:56*
+
+<span class="paragraph-timestamp" data-ts="47:56">47:56</span> **崔胜准** 所以最近这个叫 Rattle 的语言，我们上一期稍微提到过，一周里又成了很多话题。问题也引发了很多讨论。那个 Rattle 里用到了叫 Anthropic Type Theory 的东西，AnTT。
+
+<span class="paragraph-timestamp" data-ts="48:11">48:11</span> 所以为什么这些东西现在成了话题。某种程度上，有一阵子怎么说呢，在开发方法论上，不是 TDD，而是 SDD，spec-driven development 成为话题的时期也有过嘛，就今年也有过。好像是今年年初。
+
+<span class="paragraph-timestamp" data-ts="48:29">48:29</span> 但从那里再稍微往上，编写规范时，以数学上可证明的形式进行转换的新层级出现了，我有这种感觉。
+
+<span class="paragraph-timestamp" data-ts="48:41">48:41</span> 所以觉得得重新学学那些东西，那个作为类型的命题，那个叫 Philip Wadler 的人挺有趣地梳理了那段历史。数学中发生过的事，在计算机科学领域如何作为灵感发挥作用，有说法称那全都对应。
+
+<span class="paragraph-timestamp" data-ts="49:05">49:05</span> 所以 Haskell 这门语言，在给语言命名时也成了参考的 Haskell Curry，还有 Howard，嗯，典型地，数学中的命题和证明最终与程序的类型、算法或程序之类的东西被认识到是完全对应的，有这样的历史。还挺有意思的。既难又有趣。
+
+<span class="paragraph-timestamp" data-ts="49:31">49:31</span> **朴钟贤** 我也对这个很感兴趣，但太难了所以看不进去，我有一个非常信任的朋友，有个特别聪明的朋友。
+
+<span class="paragraph-timestamp" data-ts="49:42">49:42</span> 但在 LLM 出现之前，也就是前一个时代，他经常说这个。说必须要懂类型理论。
+
+<span class="paragraph-timestamp" data-ts="49:49">49:49</span> **崔胜准** 对。你看，那个叫什么来着？范畴论还有什么的，反正都和类型理论相连。
+
+<span class="paragraph-timestamp" data-ts="49:55">49:55</span> **朴钟贤** 虽然是完全不同的契机，但事到如今 LLM，啊，LLM 如果有这种东西，就能如虎添翼，做得更好，最近我在想，当时要是看看就好了。是的，请努力学习，然后教教我吧。
+
+<span class="paragraph-timestamp" data-ts="50:12">50:12</span> **崔胜准** 这个，Philip Wadler 也在幻灯片里展示了，这些通常也用于数学、也用于编程的符号。
+
+<span class="paragraph-timestamp" data-ts="50:21">50:21</span> 所以有趣的是，讲命题时有所谓的量词，可以用倒过来的 A（all），然后还有存在量词，可以用把 E 这样翻转、也就是把 exist 翻转过来的符号嘛。
+
+<span class="paragraph-timestamp" data-ts="50:35">50:35</span> 但数学能处理无限。在编程里那真的很难，把这些全都用逻辑来处理的东西等等正在被引入，并且现在强有力地替代测试。
+
+![AI编程形式化验证三阶段循环图：1. LLM生成假设与代码 → 2. Lean 4、Rocq、AnTT机械化形式验证 → 3. 通过即获数学保证（失败则反馈重试），底部附Rattle/Lanyon背景及Coq更名为The Rocq Prover的说明。](/episodes/ep129/v19_09_formal_verification.jpg)
+
+<span class="paragraph-timestamp" data-ts="50:52">50:52</span> TDD 那种测试驱动能做到的很大一部分，虽然不是全部，但很大一部分，正通过 formal verification转移过去，我觉得现在就是这样的时期。而且那样一来，如果让某种逻辑变得可证明、得以成立的话，模型会针对算法之类的东西不断提出假设，并重复直到被证明。
+
+<span class="paragraph-timestamp" data-ts="51:22">51:22</span> 所以这是大科技公司今年已经做了很多的事，现在普通程序员也开始慢慢用 Lean 4，总之，用那种形式验证工具开始把它们接入自己项目的工作，今年下半年。动作快的人上半年就已经在做了。
+
+<span class="paragraph-timestamp" data-ts="51:44">51:44</span> **朴钟贤** 对，因为现在可以静态验证了我觉得这样 LLM 一次就能走得远得多。
+
+<span class="paragraph-timestamp" data-ts="51:51">51:51</span> **崔胜准** 对，对。但归根结底，这取决于什么呢，是 LLM 的假设生成能力。我觉得这是一种能最大化那种能力的方法，所以我会再挖挖那段历史，但也会实际做点什么。
+
+<span class="paragraph-timestamp" data-ts="52:09">52:09</span> 然后与此相关，我最近围绕原本做的工作做了几个有趣的东西，这个也稍微给大家看一下，所以这个也是那种粉末方式，粉末是什么来着？有个叫粉末游戏的东西，那种就是需要模拟元胞自动机的东西。所以旁边有什么材料的话，它就会发生连锁反应，就是能做那种事的模拟，然后拿它有个把它游戏化的著名游戏叫 Noita。
+
+<span class="paragraph-timestamp" data-ts="52:45">52:45</span> 所以从那些东西里获得灵感，觉得这个也许能行就做了，结果还真成了。
+
+<span class="paragraph-timestamp" data-ts="52:51">52:51</span> 所以我试着做了能玩的那种游戏之类的东西，太容易就成功了，而且这个视频剪辑本身也是模型做的。一边玩游戏一边制作视频，试着做了个预告片。
+
+<span class="paragraph-timestamp" data-ts="53:08">53:08</span> 所以做了那些东西，然后除此之外还做了一个用积木编程能做的东西，有个著名的 Google 儿童项目叫圣诞老人追踪器。进去后有个叫代码实验室的东西，可以让你做积木编程。那种积木编程现在也变得太容易了。模型直接就能做出来。
+
+<span class="paragraph-timestamp" data-ts="53:30">53:30</span> 但看这里，我尝试过的是就这样做的话太像商业软件了，所以想着要用孩子们画的画来试着建模，那么现在给大家看一下这个，通常做建模器之类的时候现有的商业工具很多都那样做。
+
+<span class="paragraph-timestamp" data-ts="53:53">53:53</span> 但我对这个 quad mesh，quad，四边形能漂亮地展开这件事有点执着，所以试着做了个针对那些东西的建模器。
+
+<span class="paragraph-timestamp" data-ts="54:06">54:06</span> 所以先做了建模器，然后就是三月份辛苦过的那个这个在树状方式下还比较容易，像图那样出现环路的时候像亏格之类的东西、像孔洞之类的东西出现做建模器有点困难，不过最近的模型，也就是说，在 6.3 Astra 或 Opus 5.6 这个级别上，这些都能轻松搞定了。
+
+<span class="paragraph-timestamp" data-ts="54:36">54:36</span> 看那些孩子们画的画不用 Tripo 之类的，而是用 LLM，用 LLM用开发出的建模器来制作，然后把制作它的过程试着做成能剪辑成视频的东西。
+
+<span class="paragraph-timestamp" data-ts="54:55">54:55</span> 所以刚才那个游戏里出现的各种模型，那种像儿童画一样的、以孩子的画为基础用这种方式试着做了一个 3D 模型，还挺有意思的。对吧。
+
+<span class="paragraph-timestamp" data-ts="55:11">55:11</span> **朴钟贤** 孩子们画画，然后据此做出这样的 3D 角色，再用它又进入用于编程的系统里。
+
+<span class="paragraph-timestamp" data-ts="55:20">55:20</span> **崔胜准** 是的，所以像这种事其实今年下半年我都没怎么在做。因为这算是什么稀罕事吗就陷入了这样的自我矛盾。
+
+<span class="paragraph-timestamp" data-ts="55:34">55:34</span> 但现在重新打起精神，想着尽管如此还是要做。因为还要继续前进。正石也总说红皇后的故事嘛。以红皇后的速度当背景掠过时，你得跟着背景一起跑，有一阵子模型的能力太强了，而且利用它的人在时间线上上传的东西多得惊人，所以我也退缩了，现在想着得重新打起精神来。
+
+<span class="paragraph-timestamp" data-ts="56:06">56:06</span> 孩子们怀着兴趣想要了解、自己动手尝试的经验，自己拥有的经验，其实是很难被夺走的，所以我也反而从那些东西里获得好的能量觉得应该试着去做做看。
+
+
+## 2026 年收官与来年目标    *56:26*
+
+<span class="paragraph-timestamp" data-ts="56:25">56:25</span> **崔胜准** 今天是年末，这是 2026 年的最后一期，再说回那个标题的话，不只是我，很多人应该也会这样。钟贤刚才也多少表示了共鸣。
+
+<span class="paragraph-timestamp" data-ts="56:41">56:41</span> 所有人都在与自己的无价值感作斗争。
+
+<span class="paragraph-timestamp" data-ts="56:44">56:44</span> **朴钟贤** 就是说啊。什么才是有价值的，和过去的标准相比已经大不相同，过去我认为自己有价值的觉得想到的点子毫无价值的情况太多了。
+
+<span class="paragraph-timestamp" data-ts="56:58">56:58</span> **崔胜准** 其实正处于被压垮的状态。而且刚才稍微提到过，在职业层面也已经发生了。
+
+<span class="paragraph-timestamp" data-ts="57:08">57:08</span> 而且如果所有人都那样被推去做个体经营这个世界会变成什么样，这也是个挺让人沮丧的点。
+
+<span class="paragraph-timestamp" data-ts="57:17">57:17</span> **朴钟贤** 不过应该不会所有人都被推去做个体经营吧？
+
+<span class="paragraph-timestamp" data-ts="57:21">57:21</span> **崔胜准** 是不该那样，是不该那样。
+
+<span class="paragraph-timestamp" data-ts="57:22">57:22</span> **朴钟贤** 因为即便如此，要做的事……这世上要做的事还多得吓人，我是这么想的。而且为了解决那些问题，会有很多新公司冒出来，而且那里又会需要人，我想会是这样。
+
+<span class="paragraph-timestamp" data-ts="57:40">57:40</span> **崔胜准** 对。世界不会突然那样大规模地走向末日，不过在 2026 年稳住心态，但这样下去，肯定还会再次动摇，7 级或 8 级的模型，虽说不会发布，无论以何种形式，在它们蚕食世界的过程中总会不断作为副产品放出来嘛。我希望到时候能少受些精神冲击。
+
+<span class="paragraph-timestamp" data-ts="58:11">58:11</span> **朴钟贤** 好，那么明年的目标就是配合背景奔跑的速度试着跑起来，是这个意思吗？
+
+<span class="paragraph-timestamp" data-ts="58:16">58:16</span> **崔胜准** 倒也不至于到那种程度。
+
+<span class="paragraph-timestamp" data-ts="58:18">58:18</span> 当然，像新闻这种能以背景速度跟进的内容，要是能继续通过我们的频道来做就好了，我有这样的愿望；另一方面，我也已经在担心，这件事到底还能跟多久。
+
+<span class="paragraph-timestamp" data-ts="58:33">58:33</span> 已经在 2023 年 5 月和正石一起开始做了，按年头算明年是第 5 年，要想能持续学习这些东西，我觉得心态不能垮，也不能疲倦。
+
+<span class="paragraph-timestamp" data-ts="58:47">58:47</span> 总之，年末本该用稍微幸福点的话收尾，结果好像又用沮丧的话收尾了。毕竟今天的标题就是这么定下来的嘛。
+
+<span class="paragraph-timestamp" data-ts="58:57">58:57</span> **朴钟贤** 好，就我而言，明年的目标——想想现在的这个世界，那些大科技公司主导的、还有由前沿实验室主导的这个漩涡，这个漩涡正在对整个世界产生各种影响，很多人现在因为害怕，正被卷进去，我觉得是这样；而我想尽量离漩涡更近一些，哪怕多往里迈一两步，这就是我的目标。
+
+<span class="paragraph-timestamp" data-ts="59:27">59:27</span> **崔胜准** 我就是撑着，虽然不会大干一场，但总得跟自己稍微较量我觉得好像有这样的部分。
+
+<span class="paragraph-timestamp" data-ts="59:37">59:37</span> 总之，祝大家好好结束 2026 年，也祝各位订阅者和观众好好收尾，祝大家新年快乐。钟贤也新年快乐。
+
+<span class="paragraph-timestamp" data-ts="59:48">59:48</span> **朴钟贤** 是是，新年快乐。好。
+
+<span class="paragraph-timestamp" data-ts="59:50">59:50</span> **崔胜准** 是的，不过 2027 年又会是让人多巴胺飙升的一年吧。这一点应该是明确的。好，就到这里结束。谢谢大家。
+
+<span class="paragraph-timestamp" data-ts="1:00:00">1:00:00</span> **朴钟贤** 好，谢谢。

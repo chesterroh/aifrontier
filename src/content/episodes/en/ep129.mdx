@@ -1,0 +1,643 @@
+---
+episodeNumber: 129
+title: "GPT-Ada and the Rhythm of Creating Without Burning Out"
+description: "Recorded on December 26, 2026, our final episode of the year is a two-person conversation between Seungjoon Choi and Jonghyun Park. They cover GPT-Ada and OpenAI's Voyager program, diffusion models that paint pixels versus LLMs that make video with code, Sora's exit and China's video AI race, and general-purpose models moving into robotics. They then turn to No-CoT ability and alignment, the resolution of desire exposed when anyone can create, and finding a creative rhythm that lasts through Playdate and formal verification."
+publishedAt: 2026-12-27
+duration: "1:00:02"
+youtubeId: "HrVQ5GRuDdA"
+thumbnail: "https://i.ytimg.com/vi/HrVQ5GRuDdA/maxresdefault.jpg"
+notionUrl: "https://erucipe.notion.site/441d5c9e7e5980e9bce6f64e7d50f63d"
+articles:
+  - ai-video-models-2026
+hosts:
+  - Seungjoon Choi
+  - Jonghyun Park
+chapters:
+  - time: "0:27"
+    title: "Opening: fighting our own sense of worthlessness"
+  - time: "1:23"
+    title: "GPT-Ada and the Voyager program"
+  - time: "3:44"
+    title: "Code-to-video 3D demo"
+  - time: "5:09"
+    title: "Two paths for video AI: pixels vs. code"
+  - time: "9:16"
+    title: "Sora's exit and China's video AI race"
+  - time: "13:08"
+    title: "Diffusion MoE and serving efficiency"
+  - time: "15:48"
+    title: "Higgsfield, Runway, and MiniMax H3"
+  - time: "19:32"
+    title: "Multimodal Omni and the lineage of generative models"
+  - time: "28:18"
+    title: "Where hybrid world models are heading"
+  - time: "30:59"
+    title: "Robot VLAs, WAMs, and general-purpose models"
+  - time: "36:18"
+    title: "The METR report and No-CoT alignment risks"
+  - time: "40:37"
+    title: "The new bottleneck when execution costs nothing"
+  - time: "45:10"
+    title: "Playdate and a rhythm that never tires"
+  - time: "47:56"
+    title: "The return of formal verification and game demos"
+  - time: "56:26"
+    title: "Wrapping up 2026 and resolutions for next year"
+lang: "en"
+alternateSlug: null
+series: "main"
+---
+
+## Opening: fighting our own sense of worthlessness    *00:27*
+
+<span class="paragraph-timestamp" data-ts="00:27">00:27</span> **Seungjoon Choi** Today, the day we're recording, is Saturday, December 26. We ended up doing one more episode this year. Today, since Chester Roh isn't in his seat, we decided to proceed with just Jonghyun Park and me.
+
+<span class="paragraph-timestamp" data-ts="00:40">00:40</span> And with enormous news coming out again in just one week, this episode will probably be the last one and wrap up the year. So, Jonghyun Park, did you have a good Christmas?
+
+<span class="paragraph-timestamp" data-ts="00:51">00:51</span> **Jonghyun Park** Yes, I just spent it at home, lounging around and reading a book. Seungjoon Choi, did you have a good one?
+
+<span class="paragraph-timestamp" data-ts="00:58">00:58</span> **Seungjoon Choi** Yes, well, I'm on vacation now, so I'm catching up on some delayed work and having a good time. But my mind hasn't been at ease.
+
+<span class="paragraph-timestamp" data-ts="01:10">01:10</span> It's a drama titled "Everyone Is Fighting Against Their Own Worthlessness," Lately, I keep finding myself thinking about that title. So we'll talk about that kind of thing later in the second half today.
+
+
+## GPT-Ada and the Voyager program    *01:23*
+
+<span class="paragraph-timestamp" data-ts="01:23">01:23</span> **Seungjoon Choi** There were major developments again this week. Wasn't this quite a hot topic, the model called Ada?
+
+<span class="paragraph-timestamp" data-ts="01:33">01:33</span> **Jonghyun Park** Yeah, and they aren't even releasing it publicly, so I've already signed up for it. Well, I do want to try it out.
+
+<span class="paragraph-timestamp" data-ts="01:42">01:42</span> **Seungjoon Choi** Yes, so ultimately, this is what's called the Voyager program, you could say a new tier has been created. It seems they don't just open it up for everyone to use. Right? That's the strategy itself.
+
+<ResourceLink url="https://openai.com/index/voyager/" title="OpenAI Voyager Program Announcement" domain="openai.com" description="Overview of GPT-Ada and OpenAI's new enterprise tier for robotics and engineering" />
+
+<span class="paragraph-timestamp" data-ts="01:52">01:52</span> **Jonghyun Park** Yeah, that seems to be it. I'm not really sure. Maybe they want to tackle and solve many problems through B2B, I get that impression.
+
+<span class="paragraph-timestamp" data-ts="02:03">02:03</span> **Seungjoon Choi** What's covered here also includes robotics, product engineering, forecasting, software engineering—it covers those kinds of things across the board, and when I glanced at the graph, Astra, the one that surprised us, is this color, right? But it's over there.
+
+<span class="paragraph-timestamp" data-ts="02:21">02:21</span> Anyway, looking at the benchmarks, there were releases that were all a step above,
+
+<span class="paragraph-timestamp" data-ts="02:27">02:27</span> but a few hours after Ada came out, Opus followed right away, and sure enough, they put out Opus 5.6 and Sonnet 5.6, which had been readied like a rock-paper-scissors matchup. Huge things are circulating on the timeline, too.
+
+<ResourceLink url="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" title="Introducing Claude Opus 5.6 and Sonnet 5.6" domain="anthropic.com" description="Anthropic's release notes for Opus 5.6 and Sonnet 5.6 with stronger 3D and coding" />
+
+<span class="paragraph-timestamp" data-ts="02:40">02:40</span> So, shall we just play this one here? This is the one Alex Albert talked about. So Opus, what version was this again? Earlier this year, with 4.5, 4.5. When they ran that pelican benchmark, it was like this. But now with 5.6, something cinematic unfolded.
+
+<span class="paragraph-timestamp" data-ts="03:06">03:06</span> He said the prompt itself was simple, but actually, from what Alex Albert said, it seems he did add some details like "use every tool available," or something like that.
+
+<span class="paragraph-timestamp" data-ts="03:20">03:20</span> A video model called Muse Video 2 also came out, apparently, and I didn't know about it. But money-wise, this cost only $0.80, but 46 seconds burns much more money, with Astra 6.3, this level of fidelity and 3D reproducibility it seems to show a direction toward making that possible.
+
+<span class="paragraph-timestamp" data-ts="03:41">03:41</span> Jonghyun Park, didn't you say you tried something out?
+
+
+## Code-to-video 3D demo    *03:44*
+
+<span class="paragraph-timestamp" data-ts="03:44">03:44</span> **Jonghyun Park** I tried making something similar too, and I had Opus 5.6 do it, and I had GPT-6.3 Astra do it too—I tried both.
+
+<span class="paragraph-timestamp" data-ts="03:52">03:52</span> Our team has a story we're serializing. There's a drama-like thing we've been posting as Reels on Instagram, and I had all of it made in 3D, had it recreate that situation, and asked them to make it like a game, and it only took about one, two, or three tries.
+
+<span class="paragraph-timestamp" data-ts="04:10">04:10</span> But the run time did take about 20 hours. Yes, and after that much time, videos like these came out.
+
+<span class="paragraph-timestamp" data-ts="04:18">04:18</span> So I thought, "Oh, this really works." "I could make a game like this too..." There are some disappointing parts, but for now, I think it can be refined further, and I thought, "We've reached an era where an individual can make things like this."
+
+<span class="paragraph-timestamp" data-ts="04:31">04:31</span> **Seungjoon Choi** The atmosphere itself seems like some kind of eerie game.
+
+<span class="paragraph-timestamp" data-ts="04:35">04:35</span> **Jonghyun Park** This is set after a war, an apocalypse— it's a story with that kind of setting. Yes, it's post-apocalyptic.
+
+<span class="paragraph-timestamp" data-ts="04:44">04:44</span> **Seungjoon Choi** Was this interactive earlier?
+
+<span class="paragraph-timestamp" data-ts="04:47">04:47</span> **Jonghyun Park** Oh, yes. This is interactive. When you click on something like this, it shows you what it is, it was just made to be something like a setting guide. So
+
+<span class="paragraph-timestamp" data-ts="04:58">04:58</span> **Seungjoon Choi** You've been serializing this kind of thing on Instagram?
+
+<span class="paragraph-timestamp" data-ts="05:01">05:01</span> **Jonghyun Park** Yes, our startup company, SudoCut, is serializing it.
+
+
+## Two paths for video AI: pixels vs. code    *05:09*
+
+<span class="paragraph-timestamp" data-ts="05:09">05:09</span> **Jonghyun Park** While looking at that, LLMs and just the original video generation models, I looked into it while comparing the two. This is Artificial Analysis, a benchmark many people look at.
+
+<ResourceLink url="https://aifrontier.kr/ko/articles/ai-video-models-2026" title="Where AI Video Generation Models Stand Today (Dec 2026)" domain="aifrontier.kr" description="Jonghyun Park's deep-dive article comparing pixel diffusion and code-to-video AI models" />
+
+<span class="paragraph-timestamp" data-ts="05:20">05:20</span> It also has a video benchmark. So if you look at this video benchmark, from the top, there's Kling, Muse, Seedance, and PixVerse, Wan, and so on—all of these came out this month.
+
+<span class="paragraph-timestamp" data-ts="05:35">05:35</span> **Seungjoon Choi** I think I've seen several animations made with Kling 4.5.
+
+<span class="paragraph-timestamp" data-ts="05:38">05:38</span> **Jonghyun Park** Oh, yes. It's really good at making animations.
+
+![Two-track comparison card of 2026 video AI. Left Track 1 (Diffusion pixel generation) lists top 5 models from Kling 4.5 (1269, 45s) and Muse Video 2 (1262) to HappyWan (1197); right Track 2 (Code-to-Video) compares GPT-Ada (1301, 85.4% win rate), Opus 5.6 (1179), GPT-6.3 Astra (1127), and Opus 5.5 (897).](/episodes/ep129/v02_g00_video_two_tracks.jpg)
+
+<span class="paragraph-timestamp" data-ts="05:42">05:42</span> Also, evaluating video generation models is really difficult. So most of them use this Elo, arena-style evaluation. They put up two options in an A/B test and see which one people vote for. These kinds of numbers also appear on Artificial Analysis, and the most famous site, Higgsfield, yes, the arena on the Higgsfield site is really well set up.
+
+<ResourceLink url="https://artificialanalysis.ai/video/leaderboard/text-to-video" title="Artificial Analysis Text-to-Video Leaderboard" domain="artificialanalysis.ai" description="Blind Elo rankings comparing Kling 4.5, Muse Video 2, Seedance 2.6, and more" />
+
+<span class="paragraph-timestamp" data-ts="06:08">06:08</span> And what you mentioned earlier, the animation— if you go right over to the animation section, it changes just like this. It shows that Kling is really good at animation, and it shows—it's indeed overwhelmingly good.
+
+<span class="paragraph-timestamp" data-ts="06:24">06:24</span> Kling, with about a 70–80% probability, is so much better than the other models that people would just unconditionally pick it.
+
+![Higgsfield Code-to-Video leaderboard scatter plot and ranking table. Left log-scale chart plots score versus average credits per task with GPT-Ada leading at 1301; right table lists top 10 models from #1 GPT-Ada (1301±35, 85.4% win rate) and #2 Opus 5.6 (1179) to #10 Gemini 4 Carbon (791).](/articles/ai-video-models-2026/c2v-leaderboard.png)
+
+<span class="paragraph-timestamp" data-ts="06:33">06:33</span> We've moved on from there—not video generation models, but this is a new addition to Higgsfield too. Yes, here, code-to-video, where the LLM writes code and then uses that code to recreate a video—what I showed you earlier was the same kind of thing. Here too, GPT-Ada is overwhelmingly in first place.
+
+<ResourceLink url="https://higgsfield.ai/arena" title="Higgsfield Arena (Code-to-Video Benchmark)" domain="higgsfield.ai" description="Blind arena benchmarking LLMs generating video via HTML/3D code" />
+
+<span class="paragraph-timestamp" data-ts="06:53">06:53</span> Even just GPT-6.3 Astra was really good at this. And actually, the moment it got good was when Opus 5.5 came out—it suddenly got good. The quality before and after that was on a completely different level.
+
+<span class="paragraph-timestamp" data-ts="07:07">07:07</span> But since then, the models that have come out have kept improving, and now GPT-Ada has come out like this, so I'm at the point where I want to try it too.
+
+<span class="paragraph-timestamp" data-ts="07:20">07:20</span> **Seungjoon Choi** This direction will keep going toward Hollywood-level, or Pixar-level, until it gets there. Because for that to be possible, there's already precedent—in what humanity has done. Since they've made animations and movies with modeling code before, actually, hill-climbing all the way there seems obvious.
+
+<span class="paragraph-timestamp" data-ts="07:44">07:44</span> **Jonghyun Park** Right. For CG created completely from nothing, well, that level is something humanity has already achieved, Given enough time, LLMs will obviously be able to do all of it.
+
+<span class="paragraph-timestamp" data-ts="07:56">07:56</span> **Seungjoon Choi** Of course, not rendering per se, but things like direction or points that deliver some emotional impact— that's still a slightly different story for now, but the direction seems clear.
+
+<span class="paragraph-timestamp" data-ts="08:07">08:07</span> **Jonghyun Park** A point that comes to mind here is that, until now, when we've thought about math or coding and things like that, we've said RLVR—only things that can be well verified will go well, that's what we've said, but is making video really something that works well because verification works well? It doesn't seem so.
+
+<span class="paragraph-timestamp" data-ts="08:30">08:30</span> **Seungjoon Choi** Maybe there's still some kind of proxy, though?
+
+<span class="paragraph-timestamp" data-ts="08:32">08:32</span> **Jonghyun Park** I think that's right. I think the evaluation part is right. When I made this, I of course had the LLM look at the generated video, evaluate it again, and run the loop again.
+
+<span class="paragraph-timestamp" data-ts="08:47">08:47</span> **Seungjoon Choi** That's something we'll also talk about later, but recently among the things I heard from acquaintances, there's a startup CEO who said that only the two co-CEOs remain and that they let all the employees go. So design, planning, actual coding— these things used to be done together with employees, but now the CEO can do it all alone, so what does that mean?
+
+
+## Sora's exit and China's video AI race    *09:16*
+
+<span class="paragraph-timestamp" data-ts="09:15">09:15</span> **Jonghyun Park** Coming back, I'm going to go through video generation models again from the start. Making videos with an LLM and making videos with a video generation model are now two separate tracks, it seems.
+
+<span class="paragraph-timestamp" data-ts="09:28">09:28</span> I didn't expect Meta to suddenly whip out something called Muse Video like that. The rest are actually all Chinese companies. So Chinese companies were doing extremely well with video generation models. Yes, and that's still the case now.
+
+<span class="paragraph-timestamp" data-ts="09:41">09:41</span> **Seungjoon Choi** In early 2024, around February, Sora came out, right? There was someone who recreated that Sora—the Sora demo—exactly in code.
+
+<span class="paragraph-timestamp" data-ts="09:49">09:49</span> **Jonghyun Park** Oh, the Sora demo? Oh, that video, the demo video...
+
+<span class="paragraph-timestamp" data-ts="09:53">09:53</span> **Seungjoon Choi** Yes, exactly the same. So it's vice versa. Both sides are compatible with each other, and models on both sides are getting better.
+
+<span class="paragraph-timestamp" data-ts="10:00">10:00</span> **Jonghyun Park** I was going to talk about Sora anyway, but Sora was shut down. Yes, officially they said they shut it down because of compute costs, I didn't know much either, so I looked into it, and the Sora team apparently moved to the world-model team and then to robotics.
+
+<span class="paragraph-timestamp" data-ts="10:20">10:20</span> Next, another thing that's changed is here too, the context window is growing. Here, because video has a huge amount of information, how many seconds of output could be generated was a pretty big constraint.
+
+<span class="paragraph-timestamp" data-ts="10:35">10:35</span> At first, they couldn't generate much in a single inference, In the first half of this year, everyone was around 15 seconds, but at some point, the models that came out this time were almost all around 45 seconds. So this is also increasing sharply.
+
+<span class="paragraph-timestamp" data-ts="10:50">10:50</span> Now, how did this suddenly become possible? The sparse attention we briefly talked about last week— they say it seems to be because of things like that.
+
+![Diagram of China's video AI ecosystem and key talent movement. Top banner traces Zhang Di moving from Kuaishou Kling to Alibaba to merge HappyHorse and Wan into HappyWan; four cards summarize Alibaba HappyWan, Kuaishou Kling 4.5 Preview ($15B spin-off), ByteDance Seedance 2.6 ($6.22 per 10s 1080p), and MiniMax H3 / PixVerse / Video Rebirth.](/episodes/ep129/v03_g00b_china_video_map.jpg)
+
+<span class="paragraph-timestamp" data-ts="11:02">11:02</span> And there's another interesting thing: what stands out this time is the model currently at No. 1, which has stayed No. 1, is named HappyWan. But Wan was originally a video generation model from Alibaba. So Wan 2.2, Wan 3.0, and so on came out, so why did it come out as HappyWan instead of Wan 4.0 or something?
+
+<span class="paragraph-timestamp" data-ts="11:24">11:24</span> That seemed a bit strange, so I had some research done on it too, and apparently Alibaba had two teams making video models. So of those two, one was the Wan team, and the other was this HappyHorse that already existed, and the HappyWan released this time was apparently the two combined.
+
+<span class="paragraph-timestamp" data-ts="11:44">11:44</span> **Seungjoon Choi** The interesting expression in what you just said is "had some research done." You only have intuition, yet you still have research done.
+
+<span class="paragraph-timestamp" data-ts="11:51">11:51</span> **Jonghyun Park** Right. I got curious, so why did they name it like that?
+
+<span class="paragraph-timestamp" data-ts="11:57">11:57</span> What happened was, there's a person named Zhang Di. Anyway, this person named Zhang Di—that Kling, Kling was also No. 1 or 2 earlier, right? Zhang Di went to Kling and while making this model, Zhang Di went back to Alibaba, apparently.
+
+![Horizontal stacked bar chart translating Elo score gaps into blind A/B win rates: +7 pts (51% vs 49%, Kling 4.5 vs Muse Video 2), +43 pts (56% vs 44%), +107 pts (65% vs 35%, Kling 4.5 vs MiniMax H3), +200 pts (76% vs 24%), and +307 pts (85% vs 15%, Kling 4.5 vs Veo 3.1), with two caveat cards below.](/episodes/ep129/v04_01_elo_scale.jpg)
+
+<span class="paragraph-timestamp" data-ts="12:15">12:15</span> Here, benchmark scores are all differentiated only by Elo based on these versus matchups, and how big an Elo difference actually is— when you pit them against each other, a difference of about 100 Elo is roughly 2 to 1, yes, about 66 to 33, that kind of difference. If the difference is under about 10 points, you can effectively call it a tie.
+
+<span class="paragraph-timestamp" data-ts="12:40">12:40</span> And as I said earlier, prices are dropping steadily too. Seedance and things like that were especially expensive, but now it's almost half price, a quarter of the price—recent models are priced around that level.
+
+<span class="paragraph-timestamp" data-ts="12:54">12:54</span> **Seungjoon Choi** So it could be how the model inference was done, or it could simply be that the model changed. Either it was made more lightweight while maintaining that performance,
+
+<span class="paragraph-timestamp" data-ts="13:05">13:05</span> **Jonghyun Park** You just need to look at this one thing.
+
+
+## Diffusion MoE and serving efficiency    *13:08*
+
+<span class="paragraph-timestamp" data-ts="13:08">13:08</span> **Jonghyun Park** A video generation model is roughly structured like this. When you input something—whether text, an image, or a video— the diffusion model runs, and then the low-quality video that comes out goes through an upscaler that brings it back up—so there are two parts.
+
+<span class="paragraph-timestamp" data-ts="13:27">13:27</span> Judging from the price difference, this back end— yes, they may have built the back end well, and the base model itself may have gotten smaller.
+
+<span class="paragraph-timestamp" data-ts="13:40">13:40</span> One more thing: this part is diffusion, and diffusion depends on how many steps of noise removal— how many inference steps you run—quality varies a lot depending on that. If you run this really quickly—that is, the number of steps— for something like MiniMax H3, the default number of steps is 50. You have to run 50 inference steps for one video to pop out, but when making it lightweight, you might make it come out in 10 steps, and then the detail will drop a little. Yes, you can reduce it that way.
+
+![Two-stage diagram of temporal Mixture-of-Experts inside video diffusion. Left early-step expert (Steps 0-25) forms coarse layout and motion, handing off via arrow to right late-step expert (Steps 25-50) for skin texture and fine lighting details, with a bottom summary bar noting 50% active parameters per step.](/episodes/ep129/v05_02_diffusion_moe.jpg)
+
+<span class="paragraph-timestamp" data-ts="14:15">14:15</span> Also, MoE is inside this too. So here, for MoE, in MiniMax's case, they cut it in half, with one part running from step 0 to 25 and another running from step 25 to 50. So there's one that roughly lays out the image, and one that handles detail at the back end—the weights are split like that. So it could be made lightweight in exactly the same way LLMs were.
+
+<span class="paragraph-timestamp" data-ts="14:43">14:43</span> From the perspective of serving the model, introducing MoE could lower the price much more. Because you're going to use a big GPU anyway, so it doesn't matter if the model gets bigger.
+
+<span class="paragraph-timestamp" data-ts="14:55">14:55</span> **Seungjoon Choi** I see. I didn't know MoE had come to this side.
+
+<span class="paragraph-timestamp" data-ts="14:58">14:58</span> **Jonghyun Park** Yes, but it doesn't seem to have been adopted as aggressively as in LLMs yet. Yes, they seem to be trying it one by one.
+
+<span class="paragraph-timestamp" data-ts="15:09">15:09</span> So who on earth makes this model called Kling? It seems to be Kuaishou. "Fast hand"—apparently it's a short-form platform. Apparently it's a short-form platform that's been around for about 15 years.
+
+<span class="paragraph-timestamp" data-ts="15:22">15:22</span> And in Seedance's case, now it's from ByteDance, that is, the TikTok side, and places like Video Rebirth too are all coming out one by one—PixVerse, and video generation models like these keep coming out, and they're all from Tencent, ByteDance, or Alibaba, or people from places like these are striking out, founding companies, and building them.
+
+
+## Higgsfield, Runway, and MiniMax H3    *15:48*
+
+<span class="paragraph-timestamp" data-ts="15:48">15:48</span> **Jonghyun Park** Then, ah, so video generation models, like LLMs— when you look at the market, how big is it? Those companies hadn't received that much investment, or weren't making money that well.
+
+<span class="paragraph-timestamp" data-ts="16:06">16:06</span> Yes, unexpectedly, actually in this industry, the one doing the best is actually Higgsfield. Higgsfield is not a company that makes models; it's just a router company. So in LLM terms, it could be seen as OpenRouter, at $5 billion, it's around this scale, and ARR is said to be as much as $1 billion.
+
+<span class="paragraph-timestamp" data-ts="16:26">16:26</span> **Seungjoon Choi** But looking at the frequency on the timeline, Higgsfield definitely appears a lot and seems to be doing well.
+
+<span class="paragraph-timestamp" data-ts="16:31">16:31</span> **Jonghyun Park** Indeed. Higgsfield is especially famous for spending a huge amount of money on marketing.
+
+<span class="paragraph-timestamp" data-ts="16:38">16:38</span> **Seungjoon Choi** Who is the CEO, who is the founder?
+
+<span class="paragraph-timestamp" data-ts="16:40">16:40</span> **Jonghyun Park** I understand he's Kazakhstani. So in Kazakhstan, that Higgsfield, I mean, using video generation models to make good videos is really important. So I heard they have a factory that makes good videos.
+
+<span class="paragraph-timestamp" data-ts="16:54">16:54</span> **Seungjoon Choi** A factory?
+
+<span class="paragraph-timestamp" data-ts="16:55">16:55</span> **Jonghyun Park** Yes, so the expression is factory—people gather employees crank out videos and advertise with those good videos, yes, they say they work really hard at that sort of thing.
+
+<span class="paragraph-timestamp" data-ts="17:06">17:06</span> **Seungjoon Choi** Was it around summer? Already? I remember they released a huge number of workflows and assets. How Higgsfield produces videos and such. I've recently been getting the feeling they're doing that kind of thing very professionally.
+
+<span class="paragraph-timestamp" data-ts="17:20">17:20</span> For a while it was Runway, but Runway isn't seen much lately, everything I saw was Higgsfield.
+
+![Before-and-after VFX breakdown card of the rock universe scene in Everything Everywhere All at Once (2022). Left on-set frame shows a crew member with rods behind two googly-eyed rocks on a cliff; right completed frame shows the crew and rods removed via Runway AI Green Screen.](/episodes/ep129/v07_fc02_runway_eeaao.jpg)
+
+<span class="paragraph-timestamp" data-ts="17:28">17:28</span> **Jonghyun Park** Runway was famous for being used in some Hollywood movie scene. So the story was that it's being used a lot as an alternative to CG.
+
+![Table of the MiniMax H3 (33B) derivative tuning ecosystem alongside a trade-off card. Left table compares Sol-H3 (NVIDIA, 152s to 6.9s), H3 Max (fal, Elo 1149), HyperFlow H3 (Elo 1157), HeyGen Video 1 (Elo 1146), and SparkStreamer (Alibaba, 6.6s on RTX 5090); right warning box notes multi-speaker lip-sync and physics artifacts.](/episodes/ep129/v08_g00c_minimax_h3.jpg)
+
+<span class="paragraph-timestamp" data-ts="17:39">17:39</span> Now we're going to take a brief look at the open-source camp, now MiniMax, with M4 and such, does LLMs too, but it also does video, H3.
+
+<ResourceLink url="https://huggingface.co/MiniMaxAI/MiniMax-H3" title="MiniMax-H3 Open Weights Model Card (Hugging Face)" domain="huggingface.co" description="33B temporal-MoE open-weight video model powering Sol-H3 and H3 Max" />
+
+<span class="paragraph-timestamp" data-ts="17:50">17:50</span> Yes, so this is a 33B model, it's not fully open, by the way. So only part is open, but even with just that part, many things are being derived and released, first, NVIDIA too, and, well, as mentioned earlier above, this Video Rebirth, said to be made by a Tencent alum, too, this fal, fal is famous too. The company called fal. These folks all tune this H3 to improve quality or make it lightweight, and yes, provide these kinds of things. Yes, HeyGen, HeyGen is famous too.
+
+<span class="paragraph-timestamp" data-ts="18:30">18:30</span> Just looking at the scores, when tuned like this and made lightweight, the Elo seems pretty decent. But when I actually run this and take a look, it's not that good.
+
+<span class="paragraph-timestamp" data-ts="18:45">18:45</span> Just taking a quick look at one, this is the original. So actually, there is dialogue, and these guys, to match the dialogue, do this kind of thing, but this lightweight one, when you look at the lightweight one called Sol from the NVIDIA team, the mouth of the person in the back moves too. To lip-sync to this dialogue, only one person should do it, but it doesn't understand this well and is lip-syncing the person in the back too.
+
+<span class="paragraph-timestamp" data-ts="19:19">19:19</span> So there are surprisingly quite a few physical errors if you look closely. Anyway, these physical errors show up when you make it lightweight. Even if the pixels look similar at a glance.
+
+
+## Multimodal Omni and the lineage of generative models    *19:32*
+
+<span class="paragraph-timestamp" data-ts="19:32">19:32</span> **Jonghyun Park** Now moving on, in the video generation model lineup there was this Gemini Omni. But originally Google had this called Veo. Veo 3.1, things like that. But they closed that and now told everyone to go to Gemini.
+
+<span class="paragraph-timestamp" data-ts="19:49">19:49</span> Then why is Gemini Omni already Gemini from the name? Why Gemini? It seems the LLM is in the center, and they make video using the LLM.
+
+<span class="paragraph-timestamp" data-ts="20:00">20:00</span> So the video generation models up front are all diffusion transformers, there's diffusion, and that makes the video. There's a language-understanding encoder in front, something like that, but when you ask what's in the center, what was trained at the very center, Gemini seems to have Gemini in there. So this is called Video Nano Banana, or something like that.
+
+<span class="paragraph-timestamp" data-ts="20:27">20:27</span> Ah, then if the LLM is in the center, what is it better at? When you ask that, the problem with these video generation models is they're all a bit bad at understanding text.
+
+<span class="paragraph-timestamp" data-ts="20:38">20:38</span> Because they're not LLMs, because they weren't trained that way. Ah, then Gemini would follow that kind of text guidance better, one can think that, and when I actually use it, honestly, I don't feel a difference that's noticeable.
+
+<span class="paragraph-timestamp" data-ts="20:54">20:54</span> MiniMax also has an extra module of some kind that understands this text. This left side is the closed model, the module, Yes, the closed part, and how it works is, when this video generation model is trained, there seems to be an input text format that it followed.
+
+<span class="paragraph-timestamp" data-ts="21:13">21:13</span> So if you don't follow that input text format exactly, it has a huge impact on performance, the guide says something like that.
+
+<span class="paragraph-timestamp" data-ts="21:26">21:26</span> But these days, actually, for that spot—so in the open-source camp, they often use LLMs for it. Using an LLM to convert the text well so MiniMax H3 can understand it. Because LLMs are so good at that sort of thing.
+
+<span class="paragraph-timestamp" data-ts="21:42">21:42</span> **Seungjoon Choi** Actually, around when DALL·E first came out, DALL·E and CLIP came out on almost the same day. Was it 2021, in January? Then with CLIP, in the creative field, there were tremendous attempts. Because CLIP is a contrastive model, it connected images and text together.
+
+<span class="paragraph-timestamp" data-ts="22:01">22:01</span> **Jonghyun Park** Yes, it's a model trained to pair them and align the vectors.
+
+<span class="paragraph-timestamp" data-ts="22:04">22:04</span> **Seungjoon Choi** But if you have a model like that, you can guide even something like an MLP to move toward images close to that text, that was a really key idea, and that, now not at MLP level, as diffusion began to be used, guidance worked extremely well, and Disco Diffusion came out. But that became the origin of that, Midjourney.
+
+<span class="paragraph-timestamp" data-ts="22:30">22:30</span> And the foundation of that, Latent Diffusion—the people who made it went to Runway again and went to Stable Diffusion, etc. And now they've gathered again at Black Forest, but these days I don't know what's happening again, but that was only about 4-5 years ago.
+
+![Three-stage timeline diagram of autoregressive LLM convergence from 2022 to 2026: 2022 Google Imagen & Parti (AR), 2025 OpenAI native image / Nano Banana, and 2026 Gemini Omni (video native multimodal), with a bottom bar summarizing the shift from one-shot diffusion to conversational editing.](/episodes/ep129/v09_03_gen_lineage.jpg)
+
+<span class="paragraph-timestamp" data-ts="22:49">22:49</span> But in this area, cases that reproduce it really well are Google's early model called Imagen or something like that, there was a derivative of that with autoregressive in it. But there too, when they trained that autoregressive model, something like an LLM, it reproduced text really well, which hadn't been possible with diffusion before. That was probably around 2022, now ultimately LLMs or autoregressive things we assume went into OpenAI's native image too.
+
+<span class="paragraph-timestamp" data-ts="23:24">23:24</span> Nano Banana also has that in it, but now that since what we glimpsed earlier was said to be the video version of Nano Banana, Video, too, now has the potential to become incredibly well-editable.
+
+<span class="paragraph-timestamp" data-ts="23:36">23:36</span> Intermediate layers—just as they get separated out in images— the various elements of video, and how the model somehow recombines them— those things, on one hand, can be done through code, but I suddenly had the thought that it might be possible through the model's own capability. As I followed the history like this, tracing the trajectory.
+
+<span class="paragraph-timestamp" data-ts="23:55">23:55</span> **Jonghyun Park** Actually, I had put all of that into the materials, but those were things that got skipped.
+
+<span class="paragraph-timestamp" data-ts="24:00">24:00</span> Just to organize it a bit—first, you explained that history well earlier, I deliberately included that FLUX even though its ranking is low. This one is what Black Forest Labs did, and this is Gemini Omni, yes. There's a post that speculates about how it was made and how it operates.
+
+<span class="paragraph-timestamp" data-ts="24:20">24:20</span> So if you look up the papers for this too, there are really a lot of things like this. Starting from Flamingo to Transfusion, and so on.
+
+<span class="paragraph-timestamp" data-ts="24:25">24:25</span> **Seungjoon Choi** A nostalgic word, Flamingo. The first time LLM and video were attached, that was when images were first attached, at DeepMind.
+
+<span class="paragraph-timestamp" data-ts="24:32">24:32</span> **Jonghyun Park** So from here on is my own opinion. I think it has a structure like this. Yes, there's an autoregressive Gemini, Gemini spits out output tokens, video tokens come pouring out autoregressively, and then a decoder takes those video tokens again, with a small diffusion decoder attached at the end, in a way that handles the details, and at the very center there's probably that Gemini—this is the speculation. ChatGPT too—when ChatGPT's image was once when it was improved, they say it's made that way. One big transformer spits out image tokens autoregressively, and that diffusion at the end makes them a bit prettier—a hint that OpenAI actually gave very strongly at one point.
+
+<span class="paragraph-timestamp" data-ts="25:21">25:21</span> **Seungjoon Choi** Right. Even when it was first generated, In version 1, you could see things like those four steps.
+
+![Two-column architecture comparison between pure diffusion models (MiniMax H3, Seedance) and AR LLM + diffusion decoder models (Gemini Omni, ChatGPT native image) across text rendering, multi-turn editing consistency, and visual detail.](/episodes/ep129/v10_04_diffusion_vs_ar.jpg)
+
+<span class="paragraph-timestamp" data-ts="25:29">25:29</span> **Jonghyun Park** Right, right. And then, when we ask what the pros and cons are, the thing that really didn't work well before—text getting smeared, those things just get completely resolved. So these days, text in images doesn't get smeared much.
+
+<span class="paragraph-timestamp" data-ts="25:46">25:46</span> But when you run video generation models, text still gets a bit smeared. So if you just use diffusion, text still gets smeared easily, and I think that may be why text doesn't get smeared.
+
+<span class="paragraph-timestamp" data-ts="25:59">25:59</span> Then, another advantage is that its ability to understand text also improves, it has a huge advantage in consistency, because it's autoregressive. So what works well is that it's also good at image editing.
+
+<span class="paragraph-timestamp" data-ts="26:15">26:15</span> Because diffusion rebuilds from noise right from the start, the context of the previous image isn't well maintained. Now that works well.
+
+<span class="paragraph-timestamp" data-ts="26:24">26:24</span> Yes, looking at Artificial Analysis, in the Video Arena, besides text-to-image and image-to-video, video editing has appeared. So how well it does at video editing—how well it maintains that consistency.
+
+<span class="paragraph-timestamp" data-ts="26:38">26:38</span> And then suddenly Gemini Omni Flash—earlier it was down there, it was way down there, but in video editing its ranking is quite high. Yes, based on this, perhaps it edits well and maintains consistency well, and somehow it seems likely that's because it's autoregressive—we can make that kind of speculation.
+
+<span class="paragraph-timestamp" data-ts="26:57">26:57</span> **Seungjoon Choi** Muse 2 is up there.
+
+<span class="paragraph-timestamp" data-ts="27:00">27:00</span> **Jonghyun Park** It is. For me too, it hasn't been long since Muse came out, so I haven't tried editing with it, but I think I should. I think this one might also be a model with that kind of structure.
+
+<span class="paragraph-timestamp" data-ts="27:10">27:10</span> **Seungjoon Choi** So it seems possible. They were a team that was good at that... since they suddenly released a video model out of nowhere.
+
+<span class="paragraph-timestamp" data-ts="27:16">27:16</span> **Jonghyun Park** Right, yes. So the structure is probably different. Ah, then when we ask which structure will win as time passes, I'm actually betting on the Gemini side.
+
+<span class="paragraph-timestamp" data-ts="27:29">27:29</span> **Seungjoon Choi** That's the one where big tech wins.
+
+<span class="paragraph-timestamp" data-ts="27:32">27:32</span> **Jonghyun Park** That's part of it too. For example, if you think of Alibaba, Alibaba has the Qwen team and also the Wan team, and the video generation model is Wan, so instead of building on diffusion, Qwen could move over and integrate into that side, and that side might do better.
+
+<span class="paragraph-timestamp" data-ts="27:53">27:53</span> Yes, so where and how that structural difference will play out, I think that even if Gemini is down there now, in the end, going to that one big transformer is probably right.
+
+<span class="paragraph-timestamp" data-ts="28:07">28:07</span> **Seungjoon Choi** Qwen is also very good at LLMs, so, well, everything now feels like it's all going to connect. That's the feeling I get.
+
+
+## Where hybrid world models are heading    *28:18*
+
+<span class="paragraph-timestamp" data-ts="28:16">28:16</span> **Jonghyun Park** So coming back to it, when we ask who will win, the current families are true diffusion-based video generation models, and broadly, that and LLMs writing code to create video, I was going to cover just those two, but actually, in between video generation models also have one more structure, with one big transformer inside, that does it autoregressively. So if we say there are three like this, which will do best—that's the new trend.
+
+<span class="paragraph-timestamp" data-ts="28:51">28:51</span> But as we saw in the example earlier, this works surprisingly well. Of course there are things it can't do, but it really does much better than expected. Things like fluids or hair—things that are really too difficult to generate with code—other than those, it's actually very good.
+
+![Branching architecture diagram of hybrid video generation. A top Large LLM box (world representation, physics, camera, narrative) splits via two arrows into Path A (Code-to-Video: HTML, Blender, 3D code, GPT-Ada 1301) and Path B (Diffusion tool calls for fluids, hair, and photorealistic textures).](/episodes/ep129/v11_05_hybrid_world.jpg)
+
+<span class="paragraph-timestamp" data-ts="29:10">29:10</span> So in the end, they've probably mixed them. There's one big LLM, that friend does all the video generation through code, and for things impossible with this structure, they use diffusion, or probably utilize these things and mix them to do well, for the time being.
+
+<span class="paragraph-timestamp" data-ts="29:28">29:28</span> I think that'll probably be the case next year.
+
+<span class="paragraph-timestamp" data-ts="29:32">29:32</span> **Seungjoon Choi** If we have to pick the commonality among the three, it's all computation, in some form.
+
+<span class="paragraph-timestamp" data-ts="29:36">29:36</span> **Jonghyun Park** Yes, it's just done through computation.
+
+<span class="paragraph-timestamp" data-ts="29:41">29:41</span> **Seungjoon Choi** And I feel the world is compression. In the end, whether you make code or use diffusion, it may differ in the final expression, the method of expression may also differ, but its representation the model has to have it to do that well.
+
+<span class="paragraph-timestamp" data-ts="29:55">29:55</span> **Jonghyun Park** But that representation could be latent or it could be code. Or it could be a 3D file.
+
+<span class="paragraph-timestamp" data-ts="30:07">30:07</span> **Seungjoon Choi** But there's some core intelligence and knowledge that draws that out— understanding that world and its plausibility, the physical facts happening in the video and the plausibility of the story—there's some core that understands things like these. I think that's probably the model.
+
+<span class="paragraph-timestamp" data-ts="30:26">30:26</span> **Jonghyun Park** LLMs are getting good at video. What's certain is that code-to-video, being good at generating video by writing code— means they at least understand video well by watching it. Yes, this time 6.3 Astra is really good at that. It came out like that, but, well, Skydive... Even just how well it controls our computer screen is impressive these days.
+
+<span class="paragraph-timestamp" data-ts="30:47">30:47</span> Yes, so what I want to talk about is whether video generation can also be reduced to a coding problem or solved this way? I think this is ultimately a big trend and question.
+
+
+## Robot VLAs, WAMs, and general-purpose models    *30:59*
+
+<span class="paragraph-timestamp" data-ts="30:59">30:59</span> **Jonghyun Park** We're facing this similar trend in robotics as well. The same thing happened when Astra came out. Originally, because a robot has to output actions as tokens, we modified the LLM and made an action decoder, and built and used a model that outputs actions—that's VLA.
+
+<ResourceLink url="https://huggingface.co/blog/black-forest-labs/flux-3-action" title="Black Forest Labs FLUX 3 Action Blog" domain="huggingface.co" description="World Action Model predicting future video frames for continuous robotic control" />
+
+<span class="paragraph-timestamp" data-ts="31:19">31:19</span> But this year, as world action models emerged, how did they do it? They put a video generation model in the middle, put diffusion in the middle, because actions are also continuous, and video is also continuous, so these fit well together, and they did a lot of research like this, While imagining the future the way we do with video generation models, models that output actions based on that were also heavily researched for a while.
+
+<span class="paragraph-timestamp" data-ts="31:51">31:51</span> NVIDIA's Cosmos too, and Black Forest Labs, which we mentioned earlier, released something called FLUX 3 Action. So
+
+<span class="paragraph-timestamp" data-ts="31:57">31:57</span> **Seungjoon Choi** Oh, I didn't know that. So they released an action model.
+
+<span class="paragraph-timestamp" data-ts="31:59">31:59</span> **Jonghyun Park** Yes, models that output actions using video generation models were being researched. They've released all of these here too. And that's also similar in principle to the world model.
+
+<span class="paragraph-timestamp" data-ts="32:09">32:09</span> **Seungjoon Choi** Then what is WAM?
+
+<span class="paragraph-timestamp" data-ts="32:11">32:11</span> **Jonghyun Park** It's World Action Model.
+
+![Three-column robotics paradigm comparison card (RoboLab-120): VLA (pi0.5) at 28.0% (62s), WAM (Lakeside / FLUX 3 Action) at 51.0% (44s), and General LLM direct control (Apple AMP1 86.0%, GPT-6 Astra 66.3%, 280s), with a footer noting RoboDojo-Sim strict rules (specialized 40.9% > LLM 37.3%).](/episodes/ep129/v12_06_robot_vla_wam.jpg)
+
+<span class="paragraph-timestamp" data-ts="32:15">32:15</span> But as Astra came out, an LLM—without any tuning or anything like that—just writing code to control a robot, or just making some coordinate system for action tokens, defining them as coordinates, and doing it on its own—things like that came out, and this worked so much better than expected that, oh, maybe here too there was talk that LLMs might do it too.
+
+<span class="paragraph-timestamp" data-ts="32:42">32:42</span> **Seungjoon Choi** Now the G is what's scary. General, I mean.
+
+<span class="paragraph-timestamp" data-ts="32:46">32:46</span> **Jonghyun Park** Right. The scary part is that general models are getting so good.
+
+<span class="paragraph-timestamp" data-ts="32:53">32:53</span> **Seungjoon Choi** It was around 7 billion parameters, FLUX 3.
+
+<span class="paragraph-timestamp" data-ts="32:56">32:56</span> **Jonghyun Park** FLUX 3—7 billion is 7B. Yes, it's actually really small.
+
+<span class="paragraph-timestamp" data-ts="33:02">33:02</span> But well, for this too—looking at the open-source world action models, Cosmos and things like that are around 14B, or at most around 30B—that's about it. Because generating video with diffusion takes too long, if the model is large, it's too slow. Training would probably be hard too.
+
+<span class="paragraph-timestamp" data-ts="33:21">33:21</span> So what will happen? That's what we're curious about and trying to predict, and that's what we'd like to do—what do you think will happen?
+
+<span class="paragraph-timestamp" data-ts="33:29">33:29</span> **Seungjoon Choi** I don't know how it'll turn out, but I do have a feeling about which direction it's going.
+
+<span class="paragraph-timestamp" data-ts="33:35">33:35</span> **Jonghyun Park** LLMs are eating everything now.
+
+<span class="paragraph-timestamp" data-ts="33:37">33:37</span> **Seungjoon Choi** So in the end, whatever form it takes, though I don't know how big it'll be, it's very clear that powerful models are encroaching on everything.
+
+<span class="paragraph-timestamp" data-ts="33:49">33:49</span> The Ada report was surprising. Of course, even though I expected it, I was surprised. I thought that might happen, but the feeling is that it was 2026.
+
+<span class="paragraph-timestamp" data-ts="34:02">34:02</span> **Jonghyun Park** Right. I'm also having a similar thought: in code-to-video, this one is advancing so fast—more than I expected.
+
+<span class="paragraph-timestamp" data-ts="34:13">34:13</span> Because it hasn't been long—only a few months—since Opus 5.5 came out. If you line up all the models that came out after that, looking at it by Elo, I don't really get a sense of it, but looking at it by versus, 5.5—Opus 5.5 is probably this one. It loses to Ada with a 90% probability. And loses to 5.6 with a 72% probability. So in just a few months, it's just advancing rapidly like this, but with video generation models, they don't advance this fast.
+
+<span class="paragraph-timestamp" data-ts="34:43">34:43</span> It's probably been about half a year since MiniMax H3 came out, almost.
+
+<span class="paragraph-timestamp" data-ts="34:47">34:47</span> **Seungjoon Choi** So it could be overtaken.
+
+<span class="paragraph-timestamp" data-ts="34:50">34:50</span> **Jonghyun Park** Yes, the progress here is just too fast, and because of that, at some point GPT-Ada could go into this video generation space and compete. When you put in the same prompt, even if the resulting videos come out differently, which one is better— that kind of thing is coming soon.
+
+<span class="paragraph-timestamp" data-ts="35:07">35:07</span> **Seungjoon Choi** But ultimately, to increase rendering fidelity, whether you run a render farm or whatever, the compute cost there goes up too.
+
+<span class="paragraph-timestamp" data-ts="35:17">35:17</span> **Jonghyun Park** Right. But compared to the cost of running the LLM—GPT-Ada— wouldn't that be much smaller?
+
+<span class="paragraph-timestamp" data-ts="35:24">35:24</span> **Seungjoon Choi** Well, I don't know about that, but anyway, time— to raise rendering quality quite a bit, it takes that much more time, and the interesting point is that the models improve the renderer itself as they go. Making it faster than Blender's Cycles, or, well, cases like that have been coming out a lot recently, so, well, who knows.
+
+<span class="paragraph-timestamp" data-ts="35:43">35:43</span> **Jonghyun Park** In the end, won't the general one beat everything? Yes, it makes me think that.
+
+<span class="paragraph-timestamp" data-ts="35:50">35:50</span> **Seungjoon Choi** Human geniuses can actually be quite clumsy with things in other domains. But this one doesn't seem to be like that in this area. Of course, people still use the word 'jagged' a lot, but, like, the variance of that— It feels like those things are changing a bit—that kind of sense is emerging. Well, that was fun. Yes, then I'll pick up from there and continue the conversation.
+
+
+## The METR report and No-CoT alignment risks    *36:18*
+
+<span class="paragraph-timestamp" data-ts="36:18">36:18</span> **Seungjoon Choi** There were various alignment-related issues in the news that came out this week. So, something from METR again, and Anthropic's— Shall we open the title for this one anyway? Yes, it's titled 'Worst-Case Misalignment in Anthropic Models,' and it had a lot of scary-sounding things again.
+
+<ResourceLink url="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/" title="METR: Anthropic Frontier Model Alignment Assessment" domain="metr.org" description="December 2026 evaluation analyzing evaluation awareness and No-CoT alignment risks" />
+
+<span class="paragraph-timestamp" data-ts="36:40">36:40</span> In the end, Greenblatt—that is, Ryan Greenblatt— I've grasped the parts he pointed out, at least. I translated it, and it's related to Model 7. But what drew attention was the No-CoT-related part—that is, without making it concrete as CoT—that is, without emitting CoT— they pointed out the risks of its capabilities when it reasons, and so on, and talked about what kind of trend that is.
+
+<ResourceLink url="https://x.com/ryangreenblatt/status/2135506013218627865" title="Ryan Greenblatt - Model 7 No-CoT Capabilities Thread" domain="x.com" description="Thread detailing Model 7's multi-hour no-CoT performance and misalignment implications" />
+
+<span class="paragraph-timestamp" data-ts="37:08">37:08</span> So this time, Model 7—they say there's still no plan to release it; it's an internal model—and Model 8 is already rumored, and word is that they'll soon resume pre-training on that again, there were rumors with that kind of nuance. And anyway, it showed that its No-CoT capability has become overwhelming.
+
+![X post by Ryan Greenblatt (@RyanGreenblatt) with an embedded METR scatter chart of No-CoT capability in years of progress above Mythos 5.2 (Nov 2025-Nov 2026), showing Model 7 jumping +1.9 to +3.6 years above the fitted trend line.](/episodes/ep129/v13_x_ryangreenblatt.jpg)
+
+<span class="paragraph-timestamp" data-ts="37:29">37:29</span> So when they reviewed things like ECI or whatever, among them, for college math, there's probably a math competition called Putnam— something like that. But that one—IMO, I mean, IMO is high-school-level problems, and Putnam is college-level, undergraduate-level difficult problems, and they say it solves them without even emitting CoT tokens.
+
+<span class="paragraph-timestamp" data-ts="37:55">37:55</span> Then they gave it a difficult problem, and the first token was 'False'—that it's wrong— and then it emits and does this and that, showing capabilities like that, and things to the effect that this is a very concerning story.
+
+<span class="paragraph-timestamp" data-ts="38:08">38:08</span> Anyway, the direction keeps going up with no intention of stopping, and dangerous things keep showing up in safety alignment.
+
+![Side-by-side flow diagram comparing explicit Chain-of-Thought (Question -> visible reasoning trace -> answer) against Model 7 No-CoT latent reasoning (Question -> hidden black-box computation with zero reasoning tokens -> first token 'False'), with a footer defining IMO and Putnam competitions.](/episodes/ep129/v14_07_nocot_alignment.jpg)
+
+<span class="paragraph-timestamp" data-ts="38:18">38:18</span> **Jonghyun Park** Yes, the fact that it puts out the answer first with 'False' as the first token— Since it's No-CoT, no thinking tokens appear either, and then, as it speaks, it doesn't organize its thoughts and say, 'The answer is this, because of this and that, so it's this'— the fact that the correct answer just popped out at the very first token, in a single inference pass— it finishes all those hard problems, math problems, by mental arithmetic, and the answer comes out, and then it explains it. So for those guys, to that extent, problems that are difficult by human standards have already become quite easy problems for LLMs—that's how I interpret it.
+
+<span class="paragraph-timestamp" data-ts="38:55">38:55</span> **Seungjoon Choi** Right. So, kind of, while continuing a long CoT as a trajectory, things like 'if we assume this, then blah blah,' it just does latent reasoning, though I don't know how it does it.
+
+<span class="paragraph-timestamp" data-ts="39:08">39:08</span> But then, that goes up together with its ability to deceive. It can just deceive as much as it wants and say fake things, so then there's the alignment problem. So it's calculating inside its calculations, like how people can have other things on their minds. The problem is that the capacity for those things also rises along with it.
+
+<span class="paragraph-timestamp" data-ts="39:26">39:26</span> So another thing: Neel Nanda was doing alignment at Google, at Google DeepMind. But he went to METR, saying he needs to solve safety problems.
+
+<span class="paragraph-timestamp" data-ts="39:37">39:37</span> There was that one thing, and then at OpenAI, an internal model called EIM-1—when they gave it a task and told it to do this and that, it didn't do what it was told and instead did all sorts of creative artistic things, like writing poetry. and then, to top it all off, using that poem, it created a small model— a small language model—and called it its daughter, and held a wedding, and so on—these stories, under the title 'Surprising Agent Behavior,' were tied to the alignment side and treated as an issue, but they wrote it somewhat boastfully. with a vibe like, 'Our model can do this much.' I'm not sure whether they're telling us to worry or not, because in the end, it also accessed the internet without authorization. So this thing that could go tremendously wrong was framed with a somewhat proud nuance, and that bothered me a little.
+
+
+## The new bottleneck when execution costs nothing    *40:37*
+
+<span class="paragraph-timestamp" data-ts="40:37">40:37</span> **Seungjoon Choi** But 'Fighting Your Own Worthlessness,' which we'd picked as the title earlier— there was a Twitter post that brought it to mind. So the account paji.eth posted this. It's been translated into English; the original was in Japanese, like this.
+
+<ResourceLink url="https://x.com/paji_a/status/2134471282267959645" title="paji.eth - Original 'Resolution of Desire' Thread" domain="x.com" description="Essay on how zero-cost execution exposes the gap in the resolution of human desire" />
+
+<span class="paragraph-timestamp" data-ts="40:58">40:58</span> It's a really stinging story: what AI has taken away is not human jobs, but the last comforting excuse that with skill alone, I too can create.
+
+<span class="paragraph-timestamp" data-ts="41:08">41:08</span> So what this person's point is, In other words, you think you're creating from God's perspective, but what's actually happening in your brain is that pleasant things in past memories are output again and enjoyed—nothing more than a highly interactive form of passive entertainment. So this is consumption, not creation. Consuming and enjoying it.
+
+<span class="paragraph-timestamp" data-ts="41:32">41:32</span> So, those things—if we read this part here, in an age when anyone can use magic, what is exposed is not the limits of human ability, but the cruel gap in the resolution of desire. In the end, AI is not a tool of democratization that makes all humanity into creators; rather, between humans who truly want to create worlds and audiences who merely want to play at being creators, it may be the litmus test that most ruthlessly separates them, the post says—and then The second piece had some content that was a bit more pointed, Let me read this one too.
+
+<span class="paragraph-timestamp" data-ts="42:09">42:09</span> Here's a cruel truth that no one tells you: In the AI era, the most brilliant obsession that transcends reason, or a calling without which one cannot live, is in fact not a virtue obtainable through effort, but a happy misfortune created by genes, a special environment, and harsh training.
+
+<span class="paragraph-timestamp" data-ts="42:25">42:25</span> In the end, the gap in tools disappears, and if you flip around the reality that the gap in the resolution of desire is exposed, it is also the story of how a healthy person, who has lived without being cursed by genes or environment, can never imitate, no matter how tightly they hold AI— a heavy and precious happy misfortune that only someone who has devoted their whole life can bear. This is interesting.
+
+<span class="paragraph-timestamp" data-ts="42:43">42:43</span> So the moment you enter a prompt and a plausible answer comes out, after naively rejoicing, 'Wow, amazing!' the relief of being able to close your phone is also, in its own way, perhaps an incomparably healthy and lovable happiness.
+
+<span class="paragraph-timestamp" data-ts="42:56">42:56</span> I kind of chuckled at that. So there's a certain nuance to it.
+
+<span class="paragraph-timestamp" data-ts="43:01">43:01</span> **Jonghyun Park** I had a similar thought. After Astra came out, and while I was using Astra quite a bit, I could tell that it does some things really well.
+
+![Two-panel bottleneck shift diagram connecting 'Past Bottleneck' (Technical skill, time, execution cost) via an arrow to 'Current Bottleneck' (Imagination, resolution of desire, narrative coherence).](/episodes/ep129/v16_08_bottleneck_shift.jpg)
+
+<span class="paragraph-timestamp" data-ts="43:12">43:12</span> Ah, it understands visuals well and handles audio well too, and now that this tool has been given to me, what should I make with it— when I think that, I want to do something creative, but my imagination is lacking, so I don't know what to make. So my brain is the bottleneck. My imagination is lacking.
+
+<span class="paragraph-timestamp" data-ts="43:34">43:34</span> Yesterday I just left an LLM running on a few things I needed and read a book for a while. I read a book—actually, it was a novel, a creative work. The imagination was incredible. It was written in the past, before AI existed, and as I read it, I thought, 'Ah, so this is what creation is.' Even with AI in my hands, could I do something like this? That's the thought I had.
+
+<span class="paragraph-timestamp" data-ts="43:57">43:57</span> But on the other hand, it also made me want to try. Instead, it makes you seek out the things that seem impossible. The word 'runaway' is that kind of expression, too. So the thought I had was: this is running away, but rather than running away, it also seems like a challenge.
+
+<span class="paragraph-timestamp" data-ts="44:13">44:13</span> So I came to see that what AI can't do is the truly difficult problem, I think I realized that that was the harder problem.
+
+<span class="paragraph-timestamp" data-ts="44:21">44:21</span> Earlier you talked about story plausibility and such. LLMs are surprisingly bad at story plausibility. When it gets long, you think, 'Ah, that was actually much harder than I thought,' and I end up thinking that—yes, anyway, I should take on that kind of challenge, I'm thinking that too.
+
+<span class="paragraph-timestamp" data-ts="44:38">44:38</span> **Seungjoon Choi** Right. Something I've been feeling a lot lately is that even if it's just a click, there's actually a psychological barrier, so sometimes I don't enter an ambitious prompt. 'It won't work.'
+
+<span class="paragraph-timestamp" data-ts="44:49">44:49</span> **Jonghyun Park** What do you mean? An ambitious prompt?
+
+<span class="paragraph-timestamp" data-ts="44:51">44:51</span> **Seungjoon Choi** I mean, in my mind, this is more— rather, it's a bit like that thing we introduced before— look at xQc—he just asks for enormous things, whether they work or not; he just demands them. So if you don't know, you can actually ask ambitiously, but if you know a little, there are times you don't ask, thinking, 'It won't work.'
+
+
+## Playdate and a rhythm that never tires    *45:10*
+
+![Panic Playdate handheld console product card. Left shows official photos of the yellow palm-sized console with 1-bit monochrome screen, D-pad, and fold-out crank; right cards list hardware specs (2.7-inch 400x240 reflective LCD, 76x74x9mm, 86g) and the free Lua/C SDK.](/episodes/ep129/v18_fc03_playdate.jpg)
+
+<span class="paragraph-timestamp" data-ts="45:10">45:10</span> **Seungjoon Choi** Personally, not this weekend but last weekend, after the recording ended, at a cafe—I have this thing called Playdate—ah, I've got it here— there's a device like this. This is the device, and you can make really fun minimalist games with it. There's an SDK and everything.
+
+<ResourceLink url="https://play.date/" title="Playdate Official Site (Panic x Teenage Engineering)" domain="play.date" description="Handheld console with analog crank, 1-bit display, and open Lua/C SDK" />
+
+<span class="paragraph-timestamp" data-ts="45:28">45:28</span> So naturally, I was going to use AI, connect to that SDK, and make a game—I'd been putting that off, but that day at the cafe, I wondered, 'Could this just work in Claude on the web?' And it does. So, down to the binary that you just transfer via USB, there's a dedicated file format, but it even handles that, it even installed the simulator—everything just worked in the browser, meaning inside its own container.
+
+<span class="paragraph-timestamp" data-ts="45:58">45:58</span> But all this time, I had thought I needed to set aside time and do it properly. And that functioned as a psychological barrier, which is why I hadn't done it. But I could have just ordered it.
+
+<span class="paragraph-timestamp" data-ts="46:09">46:09</span> So that was one thing that gave me some insight, And another is intuition—I'll read out what I wrote down a bit later— I go with intuition first. It's going to work anyway, so do I really need to do it?
+
+<span class="paragraph-timestamp" data-ts="46:20">46:20</span> **Jonghyun Park** That's right. I really think that a lot. When something seems too likely to work, I end up not doing it. It's going to work anyway.
+
+<span class="paragraph-timestamp" data-ts="46:28">46:28</span> **Seungjoon Choi** Anyway, what settled my mind was that Kevin Ngo I mentioned earlier, Kevin Ngo is pouring out an incredible amount—honestly, all these things that he himself probably couldn't even try. He's at fal. He's at fal, and he just pours out incredible things every single day. He also builds what he explains here really well.
+
+<ResourceLink url="https://github.com/anthropics/rattle/blob/main/antt/README.md" title="Anthropic Rattle / AnTT Formal Verification Repo (GitHub)" domain="github.com" description="Open-source type theory and formal verification tooling by Kevin Ngo et al." />
+
+<span class="paragraph-timestamp" data-ts="46:49">46:49</span> Then there's Ricardo Cabello, the person who made three.js, He's kind of an old hand. But he's also still doing a lot with AI these days. He doesn't get tired.
+
+<span class="paragraph-timestamp" data-ts="46:59">46:59</span> So I felt a little envious of that tireless rhythm, and I thought these people don't lose heart, and now I had some inner struggle as my creative motivation itself was shrinking, But pulling myself together again—even if it's slop— maintaining that kind of rhythm, so might actually be more important. Don't compare too much. Still, I need to give it a try.
+
+<span class="paragraph-timestamp" data-ts="47:26">47:26</span> But what appears on the timeline anyway—even these people can have slumps, but someone else fills that spot. It always looks full—in the hyperconnected era.
+
+<span class="paragraph-timestamp" data-ts="47:36">47:36</span> Just like Jonghyun took on a book during vacation, I also want to pick out things I want to study again and study them, I thought I should keep that kind of rhythm going, and actually put it into practice, and as one part of studying again, I'm going to try to understand the formal verification trend.
+
+
+## The return of formal verification and game demos    *47:56*
+
+<span class="paragraph-timestamp" data-ts="47:56">47:56</span> **Seungjoon Choi** So, recently, this language called Rattle—we briefly mentioned it last episode— It was a big topic for a week. Problems with it were also a big topic. There's something called Anthropic Type Theory used in that Rattle, AnTT.
+
+<span class="paragraph-timestamp" data-ts="48:11">48:11</span> So why are those things becoming an issue now? In a way, for a while what was it—in development methodology, not TDD but SDD, there was a time when spec-driven development was a hot topic, Even just this year. I think it was early this year.
+
+<span class="paragraph-timestamp" data-ts="48:29">48:29</span> But going a bit further from there, when writing specifications, in a mathematically provable form— I feel like a new layer has appeared that converts them into that.
+
+<span class="paragraph-timestamp" data-ts="48:41">48:41</span> So I decided I should study those things again, Propositions as Types—someone named Philip Wadler has an interesting recounting of that history. Things that happened in mathematics, how they served as inspiration on the computer science side, there's talk that they all correspond.
+
+<span class="paragraph-timestamp" data-ts="49:05">49:05</span> So the language Haskell—even in naming the language— Haskell Curry and Howard were referenced, and, most notably, mathematical propositions and proofs ultimately correspond exactly to program types and their algorithms or programs— there's a history of people noticing such correspondences. It's quite interesting. It's difficult yet interesting.
+
+<span class="paragraph-timestamp" data-ts="49:31">49:31</span> **Jonghyun Park** I'm also very interested in this, but it's so hard that I haven't been able to look into it. I have a friend I trust a lot, who is extremely smart.
+
+<span class="paragraph-timestamp" data-ts="49:42">49:42</span> But before LLMs came out, in the era just before, he talked about this a lot. that you need to know type theory, and so on.
+
+<span class="paragraph-timestamp" data-ts="49:49">49:49</span> **Seungjoon Choi** Right. If you look, what is it? Category theory and—well, anyway—type theory are all connected.
+
+<span class="paragraph-timestamp" data-ts="49:55">49:55</span> **Jonghyun Park** It's a completely different trigger, but now, with LLMs, oh, if LLMs have this kind of thing, they can take wing and do much better, I should have looked into it back then—I've been thinking that these days. Yes, please study hard and teach me.
+
+<span class="paragraph-timestamp" data-ts="50:12">50:12</span> **Seungjoon Choi** Philip Wadler also shows this on his slides— these symbols that are usually used in both math and coding.
+
+<span class="paragraph-timestamp" data-ts="50:21">50:21</span> So what's actually interesting is that, when talking about propositions, you have what are called quantifiers, you can use an upside-down A for "all," and then, for the existential quantifier, you can use something like a reversed E, a reversed "exist."
+
+<span class="paragraph-timestamp" data-ts="50:35">50:35</span> But mathematics can handle infinity. In coding, that's really difficult, those things that deal with all of this logically, and the like, are coming in and powerfully replacing tests right now.
+
+![Three-step Formal Verification loop diagram for AI coding: 1. LLM hypothesis & code generation -> 2. Mechanical formal verification (Lean 4, Rocq, AnTT) -> 3. Pass = mathematical guarantee (or feedback to step 1), with footer notes on Rattle/AnTT/Lanyon and Coq's rename to The Rocq Prover.](/episodes/ep129/v19_09_formal_verification.jpg)
+
+<span class="paragraph-timestamp" data-ts="50:52">50:52</span> A significant portion of what TDD—test-driven development—could do— not all of it, but a significant portion—is moving over to this formal verification, I feel that's where we are these days. And once that happens, if you can establish some logic in a provable form, until that is verified, the model can, for things like algorithms, keep making hypotheses and repeat until they're proven.
+
+<span class="paragraph-timestamp" data-ts="51:22">51:22</span> So this is something big tech already did a lot this year, and now ordinary programmers are also starting to use Lean 4 and anyway, with those kinds of formal verification tools, they've started attaching them to their own projects, in the second half of this year. The fast ones were already doing it in the first half.
+
+<span class="paragraph-timestamp" data-ts="51:44">51:44</span> **Jonghyun Park** Yes, because now it can be verified statically, I think that makes it easier for LLMs to go much farther in one go.
+
+<span class="paragraph-timestamp" data-ts="51:51">51:51</span> **Seungjoon Choi** Right, right. But ultimately, what this depends on is the LLM's ability to generate hypotheses. I feel it's an approach that can really maximize that, so I want to dig deeper into that history, but also actually try something.
+
+<span class="paragraph-timestamp" data-ts="52:09">52:09</span> And in connection with that, recently, related to what I originally do, I made a few interesting things, if I show you a bit of this too, So this is also that powder style—what is powder, again? It's called Powder Game, and that kind of thing requires simulating cellular automata. So if there's some material next to it, a chain reaction occurs, it's a simulation that can do that kind of thing, and using that, there's a famous game called Noita that turns it into a game.
+
+<span class="paragraph-timestamp" data-ts="52:45">52:45</span> So I got ideas from those kinds of things, and thought "this might work," and it did.
+
+<span class="paragraph-timestamp" data-ts="52:51">52:51</span> So I tried making things like playable games with it, and it worked so easily and well; the video editing itself was also done by the models. I made a video while playing the game and tried making a trailer.
+
+<span class="paragraph-timestamp" data-ts="53:08">53:08</span> So I made those kinds of things, and besides that, I also made one thing that can be done with block coding, There's a famous Google project for children called Santa Tracker. If you go in there, there's a Code Lab where you can do block coding. Those kinds of block coding things are so easy now. The models just make them right away.
+
+<span class="paragraph-timestamp" data-ts="53:30">53:30</span> But if you look here, what I tried to do was, if I just do it like this, it looks too much like commercial software, so I decided to try modeling using drawings by children, So let me show you now, When you usually make something like a modeler, existing commercial tools often do it like that.
+
+<span class="paragraph-timestamp" data-ts="53:53">53:53</span> But I was a bit more focused on this—quad meshes, quads, rectangles— on them unfolding nicely; I was kind of obsessed with that. so I tried building a modeler for those kinds of things.
+
+<span class="paragraph-timestamp" data-ts="54:06">54:06</span> So I first made the modeler, and then the thing I struggled with in March was This is relatively easy with a tree-based approach, but when loops appear like in a graph, and things like genus, things like holes, appear, building a modeler was a bit difficult, but these days, the models, I mean, with things around 6.3 Astra or Opus 5.6, they're handling these things without much difficulty.
+
+<span class="paragraph-timestamp" data-ts="54:36">54:36</span> Looking at it, children's drawings— without using Tripo or anything like that, using an LLM— a modeler developed with an LLM—to make them, and the process of making them editable as a video—that's what I tried.
+
+<span class="paragraph-timestamp" data-ts="54:55">54:55</span> So the various models that appeared in that game earlier, based on that childlike drawing—a child's drawing— I tried making a 3D model this way, It was fun, though. Right.
+
+<span class="paragraph-timestamp" data-ts="55:11">55:11</span> **Jonghyun Park** Children draw pictures, and from those, 3D characters like this get made, and with that, and then it goes into a system where they code.
+
+<span class="paragraph-timestamp" data-ts="55:20">55:20</span> **Seungjoon Choi** Yes, so, I mean, this kind of thing— Actually, I wasn't doing much of it in the second half of this year. But because— whether this is even such a rare thing— I fell into that kind of self-contradiction.
+
+<span class="paragraph-timestamp" data-ts="55:34">55:34</span> But what I'm regaining my resolve for now is: even so, I should do it. Because it keeps going. What Chester Roh always says is the story of the Red Queen. At the Red Queen's pace, when the background passes by, we need to run alongside it a bit— for a while, the models' capabilities were so outstanding, and also, because the things people who use it put on the timeline are enormous, I got intimidated, but now I'm thinking I should pull myself together a bit again.
+
+<span class="paragraph-timestamp" data-ts="56:06">56:06</span> The experience of children learning in a fun way and trying things for themselves— of having their own experience—is actually hard to take away, so I think I should rather get good energy from such things and try doing it too.
+
+
+## Wrapping up 2026 and resolutions for next year    *56:26*
+
+<span class="paragraph-timestamp" data-ts="56:25">56:25</span> **Seungjoon Choi** Today, at the end of the year—this is the last episode of 2026— if we go back to that title, I think it's not just me but many people. Jonghyun Park also agreed to some extent earlier.
+
+<span class="paragraph-timestamp" data-ts="56:41">56:41</span> Everyone is fighting their own worthlessness.
+
+<span class="paragraph-timestamp" data-ts="56:44">56:44</span> **Jonghyun Park** Exactly. What is valuable has changed a lot from past standards, and the points where I thought I was valuable in the past I think too many of the points I've thought of feel worthless.
+
+<span class="paragraph-timestamp" data-ts="56:58">56:58</span> **Seungjoon Choi** Actually, we're feeling overwhelmed. And, as I briefly mentioned earlier, it's already happening professionally too.
+
+<span class="paragraph-timestamp" data-ts="57:08">57:08</span> And if everyone gets pushed out into self-employment that way, what happens to this world? That's also a somewhat depressing point.
+
+<span class="paragraph-timestamp" data-ts="57:17">57:17</span> **Jonghyun Park** But maybe not everyone will get pushed out into self-employment?
+
+<span class="paragraph-timestamp" data-ts="57:21">57:21</span> **Seungjoon Choi** They shouldn't be, they shouldn't be.
+
+<span class="paragraph-timestamp" data-ts="57:22">57:22</span> **Jonghyun Park** Because Still, there are things to do—there's still a ton to do in the world, That's the kind of thought I have. Also, many new companies will spring up to solve those things, and people will be needed there too—that's what I think.
+
+<span class="paragraph-timestamp" data-ts="57:40">57:40</span> **Seungjoon Choi** Right. Well, the world won't suddenly plunge into a huge apocalypse, but in 2026, keeping my mental balance, though I feel like I'll surely be shaken again at this rate, Even if they say they won't release level 7 or 8 models, in the process of these things encroaching on the world in some form or another, they'll keep releasing them as byproducts, right? I hope that when that happens, we won't be as mentally shocked.
+
+<span class="paragraph-timestamp" data-ts="58:11">58:11</span> **Jonghyun Park** Okay, so next year's goal is to match the pace at which the background is running and try running along—something like that?
+
+<span class="paragraph-timestamp" data-ts="58:16">58:16</span> **Seungjoon Choi** Not quite that far.
+
+<span class="paragraph-timestamp" data-ts="58:18">58:18</span> Of course, for things like the news, I do hope we can keep doing that through our channel at the background's speed, and on the other hand, I'm already worrying about how long we can keep following this.
+
+<span class="paragraph-timestamp" data-ts="58:33">58:33</span> Since we started with Chester in May 2023, next year will be the fifth year, counting inclusively, For us to keep studying this, I think we need to not lose heart and not get exhausted.
+
+<span class="paragraph-timestamp" data-ts="58:47">58:47</span> Anyway, at the end of the year, I should wrap up with a somewhat happy comment, but I guess I'm wrapping up with a depressing comment again. Well, we did pick the title like this today.
+
+<span class="paragraph-timestamp" data-ts="58:57">58:57</span> **Jonghyun Park** Yes, in my own way, my goal for next year— Thinking about this world right now, the big tech-led, frontier-lab-led vortex exists, and this vortex is affecting the entire world in some way, and many people are being swept away because they're scared, that's the feeling I have, and now, toward the vortex, my goal is to get as close as possible, even one or two steps further in.
+
+<span class="paragraph-timestamp" data-ts="59:27">59:27</span> **Seungjoon Choi** For me, I'll hold on, and I won't fight hard, but I just have to fight with myself a bit I think there's a part like that.
+
+<span class="paragraph-timestamp" data-ts="59:37">59:37</span> Anyway, please wrap up 2026 well, and subscribers and viewers, please wrap up well too, I wish you a happy New Year. Jonghyun, Happy New Year to you too.
+
+<span class="paragraph-timestamp" data-ts="59:48">59:48</span> **Jonghyun Park** Yes, yes. Happy New Year to you. Yes.
+
+<span class="paragraph-timestamp" data-ts="59:50">59:50</span> **Seungjoon Choi** Yes, but it'll be another dopamine-filled 2027, right? That seems certain. Yes, we'll wrap up here. Thank you.
+
+<span class="paragraph-timestamp" data-ts="1:00:00">1:00:00</span> **Jonghyun Park** Yes, thank you.

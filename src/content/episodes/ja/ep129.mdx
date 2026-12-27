@@ -1,0 +1,643 @@
+---
+episodeNumber: 129
+title: "GPT-Adaと折れない創作のリズム"
+description: "2026年12月26日に収録した今年最後のエピソードで、チェ・スンジュンさんとパク・ジョンヒョンさんの二人でお届けします。GPT-AdaとOpenAIのVoyagerプログラム、ピクセルを描く拡散モデルとコードで動画を作るLLM、Soraの撤退と中国の動画AI競争、ロボットにまで広がる汎用モデルを取り上げます。さらに、No-CoT能力とアライメントの問題、誰もが創れる時代にあらわになる「欲望の解像度」、Playdateと形式検証の学び直しを通じて取り戻していく、折れない創作のリズムについて語り合います。"
+publishedAt: 2026-12-27
+duration: "1:00:02"
+youtubeId: "HrVQ5GRuDdA"
+thumbnail: "https://i.ytimg.com/vi/HrVQ5GRuDdA/maxresdefault.jpg"
+notionUrl: "https://erucipe.notion.site/441d5c9e7e5980e9bce6f64e7d50f63d"
+articles:
+  - ai-video-models-2026
+hosts:
+  - チェ・スンジュン
+  - パク・ジョンヒョン
+chapters:
+  - time: "0:27"
+    title: "オープニング：自分の無価値さと闘う"
+  - time: "1:23"
+    title: "GPT-AdaとVoyagerプログラム"
+  - time: "3:44"
+    title: "Code-to-Videoの3Dデモ"
+  - time: "5:09"
+    title: "動画AIの二つの道：ピクセル vs コード"
+  - time: "9:16"
+    title: "Soraの撤退と中国の動画AI競争"
+  - time: "13:08"
+    title: "拡散モデルのMoEとサービング効率"
+  - time: "15:48"
+    title: "Higgsfield・RunwayとMiniMax H3"
+  - time: "19:32"
+    title: "マルチモーダルOmniと生成モデルの系譜"
+  - time: "28:18"
+    title: "ハイブリッド世界モデルの方向性"
+  - time: "30:59"
+    title: "ロボットのVLA・WAMと汎用モデル"
+  - time: "36:18"
+    title: "METR報告書とNo-CoTのアライメント脅威"
+  - time: "40:37"
+    title: "実行コストゼロ時代の新たなボトルネック"
+  - time: "45:10"
+    title: "Playdateと疲れないリズム"
+  - time: "47:56"
+    title: "形式検証の復権とゲームデモ"
+  - time: "56:26"
+    title: "2026年の締めくくりと来年の抱負"
+lang: "ja"
+alternateSlug: null
+series: "main"
+---
+
+## オープニング：自分の無価値さと闘う    *00:27*
+
+<span class="paragraph-timestamp" data-ts="00:27">00:27</span> **チェ・スンジュン** 収録をしている今日は12月26日、土曜日です。今年もう1本やることになりましたね。今日はロさんが席にいらっしゃらないのでジョンヒョンさんと二人で進行することにしました。
+
+<span class="paragraph-timestamp" data-ts="00:40">00:40</span> また一週間の間にすごいニュースが出てくるのでおそらくこの回で今年を締めくくることになりそうです。どうでしたか、ジョンヒョンさん、クリスマスはよく過ごされましたか？
+
+<span class="paragraph-timestamp" data-ts="00:51">00:51</span> **パク・ジョンヒョン** はい、私は家でただ本を読みながらゴロゴロして過ごしましたし、スンジュンさんはよく過ごされましたか？
+
+<span class="paragraph-timestamp" data-ts="00:58">00:58</span> **チェ・スンジュン** ええ、私もまあ今休みに入ったのでまあ溜まった仕事も少し片付けつつ、楽しく過ごしています。ただ、心は安らかではありませんでした。
+
+<span class="paragraph-timestamp" data-ts="01:10">01:10</span> タイトルが「誰もが自分の無価値さと戦っている」というドラマなのですが、そのタイトルについて、最近つい自分自身が考えてしまうんです。なので今日は後半にそういう話を少しする予定です。
+
+
+## GPT-AdaとVoyagerプログラム    *01:23*
+
+<span class="paragraph-timestamp" data-ts="01:23">01:23</span> **チェ・スンジュン** 今週もまた大きな話題がいろいろ出ましたよね。まあこれ、かなり話題になりましたよね、Adaというモデル？
+
+<span class="paragraph-timestamp" data-ts="01:33">01:33</span> **パク・ジョンヒョン** はい、しかも公開してくれないので、私ももう申請しておいたんですがまあ使ってみたいという気持ちはあります。
+
+<span class="paragraph-timestamp" data-ts="01:42">01:42</span> **チェ・スンジュン** ええ、それでこれは結局、Voyagerプログラムという新しいティアができたと言うべきでしょう。みんなが使えるように開放しているわけではないようですね。そうですよね？戦略自体が。
+
+<ResourceLink url="https://openai.com/index/voyager/" title="OpenAI Voyager プログラム公式発表" domain="openai.com" description="GPT-Adaおよびロボティクス・エンジニアリング特化の新ティア紹介" />
+
+<span class="paragraph-timestamp" data-ts="01:52">01:52</span> **パク・ジョンヒョン** はいはい、そうみたいですね。まあちょっと分かりませんね。B2Bで多くの問題をまとめて解決したいのか、そんなふうにも思います。
+
+<span class="paragraph-timestamp" data-ts="02:03">02:03</span> **チェ・スンジュン** ここで扱っているのもロボティクス、製品エンジニアリング、予測、ソフトウェアエンジニアリング、そういったものを全般的に扱うんですがグラフをざっと見たとき、今、私たちを驚かせたAstraはこの色ですよね？でもあそこにありますね。
+
+<span class="paragraph-timestamp" data-ts="02:21">02:21</span> とにかくまあ、ベンチマークを見ると、どれも一段上のものが出てきたケースがありましたし、
+
+<span class="paragraph-timestamp" data-ts="02:27">02:27</span> でもAdaが出てから数時間後にすぐOpus、やはり、じゃんけんで用意されていたOpus 5.6とSonnet 5.6を出しました。まあタイムラインにもすごいものが流れています。
+
+<ResourceLink url="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" title="Claude Opus 5.6 &amp; Sonnet 5.6 公式発表" domain="anthropic.com" description="3D・コーディング性能を強化したAnthropic次世代モデル発表" />
+
+<span class="paragraph-timestamp" data-ts="02:40">02:40</span> それで、これをここでちょっと流してみましょうか？これ、Alex Albertが話していたもの。それでOpus、これ何でしたっけ？今年の初めに4.5、4.5で。あのペリカンベンチをやったときはこうでした。でも今の5.6では映画のような光景が繰り広げられるんですよ。
+
+<span class="paragraph-timestamp" data-ts="03:06">03:06</span> これ、プロンプト自体は単純だと言っていましたが実はAlex Albertの話を聞いてみると、使えるツールを全部「使え」といった感じで、ちょっと細かい部分もまた入れてくれたみたいです。
+
+<span class="paragraph-timestamp" data-ts="03:20">03:20</span> ビデオモデル「Muse Video 2」というものも出たようですが私は知りませんでした。でも費用がこれは0.8ドルしかかからなかったのに、46秒ではるかにお金を費やすけれどAstra 6.3でこの程度の忠実性、3D再現性を実現できる方向性のようなものを見せてくれている気がします。
+
+<span class="paragraph-timestamp" data-ts="03:41">03:41</span> ジョンヒョンさん、何か作ってみたと言っていましたよね？
+
+
+## Code-to-Videoの3Dデモ    *03:44*
+
+<span class="paragraph-timestamp" data-ts="03:44">03:44</span> **パク・ジョンヒョン** 私も今度似たようなものを一度作ってみたんですが、Opus 5.6にもやらせてみてGPT-6.3 Astraにもやらせてみて、両方ともやらせてみました。
+
+<span class="paragraph-timestamp" data-ts="03:52">03:52</span> 私たちのチームが連載しているストーリーがあります。Instagramでリールを投稿しているドラマのようなものがあってそれを今度3Dで全部作ってその状況を再現させて、ゲームみたいに作ってみろと言ったらほぼ2、3回程度しかやっていないんです。
+
+<span class="paragraph-timestamp" data-ts="04:10">04:10</span> でも回す時間はだいたい20時間かかったんです。はい、そのくらい時間がかかって、こんな映像が出たんです。
+
+<span class="paragraph-timestamp" data-ts="04:18">04:18</span> それで、ああ、こういうのが本当にできるんだなと。私も今度こういうゲームを…ちょっと物足りない部分もなくはないですがまだ、これはもっと詰めればいいと思うし、こういうものを個人が作れる時代になったんだなと思ったんです。
+
+<span class="paragraph-timestamp" data-ts="04:31">04:31</span> **チェ・スンジュン** なんだかちょっと不気味なゲームみたいですね、雰囲気自体が。
+
+<span class="paragraph-timestamp" data-ts="04:35">04:35</span> **パク・ジョンヒョン** これは、戦争が起きた後のあのアポカリプスを背景にしたストーリーです。はいはい、ポストアポカリプスです。
+
+<span class="paragraph-timestamp" data-ts="04:44">04:44</span> **チェ・スンジュン** これ、さっきインタラクション可能な状態でしたっけ？
+
+<span class="paragraph-timestamp" data-ts="04:47">04:47</span> **パク・ジョンヒョン** あ、はいはい。これインタラクション可能です。こういうのを押してみると、これが何なのか、こんなふうに出てきて、まあただ設定資料集のようなものを作ろうとして作ったんです。それで
+
+<span class="paragraph-timestamp" data-ts="04:58">04:58</span> **チェ・スンジュン** こういうのをInstagramで連載されているんですか？
+
+<span class="paragraph-timestamp" data-ts="05:01">05:01</span> **パク・ジョンヒョン** はい、私たち創業した会社SudoCutで連載しています。
+
+
+## 動画AIの二つの道：ピクセル vs コード    *05:09*
+
+<span class="paragraph-timestamp" data-ts="05:09">05:09</span> **パク・ジョンヒョン** そういうのを見ながら、LLMと、それから元々のビデオ生成モデル、この二つを比較しながら調べてみたところこれは、よく見るベンチマークのArtificial Analysisです。
+
+<ResourceLink url="https://aifrontier.kr/ko/articles/ai-video-models-2026" title="AI動画生成モデルはどこまで来たか（2026年12月）" domain="aifrontier.kr" description="パク・ジョンヒョンによる2026年ピクセル・コード動画AI徹底比較記事" />
+
+<span class="paragraph-timestamp" data-ts="05:20">05:20</span> ここにもビデオベンチがあります。このビデオベンチを見ると上から見るとKling、Muse、Seedance、まあPixVerse、Wan、こんなふうにずらりと並んでいますが、全部今月出ました。
+
+<span class="paragraph-timestamp" data-ts="05:35">05:35</span> **チェ・スンジュン** Kling 4.5でアニメーションを作るのをいくつか見た気がします。
+
+<span class="paragraph-timestamp" data-ts="05:38">05:38</span> **パク・ジョンヒョン** ああ、そうですね。アニメーションを作るのはすごく得意です。
+
+![2026年動画AIの二大トラック比較図。左のトラック1（Diffusionピクセル生成）はKling 4.5（1269・45秒）からHappyWan（1197）の上位5種、右のトラック2（Code-to-Video）はGPT-Ada（1301・勝率85.4%）、Opus 5.6（1179）、GPT-6.3 Astra（1127）、Opus 5.5（897）を対比する。](/episodes/ep129/v02_g00_video_two_tracks.jpg)
+
+<span class="paragraph-timestamp" data-ts="05:42">05:42</span> 次に、ビデオ生成モデルはこの評価がすごく難しいんです。それでほとんどがこのElo、アリーナスタイルです。二つをA/Bテストに載せて、人がどちらに投票するか。Artificial Analysisでもこうした数字が出ていますがこの最も有名なサイトであるHiggsfield、はい、Higgsfieldのサイトではアリーナがすごくよくできているんです。
+
+<ResourceLink url="https://artificialanalysis.ai/video/leaderboard/text-to-video" title="Artificial Analysis Text-to-Video リーダーボード" domain="artificialanalysis.ai" description="Kling 4.5・Muse Video 2・Seedance 2.6等のブラインドElo順位表" />
+
+<span class="paragraph-timestamp" data-ts="06:08">06:08</span> そして先ほどお話ししてくださったのが、アニメーション、アニメーションのパートにすっと移るとこうしてぱっと変わるんです。Klingが本当にアニメーションをすごくうまくやる、と出ていて、かなり圧倒的にうまいですよね。
+
+<span class="paragraph-timestamp" data-ts="06:24">06:24</span> Klingがほぼ70〜80%の確率で他のモデルよりもう、必ず人が選ぶほどの差で、すごくうまいんです。
+
+![Higgsfield Code-to-Videoリーダーボードの散布図と順位表。左の対数グラフはタスク当たり平均クレジットとスコアを示しGPT-Adaが1301点で首位、右表は1位GPT-Ada（1301±35、勝率85.4%）から2位Opus 5.6（1179）、10位Gemini 4 Carbon（791）までのスコア・勝率・投票数を並べる。](/articles/ai-video-models-2026/c2v-leaderboard.png)
+
+<span class="paragraph-timestamp" data-ts="06:33">06:33</span> ここから移ってきたのですが、映像生成モデルではなくHiggsfieldにもこれが新しくできました。はい、ここでcode-to-video、LLMがコードを書いて、そのコードで映像をまた作る、先ほど私がお見せしたのも同じものでしたよね。ここでもGPT-Adaが圧倒的に1位になっています。
+
+<ResourceLink url="https://higgsfield.ai/arena" title="Higgsfield Arena（Code-to-Video ベンチマーク）" domain="higgsfield.ai" description="LLMがコードでレンダリングした動画を評価するCode-to-Videoアリーナ" />
+
+<span class="paragraph-timestamp" data-ts="06:53">06:53</span> それでGPT-6.3 Astraでさえ、これをすごくうまくやっていたんです。そして実はこれ、うまくやれるようになった瞬間がこのOpus 5.5が出てから、もう急にうまくなりました。この前後でまるで別のレベルにうまくなったんです。
+
+<span class="paragraph-timestamp" data-ts="07:07">07:07</span> でもそれ以降、今出ているモデルたちがぐんぐん性能を上げていてGPT-Adaまでこうして出てきたので、私もこれを試してみたい、という状況です。
+
+<span class="paragraph-timestamp" data-ts="07:20">07:20</span> **チェ・スンジュン** この方向は続けてハリウッド級へ、あるいはPixar級へ上がるまで。なぜならそれが可能だというのはすでに前例があるじゃないですか。人類がこれまでやってきた中に。モデリングコードでアニメーションを作り、映画を作ってきたわけですから実はそこまでヒルクライミングするのは自明に見えるんですよね。
+
+<span class="paragraph-timestamp" data-ts="07:44">07:44</span> **パク・ジョンヒョン** そうですね。ただ完全に無から有を生み出したCGのような場合はまあその程度のレベルはすでに人類が成し遂げたレベルなのでLLMも時間さえあれば、当然すべてやってくれるでしょう。
+
+<span class="paragraph-timestamp" data-ts="07:56">07:56</span> **チェ・スンジュン** もちろん、レンダリングではなく演出とか、何か感動を与えるポイントはまだ少し別の話ではありますが、方向性は明確に見える気がします。
+
+<span class="paragraph-timestamp" data-ts="08:07">08:07</span> **パク・ジョンヒョン** ここで思うポイントなんですが、これまで私たちが数学とかコーディングなどを考えてみるとRLVR、検証がうまくいくものだけが伸びるのだ、とそう言われてきましたが、果たしてこのビデオを作ることは検証がうまくいくからこれほどうまくいっているのかというとそうではない気がするんですよ。
+
+<span class="paragraph-timestamp" data-ts="08:30">08:30</span> **チェ・スンジュン** 何かそれでも、プロキシがあるのではないでしょうか？
+
+<span class="paragraph-timestamp" data-ts="08:32">08:32</span> **パク・ジョンヒョン** それは合っている気がします。評価をするというのは合っている気がします。私もこれを作るとき、LLMができた映像を見てまた評価し、再びループを回すよう、当然やらせていました。
+
+<span class="paragraph-timestamp" data-ts="08:47">08:47</span> **チェ・スンジュン** それはまあ後半でも話すことではありますが、私は最近知人から聞いた中で、スタートアップの代表の方なんですが共同代表のお二人だけが残って、従業員を全員クビにしたそうです。つまり、デザインや企画、実際のコーディングとか、こうしたことを従業員と一緒にやっていたのですが、今は代表がすべて一人でできる状況になったので、これが何を意味するのか。
+
+
+## Soraの撤退と中国の動画AI競争    *09:16*
+
+<span class="paragraph-timestamp" data-ts="09:15">09:15</span> **パク・ジョンヒョン** 話を戻して、私は映像生成モデルからもう一度いこうと思っています。LLMで映像を作ることとビデオ生成モデルで映像を作るのが今は二つの流れになっている気がします。
+
+<span class="paragraph-timestamp" data-ts="09:28">09:28</span> Metaが突然、Muse Videoというのをこう、ぽんと出すとは思わなかったんです。残りは実はみんな中国の会社なんです。それでビデオ生成モデルは、中国の会社がすごくうまくやっていた。はい、今も同じです。
+
+<span class="paragraph-timestamp" data-ts="09:41">09:41</span> **チェ・スンジュン** その2024年初めの2月でしたか、Soraが出たじゃないですか。そのSoraのデモを、同じようにコードで作った人がいたんですよ。
+
+<span class="paragraph-timestamp" data-ts="09:49">09:49</span> **パク・ジョンヒョン** ああ、Soraのデモをですか？ああ、その映像を、デモ映像をですね…
+
+<span class="paragraph-timestamp" data-ts="09:53">09:53</span> **チェ・スンジュン** はい、同じように。つまりvice versaなんです。これで両方が互換し合っていて、モデルも両方とも良くなっていて。
+
+<span class="paragraph-timestamp" data-ts="10:00">10:00</span> **パク・ジョンヒョン** そのSoraの話もそういえばしようと思っていたのですが、Soraは終了しました。はい、公式にはcompute費用のせいで撤退したと言って、撤退したのですが、私もよく知らなかったので調べてみたところ、Soraチームはワールドモデルをやるチームとして、ロボティクス方面に移ったそうです。
+
+<span class="paragraph-timestamp" data-ts="10:20">10:20</span> 次に、また変わった点は何かというとここでも同じように、コンテキストウィンドウが伸びています。ここでは、映像というのは非常に情報量が多いので出力を何秒生成できるのか、これがかなり大きな制約だったんです。
+
+<span class="paragraph-timestamp" data-ts="10:35">10:35</span> 1回の inference でなかなか多くは作れなかったのですがこれがまあ今年の上半期にはみんな15秒水準だったのがいつの間にか今回出たモデルはほぼ全部45秒水準で出てきまして。それでこれも一気に伸びています。
+
+<span class="paragraph-timestamp" data-ts="10:50">10:50</span> ではこれがどうして急にこうなったのかというと先週も少し話していたそのスパースアテンション、疎なアテンション、こういったものが理由でそうなったのだろうと言っていました。
+
+![中国動画AI陣営と主要人事異動の図解。上段バナーはZhang DiのKuaishou KlingからAlibaba復帰・HappyWan統合を示し、下段2×2カードでAlibaba HappyWan、Kuaishou Kling 4.5 Preview（評価額150億ドル）、ByteDance Seedance 2.6、MiniMax H3・PixVerse・Video Rebirthを整理する。](/episodes/ep129/v03_g00b_china_video_map.jpg)
+
+<span class="paragraph-timestamp" data-ts="11:02">11:02</span> そしてまた不思議なことが一つあって、今回目を引くのが今1位、ずっと1位にいるモデルの名前が HappyWan なんです。でも Wan は元々 Alibaba から出たビデオ生成モデルでした。それで Wan 2.2 とか、Wan 3.0 とか、そんな感じで出ていたのになぜ Wan 4.0 とかそういうふうに出ず、名前が HappyWan で出たんだろう？
+
+<span class="paragraph-timestamp" data-ts="11:24">11:24</span> これがちょっと不思議だったので、これもリサーチさせてみたらAlibaba に映像を作るモデルのチームが2つあったそうです。それでその2つが、一つは Wan チームでもう一つはこの HappyHorse というのが元々あったのですが今回 HappyWan として作ったというのが、この2つが合わさったものだそうです。
+
+<span class="paragraph-timestamp" data-ts="11:44">11:44</span> **チェ・スンジュン** 今おっしゃった中で面白い表現は「リサーチさせてみた」というところですね。直感だけがあって、リサーチはさせるんですね。
+
+<span class="paragraph-timestamp" data-ts="11:51">11:51</span> **パク・ジョンヒョン** そうです。私はですね、気になったので、なぜこのネーミングをああしたのか？
+
+<span class="paragraph-timestamp" data-ts="11:57">11:57</span> どういうことかというと、この Zhang Di という人がいまして。とにかくこの Zhang Di という人が、その Kling、この Kling もさっき1、2位あたりにいましたよね。その Kling に行ってこのモデルを作っていて Alibaba に戻ったそうです。
+
+![Eloスコア差をブラインドA/B勝率に換算した横積み上げ棒グラフ。+7点（51%対49%）、+43点（56%対44%）、+107点（65%対35%、Kling 4.5対MiniMax H3）、+200点（76%対24%）、+307点（85%対15%、Kling 4.5対Veo 3.1）の5段バーと下段の注意点2枚を示す。](/episodes/ep129/v04_01_elo_scale.jpg)
+
+<span class="paragraph-timestamp" data-ts="12:15">12:15</span> ここでは benchmark のスコアがスコア差はすべて versus ベースの Elo だけで出るんですがElo スコアの差が実際にどれくらいの差かというとversus を付けてみたとき、Elo 差が100くらい出ると大体2対1、はい、66対33、まあそのくらいの差だそうです。10点未満の差なら、事実上同点と見ていいんだな。
+
+<span class="paragraph-timestamp" data-ts="12:40">12:40</span> そしてさっき話したように、価格もどんどん安くなっています。特に Seedance とかが結構高かったのですが、ほぼ半額、半額の半額、くらいの水準で最近のモデルは値付けしています。
+
+<span class="paragraph-timestamp" data-ts="12:54">12:54</span> **チェ・スンジュン** つまりモデルの inference のやり方かもしれないしただモデルが変わったのかもしれないですね。その性能を維持しながら、より軽量化されたり。
+
+<span class="paragraph-timestamp" data-ts="13:05">13:05</span> **パク・ジョンヒョン** これ一つ見ればいいんですけどね。
+
+
+## 拡散モデルのMoEとサービング効率    *13:08*
+
+<span class="paragraph-timestamp" data-ts="13:08">13:08</span> **パク・ジョンヒョン** ビデオ生成モデルは大体こんな感じになっています。入力として何かを入れると、まあ言葉で伝えても、画像を入れても、映像を入れても入れると diffusion モデルが回って、それから低画質で出た映像をもう一度上に上げるアップスケーラー、こういう2つがあるんです。
+
+<span class="paragraph-timestamp" data-ts="13:27">13:27</span> 価格差が出ているのを見る限りでは、この後段、はい、後段をうまく作ったのかもしれないし。それにこのベースモデル自体のモデルサイズが小さくなったのかもしれないし。
+
+<span class="paragraph-timestamp" data-ts="13:40">13:40</span> それからもう一つ言うと、ここは diffusion なので、diffusion はこのノイズを何ステップ除去するか、この inference を何回回すかによって、この品質がかなり変わるのですがこれをですね、どんどん回すと、つまりステップ数を通常 MiniMax H3 とかの場合、デフォルトのステップ数は50ステップです。inference を50ステップ回してようやく映像が1本ぽんと出るのですがそれを通常軽量化するときは、まあ10ステップだけで出るようにするとか、そうするとディテールが少し落ちるでしょうね。はい、そんな方式で減らすこともできるし。
+
+![動画ディフュージョン内部の時間軸MoE（専門家分割）2段階フロー図。左の前半専門家（Step 0〜25）が大枠の構図と動きを作り、右の後半専門家（Step 25〜50）へ引き継いで質感や細部ディテールを仕上げる構造と、各ステップ活性パラメータ半減の効果を示す。](/episodes/ep129/v05_02_diffusion_moe.jpg)
+
+<span class="paragraph-timestamp" data-ts="14:15">14:15</span> それからこの中にも MoE が入っているんです。それでここでは MoE を、MiniMax とかの場合は半分でぱっと切って、0から25ステップまで回るやつがいて25から50ステップを回るやつがいます。つまりラフに絵を捉えるやつがいて後段でディテールを捉えるやつ、こんなふうにウェイトが分かれていることもあるんですがまあ LLM で歩んだその道をそのまま同じように、軽量化がどんどん進むんでしょうね。
+
+<span class="paragraph-timestamp" data-ts="14:43">14:43</span> モデルをサービングする立場としてはMoE を導入すれば、かなり価格を下げられるでしょう。なぜならどうせ GPU は大きいものを使うので、モデルが大きくなっても構わないからです。
+
+<span class="paragraph-timestamp" data-ts="14:55">14:55</span> **チェ・スンジュン** そうなんですね。MoE がこちらまで来ているとは知りませんでした。
+
+<span class="paragraph-timestamp" data-ts="14:58">14:58</span> **パク・ジョンヒョン** はい、でもまだ LLM ほどそんなに積極的に導入されている感じではないですね。はい、一つずつやろうとしている感じがします。
+
+<span class="paragraph-timestamp" data-ts="15:09">15:09</span> ではこの Kling というモデルは一体誰がやっているのかというとKuaishou のようです。『速い手』、これがそのショートフォームプラットフォームだそうです。15年ほどになるショートフォームプラットフォームだそうです。
+
+<span class="paragraph-timestamp" data-ts="15:22">15:22</span> そして Seedance のような場合も今はByteDance、つまり TikTok 側がやったものでそしてまあ Video Rebirth という、こういうところも一つずつみんな出てきているのですが、PixVerse、こんなふうに映像生成モデルを次々とみんな出てきているのですが、みんな Tencent とか ByteDance とか、まあ Alibaba とかこういうところから出た人たちが出てきて起業して作ったりしている。
+
+
+## Higgsfield・RunwayとMiniMax H3    *15:48*
+
+<span class="paragraph-timestamp" data-ts="15:48">15:48</span> **パク・ジョンヒョン** 次に、ああ、ではその LLM のように映像生成モデルは市場で見たときに規模がどれくらいなのかというとあの会社たちがそんなに莫大な投資を受けていたりお金をよく稼いでいたり、そういうわけではなかったんですよ。
+
+<span class="paragraph-timestamp" data-ts="16:06">16:06</span> ええ、意外にむしろこの業界で一番大きくうまくやっているのは、実はHiggsfieldです。Higgsfieldはモデルを作る会社ではなく、ただのルーター会社ですよね。だからLLMにおけるOpenRouterと見ることができると思いますが50億ドルで、まあこのくらいの規模になりARRが10億ドルにもなるそうです。
+
+<span class="paragraph-timestamp" data-ts="16:26">16:26</span> **チェ・スンジュン** でもタイムラインの頻度を見たとき、Higgsfieldが確かによく見かけて、うまくやっている気がします。
+
+<span class="paragraph-timestamp" data-ts="16:31">16:31</span> **パク・ジョンヒョン** そうですね。Higgsfieldは特にこのマーケティングにすごく多くのお金を使うことで有名な会社です。
+
+<span class="paragraph-timestamp" data-ts="16:38">16:38</span> **チェ・スンジュン** 代表は誰、創業者は誰ですか？
+
+<span class="paragraph-timestamp" data-ts="16:40">16:40</span> **パク・ジョンヒョン** カザフスタンの人だと認識しています。それでカザフスタンで、あのHiggsfield、つまり今、動画生成モデルを使って動画をうまく作ることがとても重要じゃないですか。それで、いい動画を作る工場があるそうですよ。
+
+<span class="paragraph-timestamp" data-ts="16:54">16:54</span> **チェ・スンジュン** 工場ですか？
+
+<span class="paragraph-timestamp" data-ts="16:55">16:55</span> **パク・ジョンヒョン** それで、ええ、つまり表現としては工場なんですけど、人々が集まって社員たちがどんどん動画を量産して、その良い動画で広告をして、ええ、そういうことをすごく熱心にやっているそうです。
+
+<span class="paragraph-timestamp" data-ts="17:06">17:06</span> **チェ・スンジュン** 夏ごろでしたっけ、もう。そのワークフローとアセットをすごくたくさん公開していたのを覚えているんですよ。Higgsfieldでどうやって動画を制作しているのか。そういうこともすごく専門的にやっているなという印象を、最近ちょっと受けました。
+
+<span class="paragraph-timestamp" data-ts="17:20">17:20</span> しばらくはRunwayでしたけど、Runwayは最近あまり見かけなくて見えるのは全部Higgsfieldでした。
+
+![映画『エブリシング・エブリウェア・オール・アット・ワンス』（2022）岩宇宙シーンのVFXビフォー・アフター比較カード。左の現場写真には目玉付き岩の後ろにスタッフと操作棒が写り、右の合成後にはRunway AIグリーンスクリーンで人物と棒が消去されている。](/episodes/ep129/v07_fc02_runway_eeaao.jpg)
+
+<span class="paragraph-timestamp" data-ts="17:28">17:28</span> **パク・ジョンヒョン** Runwayはどこかのハリウッド映画のシーンに入ったことで有名でしたよね。それでCG方面で代替として多く入っている、という話でしたし。
+
+![MiniMax H3（33B）派生チューニング生態系の比較表と軽量化の代償カード。左表はSol-H3（NVIDIA・152秒→6.9秒）、H3 Max（fal・Elo 1149）、HyperFlow H3（1157）、HeyGen Video 1（1146）、SparkStreamer（Alibaba）の5種を列挙し、右枠はマルチ話者リップシンク誤作動と物理一貫性低下を示す。](/episodes/ep129/v08_g00c_minimax_h3.jpg)
+
+<span class="paragraph-timestamp" data-ts="17:39">17:39</span> ではオープン陣営をちょっとだけ見てみようと思うんですが今MiniMaxがM4という感じで、LLMもやりますけどこの動画もやっているんです、H3。
+
+<ResourceLink url="https://huggingface.co/MiniMaxAI/MiniMax-H3" title="MiniMax-H3 オープンウェイトモデルカード（Hugging Face）" domain="huggingface.co" description="33B時間軸MoE採用のオープン動画モデルと派生エコシステムの基盤" />
+
+<span class="paragraph-timestamp" data-ts="17:50">17:50</span> ええ、それでここは今33Bのモデルで全面公開ではないんです、その中でも。それで一部だけの公開でそれでもその一部だけでも多くのものが派生して出てきているんですが一つ目はNVIDIAでもそうだし、まあ先ほど上でTencent出身が作ったというこのVideo Rebirthもそうだしこのfal、falも有名ですよね。falという会社。こういう人たちがみんなこのH3をチューニングして品質を上げたりあるいは軽量化したりして、ええ、こういうものを提供します。ええ、HeyGen、HeyGenも有名ですよね。
+
+<span class="paragraph-timestamp" data-ts="18:30">18:30</span> スコアだけ見ると、こうやってチューニングしたとき、軽量化してなんだか良さそうに見えるんですよ、Eloが。でも実際に私がこれを回して一度見てみると、そんなに良くないんです、これが。
+
+<span class="paragraph-timestamp" data-ts="18:45">18:45</span> 一つだけちょっと見ると、これが今オリジナルなんです。じゃあもう、実はこれ台詞があって、台詞に合わせて彼らがこういうことをするんですけど、この軽量化したやつ、NVIDIAチームから出たSolという軽量化したやつを見るとここで後ろにいる人の口も一緒に動きます。この台詞にリップを合わせようと一人だけにすべきなのにこういうのをよく理解できず、後ろまで一緒にリップをしてしまっているんです。
+
+<span class="paragraph-timestamp" data-ts="19:19">19:19</span> だから物理的なエラーが思ったより結構あります、詳しく見てみると。とにかく、こういう物理的なエラーは軽量化したときに現れる。一見するとピクセルは似て見えても。
+
+
+## マルチモーダルOmniと生成モデルの系譜    *19:32*
+
+<span class="paragraph-timestamp" data-ts="19:32">19:32</span> **パク・ジョンヒョン** では次に移ると、動画生成モデルのラインナップにこのGemini Omniがあったんですよ。でも元々GoogleにはVeoというのがありました。Veo 3.1、みたいなのがあったんですよ。でもそれを閉じて全部Geminiに行けと、そう言ったんですよ。
+
+<span class="paragraph-timestamp" data-ts="19:49">19:49</span> じゃあGemini Omniは、なんで名前からもうGeminiなんですか。なんでGeminiなんだ？LLMが中央にあって、LLMを使って動画を作っているようでした。
+
+<span class="paragraph-timestamp" data-ts="20:00">20:00</span> だから、あの手前にある動画生成モデルはみんなDiffusion Transformer、Diffusionがあって、それが今動画を作るわけです。まあ前に言語を理解するエンコーダーがあって、まあこんな感じですがこの中央、一番真ん中に何で学習したものがあるかというとGeminiにはGeminiがあるようでした。だからこれは動画用のNano Banana、まあそう呼ぶそうです。
+
+<span class="paragraph-timestamp" data-ts="20:27">20:27</span> ああ、じゃあLLMが中央にあれば何がもっと得意なんだ？というと、この動画生成モデルたちの問題がみんなそのテキスト理解がちょっと苦手なんです。
+
+<span class="paragraph-timestamp" data-ts="20:38">20:38</span> なぜならLLMではないので、学習自体をそういうふうにしたわけではないので。ああ、じゃあGeminiはそういうテキストガイドをよりよく受けるんだな、と考えることはできますし、私が実際に使ってみると実は体感できるほどの差は感じられなかったんですよね。
+
+<span class="paragraph-timestamp" data-ts="20:54">20:54</span> MiniMaxも、このテキストを理解する何かモジュールのようなものがもう一つあるんですよ。この左が非公開モデルなんですが、モジュール、ええ、非公開の部分なんですが、どうなっているかというとこの動画生成モデルが学習されるとき守っていたような入力テキスト形式があったようでした。
+
+<span class="paragraph-timestamp" data-ts="21:13">21:13</span> それで、その入力テキスト形式を同じようにきちんと守らないと性能にものすごい影響がある、みたいな感じでガイドが書かれています。
+
+<span class="paragraph-timestamp" data-ts="21:26">21:26</span> でもまあ、最近は実はその役割には、だからオープン陣営ではLLMをよく使うんですよ。LLMで、あのMiniMax H3が理解できるようにテキストをうまく変換してあげる。LLMがそういうのをとても得意としているので。
+
+<span class="paragraph-timestamp" data-ts="21:42">21:42</span> **チェ・スンジュン** 実はこの最初にDALL·Eが出たころ、DALL·EとCLIPがほぼ同じ日に出ていたんですよ。2021年だったか、1月に。そうするとCLIPを使って、創作方面ではものすごい試みをしていたんです。CLIPがcontrastiveモデルなので、画像とテキストを一緒につなげたわけじゃないですか。
+
+<span class="paragraph-timestamp" data-ts="22:01">22:01</span> **パク・ジョンヒョン** ええ、ペアにしてベクトルを一致させるように学習させたモデルですよね。
+
+<span class="paragraph-timestamp" data-ts="22:04">22:04</span> **チェ・スンジュン** でもそういうモデルがあれば、もうMLPみたいなものもガイドしてそのテキストに近い画像の方向へ行ける、というのがとても中核的なアイデアで、それがもうMLPレベルではなくディフュージョンを使い始めて、すごくガイドがうまくいくようになってDisco Diffusionというのが出てきたんです。でもそれがあれの母体になったんですよ、Midjourney。
+
+<span class="paragraph-timestamp" data-ts="22:30">22:30</span> そしてその基盤となるLatent Diffusion、それを作った人たちがまたRunwayに行きStable Diffusionに行ったりしたんです。そして今はBlack Forestでまた集まったんですが、最近はまたどうなるかはわかりませんが、それがまだたった4〜5年なんですよ。
+
+![2022〜2026年の自己回帰（LLM）合流3段階カード。左から2022年Google Imagen・Parti（AR）、2025年OpenAIネイティブ画像・Nano Banana、2026年Gemini Omni（動画向け拡張）を並べ、下段バーで単発ディフュージョンから対話型ネイティブマルチモーダルへの転換を示す。](/episodes/ep129/v09_03_gen_lineage.jpg)
+
+<span class="paragraph-timestamp" data-ts="22:49">22:49</span> ところが、ここでこういうのをすごくうまく再現するケースはGoogleの初期にImagenというモデルとか、まあそういうのがあったんですがその派生形としてautoregressiveが入ったものがあったんです。でもそこでもそのautoregressiveモデル、LLMに似たものを育てたらテキストをすごくよく再現できて、これまでディフュージョンではできなかった再現ができたんですよ。それがたぶん2022年ごろのことなんですが今、結局LLMまたはautoregressiveなものがOpenAIのネイティブ画像にも入ったと私たちは推測しているじゃないですか。
+
+<span class="paragraph-timestamp" data-ts="23:24">23:24</span> Nano Bananaにもそういうのが入って、でも今それをさっきちらっと見えたのが動画用Nano Bananaだと言っていたので映像も今、信じられないくらい編集がうまくできる可能性がありますね。
+
+<span class="paragraph-timestamp" data-ts="23:36">23:36</span> 中間レイヤー、画像で分かれるように映像の多様な要素を、モデルがどうにか再構成するといったことが、一方ではコードでそれができるけれどモデル自体の能力でできるだろうなという考えがふと思い浮かびました。その歴史を、こうやって軌跡をたどってくると。
+
+<span class="paragraph-timestamp" data-ts="23:55">23:55</span> **パク・ジョンヒョン** 私、実は資料に全部入れておいたんですけど、スキップした内容だったんですよ。
+
+<span class="paragraph-timestamp" data-ts="24:00">24:00</span> 少し整理すると、まずさっきその歴史をうまく話してくださいましたが私、わざとそのFLUXを入れておいたんですよ、これが順位は低いのに。ここが今Black Forest Labsでやったもので、これがGemini Omniで、はい。どう作られ、どう動作しているかを推測する文章があるんですよ。
+
+<span class="paragraph-timestamp" data-ts="24:20">24:20</span> だからこれも論文を探してみると、こういうのが本当にすごくたくさんあります。Flamingoから始まってTransfusion、まあ。
+
+<span class="paragraph-timestamp" data-ts="24:25">24:25</span> **チェ・スンジュン** 懐かしい言葉Flamingo。LLMと動画が初めてくっつ、画像が初めてくっついたやつですよね、DeepMindで。
+
+<span class="paragraph-timestamp" data-ts="24:32">24:32</span> **パク・ジョンヒョン** それでここからは私の考えです。私はこういう構造だろうと思っています。はい、autoregressiveにGeminiがあってGeminiが出力トークンを吐き出すんですがautoregressiveに動画トークンがずらっと出てきて、動画トークンをまたデコーダーが、最後に小さなディフュージョンデコーダーが付いてそれをディテールを整える方式で処理して、一番中央におそらくそのGeminiがあるだろう、というのが推測ですね。ChatGPTも、ChatGPTの画像が一度改善されたとき、そうやって作られるんだと。one big transformerがautoregressiveに画像トークンを吐き出してそれを最後にディフュージョンが少し綺麗にするんだというヒントを実はOpenAIがとても強力なヒントを与えたことがあったんですね。
+
+<span class="paragraph-timestamp" data-ts="25:21">25:21</span> **チェ・スンジュン** そうですね。最初に生成されるときにもそういう4段階のようなものが見えていたんですよ、そのバージョン1では。
+
+![ディフュージョン専用モデル（MiniMax H3・Seedance等）とAR（LLM）＋ディフュージョンデコーダ（Gemini Omni・ChatGPTネイティブ画像）の2段比較カード。文字描画、連続編集の一貫性、仕上げディテールの3項目を対比する。](/episodes/ep129/v10_04_diffusion_vs_ar.jpg)
+
+<span class="paragraph-timestamp" data-ts="25:29">25:29</span> **パク・ジョンヒョン** そうですね、そうですね。それで、ではどんな長所と短所があるかというと昔本当にうまくいかなかった、あの文字が潰れるやつ、そういうものが一気に解決されちゃうんですよ。だから最近は画像の文字があまり潰れないじゃないですか。
+
+<span class="paragraph-timestamp" data-ts="25:46">25:46</span> それが動画生成モデルを回してみると、文字がまだ少し潰れます。だからただディフュージョンでやると、まだ文字がよく潰れるのに文字が潰れないのはそういう理由じゃないかな、そんな考えが浮かびます。
+
+<span class="paragraph-timestamp" data-ts="25:59">25:59</span> 次にまたどんな長所があるかというと、そのテキストを理解する能力も上がるけれどこの一貫性にすごい長所があるんですよ、autoregressiveだから。それで何がうまくいくかというと、画像も画像編集がうまくできるんです。
+
+<span class="paragraph-timestamp" data-ts="26:15">26:15</span> つまり、ディフュージョンはそもそもノイズから作り直すものなので前にあった画像の文脈がうまく維持されないんですよ。今はそれがうまくいくんです。
+
+<span class="paragraph-timestamp" data-ts="26:24">26:24</span> はい、Artificial Analysisを見ても、このビデオアリーナにテキスト・トゥ・イメージやイメージ・トゥ・ビデオに加えて、動画編集ができました。だから動画編集がうまくいくか、その一貫性をどれだけうまく維持できるか。
+
+<span class="paragraph-timestamp" data-ts="26:38">26:38</span> それから急にGemini Omni Flashが、さっきまでは下のほうにあったのに、下のほうにあったのに動画編集では順位がかなり高いですよね。はい、こういうのを踏まえると、おそらく編集がうまくできて、一貫性の維持も得意なのは、なんとなくautoregressiveだからじゃないか、そんな推測ができるようになります。
+
+<span class="paragraph-timestamp" data-ts="26:57">26:57</span> **チェ・スンジュン** Muse 2が上のほうにありますね。
+
+<span class="paragraph-timestamp" data-ts="27:00">27:00</span> **パク・ジョンヒョン** そうですね。これは私も、Museが出てからまだすごく日が浅いので編集はやってないんですけど、やってみようと思います。これももしかするとそういう構造のモデルかもしれないという考えが浮かびますね。
+
+<span class="paragraph-timestamp" data-ts="27:10">27:10</span> **チェ・スンジュン** つまり可能性がありそうに見える。それが得意なチームだった…急に動画モデルを電撃リリースしたわけだから。
+
+<span class="paragraph-timestamp" data-ts="27:16">27:16</span> **パク・ジョンヒョン** そうですね、はい。だからおそらく構造が違うでしょうし。ああ、それなら時間が経ったらどの構造が勝つようになるかというと私は実はGemini側に賭けているんですけどね。
+
+<span class="paragraph-timestamp" data-ts="27:29">27:29</span> **チェ・スンジュン** ビッグテックが勝つというやつですよね。
+
+<span class="paragraph-timestamp" data-ts="27:32">27:32</span> **パク・ジョンヒョン** それもありますけどね。まあ例えばAlibabaを考えると、AlibabaにはQwenチームもあってWanチームもあるんですが、今、動画生成モデルはWan、つまりディフュージョンをベースに作るのではなくQwenが移ってそっちに統合されて、そっちのほうがもっとうまくいくかもしれないわけじゃないですか。
+
+<span class="paragraph-timestamp" data-ts="27:53">27:53</span> はい、だからそういう構造的な違いが、どこがどうなるかというと、私は今はGeminiが下のほうにあっても、結局はあのone big transformerに行くのが正しいんじゃないかと思います。
+
+<span class="paragraph-timestamp" data-ts="28:07">28:07</span> **チェ・スンジュン** QwenもLLMがすごくうまくて、だからまあ全部今つながりそうな感じの感じですね。
+
+
+## ハイブリッド世界モデルの方向性    *28:18*
+
+<span class="paragraph-timestamp" data-ts="28:16">28:16</span> **パク・ジョンヒョン** それで話を戻すとですね。で、誰が勝つかというと、今の系統が本格的なディフュージョンベースの動画生成モデルと、私が大きく分けると、それと、LLMがコードを書いて動画を作るもの、この2つだけにしようと思ったんですけど、実はその間に動画生成モデルの内部にも、one big transformerでautoregressiveにやる構造がもう一つあるわけです。それで、こうして3つあるとすると何が一番うまくいくかというと、これが今の新しい流れですね。
+
+<span class="paragraph-timestamp" data-ts="28:51">28:51</span> でも、さっき例を見たように、思ったよりこれがすごくうまくいくんです。もちろんこれができないことはありますけど、本当に思ったよりすごくうまくやるんですよ。まあ流体とか髪の毛とか、こういう本当にコードをコードで生成するのがすごく難しいもの以外は、実はすごくうまくやるんですよ。
+
+![ハイブリッド動画生成アーキテクチャの分岐図。上段の大型LLM（物理法則・カメラ・物語の整合性理解）から2本の矢印が分岐し、左の経路A（Code-to-Video：HTML・Blender・3Dコード、GPT-Ada 1301点）と右の経路B（ディフュージョン呼び出し：流体・髪・肌の質感補完）へ接続する。](/episodes/ep129/v11_05_hybrid_world.jpg)
+
+<span class="paragraph-timestamp" data-ts="29:10">29:10</span> だからまあ結局はおそらく組み合わせたんじゃないかと思います。今、大きいLLMが一つあってそいつがコードで動画生成を全部やってこういう構造では不可能なものはディフュージョンを使ったりこういうものを活用して、混ぜてうまくやるようになるんじゃないか、当分は。
+
+<span class="paragraph-timestamp" data-ts="29:28">29:28</span> 来年はおそらくそうなると思います。
+
+<span class="paragraph-timestamp" data-ts="29:32">29:32</span> **チェ・スンジュン** 3つの共通点をあえて挙げるなら、どんな形であれ全部計算です。
+
+<span class="paragraph-timestamp" data-ts="29:36">29:36</span> **パク・ジョンヒョン** はい、ただ演算でやるだけです。
+
+<span class="paragraph-timestamp" data-ts="29:41">29:41</span> **チェ・スンジュン** それに世の中は圧縮だと思います。結局コードを作るにしてもまあディフュージョンを使ってやるにしても、最終的な表現によって違うかもしれませんけど、表現の仕方も違うかもしれませんけど、そのrepresentationはモデルが持っていてこそ、それをうまくやれるんですよ。
+
+<span class="paragraph-timestamp" data-ts="29:55">29:55</span> **パク・ジョンヒョン** でも、そのrepresentationというのがlatentかもしれないし、あるいはコードかもしれないわけです。まあ3Dファイルかもしれないし。
+
+<span class="paragraph-timestamp" data-ts="30:07">30:07</span> **チェ・スンジュン** でも、それを引き出す何か中核的な知能と知識を、その世界を理解して、その蓋然性を、その映像の中で起きる物理的な事実と物語の蓋然性、まあそういうものを理解する何か中核的なものがあるんですよね。それはモデルなんだろうという考えが浮かぶんですよ。
+
+<span class="paragraph-timestamp" data-ts="30:26">30:26</span> **パク・ジョンヒョン** LLMが動画をうまくやっている。確かなのはcode-to-video、コードを書いて動画を生成するのをうまくやるというのは少なくとも動画を見て、よく理解できているということなんですよ。はい、今回の6.3 Astraが、すごくよくできるとそういう形で今出たのですが、まあSkydiveがうちのコンピューターの画面をうまく制御するだけでも、今はすごいですよね。
+
+<span class="paragraph-timestamp" data-ts="30:47">30:47</span> はい、それで言いたいのは、今、映像生成というものもコーディングの問題に置き換えられたり、今こうやって解決されるのだろうか？これは結局、大きな流れと問いなのだと思います。
+
+
+## ロボットのVLA・WAMと汎用モデル    *30:59*
+
+<span class="paragraph-timestamp" data-ts="30:59">30:59</span> **パク・ジョンヒョン** こうした似た流れに、私たちはこのロボットでも同じように直面しているんです。これがAstraが出てきたことで、同じように起きたことですがもともとロボットは、アクションというトークンを出力しなければならないのでこれを、LLMを改造してアクションデコーダーを作ってアクションを出力するモデルを作って使っていたのが、今のVLAですよね。
+
+<ResourceLink url="https://huggingface.co/blog/black-forest-labs/flux-3-action" title="Black Forest Labs FLUX 3 Action 公式ブログ" domain="huggingface.co" description="未来映像予測から連続ロボット動作を制御するWAMモデルの解説" />
+
+<span class="paragraph-timestamp" data-ts="31:19">31:19</span> ところがこれも、今年はワールドアクションモデルが台頭してきてどうしたかというと、ビデオ生成モデルを真ん中に置いてディフュージョンを真ん中に置いて、なぜならアクションも連続的でビデオも連続的だから、今こういうのが合う、まあこういう研究が多く進められてきましたし、ビデオ生成モデルで、私たちが未来を想像するように未来を想像しながらそれでアクションを出力するモデルが、しばらくまた多く研究されていました。
+
+<span class="paragraph-timestamp" data-ts="31:51">31:51</span> NVIDIAのCosmosもそうでさっき話したBlack Forest LabsがFLUX 3 Actionというのを出したんですよ。だから
+
+<span class="paragraph-timestamp" data-ts="31:57">31:57</span> **チェ・スンジュン** あ、それは知りませんでした。アクションを出していたんですね。
+
+<span class="paragraph-timestamp" data-ts="31:59">31:59</span> **パク・ジョンヒョン** はい、ビデオ生成モデルでこうやってアクションを出力するモデルを研究していたんです。ここもこういうのを全部出しました。そしてそれは、そのワールドモデルとも似た理屈です。
+
+<span class="paragraph-timestamp" data-ts="32:09">32:09</span> **チェ・スンジュン** じゃあ、WAMって何ですか？
+
+<span class="paragraph-timestamp" data-ts="32:11">32:11</span> **パク・ジョンヒョン** ワールドアクションモデルです。
+
+![ロボット制御パラダイム3段比較カード（RoboLab-120基準）。左VLA（π0.5）28.0%（62秒）、中央WAM（Lakeside・FLUX 3 Action）51.0%（44秒）、右汎用LLM直接制御（Apple AMP1 86.0%・Astra 66.3%、280秒）を比較し、下段にRoboDojo-Sim厳格規則（専用40.9%＞LLM 37.3%）を付記する。](/episodes/ep129/v12_06_robot_vla_wam.jpg)
+
+<span class="paragraph-timestamp" data-ts="32:15">32:15</span> ところがAstraが出てきて、LLMがただ何かチューニングとかそういうのが何もなしに、ただコードを書いてロボットをコントロールするかあるいはただ、アクショントークンを、何か座標系のようなものを作って座標で定義してやるか、勝手にやるようなのが出てきてこれが思ったよりすごくうまくいって、あ、ここもLLMがやるんじゃないか、という話があったんです。
+
+<span class="paragraph-timestamp" data-ts="32:42">32:42</span> **チェ・スンジュン** もうGが怖いんですね。General、もう。
+
+<span class="paragraph-timestamp" data-ts="32:46">32:46</span> **パク・ジョンヒョン** そうですね。generalモデルがすごくうまくなるのが、もう怖いわけです。
+
+<span class="paragraph-timestamp" data-ts="32:53">32:53</span> **チェ・スンジュン** 70億パラメータ程度だったんですね、FLUX 3が。
+
+<span class="paragraph-timestamp" data-ts="32:56">32:56</span> **パク・ジョンヒョン** FLUX 3、70億なら7Bですよね。はい、すごく小さいんですよね、実は。
+
+<span class="paragraph-timestamp" data-ts="33:02">33:02</span> でもまあ、これも、ワールドアクションモデルも、公開されたものを見るとCosmosとかこういうのを見るとだいたい14B、まあ大きくてもせいぜい30B、この程度しかないんです。なぜならディフュージョンで映像を生成するのがすごく時間がかかるからモデルが大きいとまたすごく遅いんですよね。学習もたぶん大変でしょうし。
+
+<span class="paragraph-timestamp" data-ts="33:21">33:21</span> ではどうなるか、これが今私たちが気になっていて、予想もしたいのですがまあそういうことなので、どうなると思いますか？
+
+<span class="paragraph-timestamp" data-ts="33:29">33:29</span> **チェ・スンジュン** どうなるかは分かりませんが、ある方向へ進んでいるという感覚はあるわけです。
+
+<span class="paragraph-timestamp" data-ts="33:35">33:35</span> **パク・ジョンヒョン** LLMがもう全部を食っていっている。
+
+<span class="paragraph-timestamp" data-ts="33:37">33:37</span> **チェ・スンジュン** だから結局、どんな形であれ、規模は分かりませんが強力なモデルがすべてを侵食していっているというのが、すごく見えますよね。
+
+<span class="paragraph-timestamp" data-ts="33:49">33:49</span> Adaのレポートは驚きましたけどね。もちろん予想していたにもかかわらず、驚きました。そうなるだろうと思っていたのですが、それが2026年だったという感じなんですよね。
+
+<span class="paragraph-timestamp" data-ts="34:02">34:02</span> **パク・ジョンヒョン** そうですね。私も今、似たような思いがするのがcode-to-videoでのこの子の発展がすごく速いんですよ、これが思ったより。
+
+<span class="paragraph-timestamp" data-ts="34:13">34:13</span> なぜなら今Opus 5.5が出てから数か月しか経っていません。その後に出たモデルをずらっと並べて見るとですね。これが、あのEloで見るとそれほど実感が湧かないのですが、これをversusで見ると5.5が、Opus 5.5がたぶんこの子でしょう。Adaに90%の確率で負けます。5.6には72%の確率で負けて。だから数か月でこうやって一気にどんどん発展しているのにビデオ生成モデルの方に行くと、ここまで速くは発展しないんですよね。
+
+<span class="paragraph-timestamp" data-ts="34:43">34:43</span> MiniMax H3が出てからたぶん半年ほど経ったでしょう、ほぼ。
+
+<span class="paragraph-timestamp" data-ts="34:47">34:47</span> **チェ・スンジュン** だから追い越されることがあり得るわけですね。
+
+<span class="paragraph-timestamp" data-ts="34:50">34:50</span> **パク・ジョンヒョン** はい、ここの発展がまずすごく速くて、そうしているうちにある時点ではGPT-Adaがこのビデオ生成の分野に来て競争することもあるかもしれないと思います。同じプロンプトを入れたときに出てくるビデオが違う方式で出ても、どちらがより良いか、そういうのがもうすぐ来そうですし。
+
+<span class="paragraph-timestamp" data-ts="35:07">35:07</span> **チェ・スンジュン** でも、レンダリングの忠実性を高めようとすると、結局はレンダーファームを回すにしても何をするにしても、そこでまた演算コストが大きくなるんですよね。
+
+<span class="paragraph-timestamp" data-ts="35:17">35:17</span> **パク・ジョンヒョン** そうですね。でもそれは、LLMを、GPT-Adaを動かすコストに比べれば、ずっと小さいのではないでしょうか？
+
+<span class="paragraph-timestamp" data-ts="35:24">35:24</span> **チェ・スンジュン** それはまあ何とも言えませんが、とにかく時間はレンダリングの品質をかなり上げようとすると、またそれだけ時間がかかるのに面白いポイントは、そのレンダラー自体を改善しながらやっているんですよね、モデルたちが。BlenderのCyclesより速くしたりまあそういう事例が最近多く出てきているので、まあ何とも言えません。
+
+<span class="paragraph-timestamp" data-ts="35:43">35:43</span> **パク・ジョンヒョン** 結局はgeneralなものがすべてに勝つのではないか、はい、そう思わされます。
+
+<span class="paragraph-timestamp" data-ts="35:50">35:50</span> **チェ・スンジュン** 人間の天才はむしろ他のドメインのことはすごく苦手なことがあるんですよ。でもこの子はこの辺はそうではないみたいです。もちろんまだjaggedだという表現をよく使いますけど、その分散というかそういうものが少し変わってくるような感じが出てきます。さて、面白かったです。はい、では私も続けて、引き継いで話してみます。
+
+
+## METR報告書とNo-CoTのアライメント脅威    *36:18*
+
+<span class="paragraph-timestamp" data-ts="36:18">36:18</span> **チェ・スンジュン** 今週出たニュースの中に、アラインメント関連のいろいろなイシューがありました。それでMETRから何かまたAnthropicのあのこれを、とりあえずタイトルを開いてみましょうか？はい、'Worst-Case Misalignment in Anthropic Models'ということでまた怖い話のようなものをたくさんしていたんですよね。
+
+<ResourceLink url="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/" title="METR：Anthropic フロンティアモデル整合性評価報告" domain="metr.org" description="評価状況認識と潜在推論（No-CoT）リスクを分析した2026年12月報告" />
+
+<span class="paragraph-timestamp" data-ts="36:40">36:40</span> 結局、グリーンブラット、つまりRyan Greenblattが指摘してくれたことくらいは、私も少しは把握したんです。それを翻訳しておいたのですが、モデル7に関係するものです。でも注目したのはNo-CoT関連の、つまりCoTとして実体化せず、つまりCoTを吐き出さずには推論したときの能力などの危険性のようなものを少し指摘していたのですがそれがどんな推移なのか、そういう話をしました。
+
+<ResourceLink url="https://x.com/ryangreenblatt/status/2135506013218627865" title="Ryan Greenblatt - Model 7 の No-CoT 能力分析スレッド" domain="x.com" description="推論トークンなしで長時間課題を解くModel 7の事例とMETR傾向分析" />
+
+<span class="paragraph-timestamp" data-ts="37:08">37:08</span> それで今回はモデル7、まだ公開する計画がないという内部モデル、すでに噂になっているのがモデル8ですがそれが今また、pre-trainingを間もなく再開する、まあそういうニュアンスの噂が少しあったんです。そしてとにかく、No-CoTの能力が別次元になったことを示した。
+
+![Ryan Greenblatt（@RyanGreenblatt）のX投稿と添付のMETR No-CoT能力推移グラフ。横軸2025年11月〜2026年11月、縦軸Mythos 5.2比の進展年数で、Model 7が近似トレンド線から+1.9〜3.6年上方へ大きく飛び抜けている。](/episodes/ep129/v13_x_ryangreenblatt.jpg)
+
+<span class="paragraph-timestamp" data-ts="37:29">37:29</span> それでECIとか、まあつまりそういうものを検討してみたときこの中でたぶん大学数学ではPutnamという数学競技かまあそういう方面があるみたいです。でもそれが、IMO、つまりIMOは高校レベルの問題でPutnamは大学レベル、学部レベルの難しい問題だとするとそれを、あの、CoT tokenを吐き出さずに解くそうです。
+
+<span class="paragraph-timestamp" data-ts="37:55">37:55</span> 次に難しい問題を出したら、最初のtokenが'False'、それは誤りだ、そうしてから吐き出しながら、まあこんな感じで、そういうことの能力を示しながらこれは非常に懸念すべき話だということを。
+
+<span class="paragraph-timestamp" data-ts="38:08">38:08</span> とにかく方向性は、まあ止まるつもりもなく上がり続けていて、安全アラインメント問題で、危険なものが引き続き見られているということです。
+
+![明示的CoTとModel 7のNo-CoT潜在推論の対比図。左は質問入力→中間推論テキスト露出→正答出力、右は質問入力→非公開内部暗算（推論トークン0）→最初のトークン「False」出力の流れを示し、下段にIMO・Putnam競技の補足を入れる。](/episodes/ep129/v14_07_nocot_alignment.jpg)
+
+<span class="paragraph-timestamp" data-ts="38:18">38:18</span> **パク・ジョンヒョン** はい、最初のtokenで今'False'、こうやって答えを先に出すというのがNo-CoTだからthinking tokenも出ないし、その次に話しながら考えを整理して、答えがこうだからこう、ああだからこうだ、というのではなく正解が先にぱっと出たというのは、ただ最初のtoken、inferenceがたった一回であの難しい問題、数学の問題を暗算ですべて終わらせて答えが出て、その次に説明をしてくれる。だからあの子たちにとっては、それくらい、人間基準で難しい問題がLLMにとってはすでにかなり易しい問題になったと解釈できますね。
+
+<span class="paragraph-timestamp" data-ts="38:55">38:55</span> **チェ・スンジュン** そうですね。それで、ちょっとtrajectoryで長くCoTを続けながらこう仮定したときどうこう、みたいなことをただlatent reasoningをしてしまうわけです、どうやるかはわからないけど。
+
+<span class="paragraph-timestamp" data-ts="39:08">39:08</span> でもそうすると、欺瞞能力と一緒に上がるんですよね。いくらでも騙せて、偽って話せる、それでアラインメント問題です。つまり計算の中で計算する、人間も別の心を持つように。そういうものの能力もまた一緒に上がっていくのが問題なんですよね。
+
+<span class="paragraph-timestamp" data-ts="39:26">39:26</span> それでまたNeel NandaがGoogleでアラインメントをやっていて、Google DeepMindで。でもMETRに移りました、自分は安全問題を解かないといけないと言って。
+
+<span class="paragraph-timestamp" data-ts="39:37">39:37</span> そういうのが一つあって、それからOpenAIではEIM-1という内部モデルに、まあこういうことをしろと仕事をさせたら言われた仕事をせず、やたら創造的な芸術活動をして、詩を作ったりとかしたんですがそこからさらにエスカレートして、その詩で小さなモデルを作って、小さな言語モデルを作って娘と呼び、結婚式を挙げたりしたという話が、これが'Surprising Agent Behavior'という、アラインメント側とつながる問題として扱われていたんですが、ちょっと自慢げに書いてありました。うちのモデルはここまでやるんですよ、みたいな感じで。心配しろと言っているのかどうかわかりませんが結局、許可されていないインターネットアクセスもまたしたんですよ。それでこれがとんでもなく悪い方向に転びかねないことをちょっと誇らしげなニュアンスでやっていたのが少し引っかかりました。
+
+
+## 実行コストゼロ時代の新たなボトルネック    *40:37*
+
+<span class="paragraph-timestamp" data-ts="40:37">40:37</span> **チェ・スンジュン** でもさっきタイトルとして選んだ「無価値さとの戦い」を思い出すきっかけになったTwitterの投稿がありました。それでpaji.ethというアカウントがこの文章を投稿したんです。これは英語に翻訳されていますが、原文は日本語でした。
+
+<ResourceLink url="https://x.com/paji_a/status/2134471282267959645" title="paji.eth - 「欲望の解像度」原文スレッド" domain="x.com" description="誰もが魔法を使える時代に露呈する欲望の解像度格差についての論考" />
+
+<span class="paragraph-timestamp" data-ts="40:58">40:58</span> 本当に痛い話ですが、AIが奪ったのは人間の仕事ではなく、技術さえあれば自分も創作できるという、最後の慰めのような言い訳なのだ。
+
+<span class="paragraph-timestamp" data-ts="41:08">41:08</span> それでこの方のポイントは何かというとつまり、本人は神の視点で創造していると思っているが実際に脳で起きているのは、過去の記憶にある気持ちのいいものを再び出力して楽しむ、極めてインタラクティブな受動型エンターテインメントにすぎない。つまりこれは消費なんです、生成ではなく。それを消費して楽しむ。
+
+<span class="paragraph-timestamp" data-ts="41:32">41:32</span> それでそういうものが、ここでちょっとこの部分を読んでみると誰もが魔法を使える時代に暴かれるのは人間の能力の限界ではなく、欲望の解像度が持つ残酷な格差だ。結局AIとは、全人類を創作者にしてくれる民主化の道具ではなく本当に世界を創造したい人間と創作者ごっこを楽しみたいだけの観客を、最も冷酷に見分けるリトマス試験紙なのかもしれない、と言っていてですねその2つ目の文章は、少しだけより痛烈な内容がありましたがこれも一度読んでみますね。
+
+<span class="paragraph-timestamp" data-ts="42:09">42:09</span> 誰も教えてくれない残酷な真実ですがAI時代に最も輝く、理性を超越した執着やそれを作らずには生きていけない天職とは実は努力で得られる美徳ではなく、遺伝子と特殊な環境、過酷な修練が生み出した幸福な不幸にすぎない。
+
+<span class="paragraph-timestamp" data-ts="42:25">42:25</span> 結局、道具の格差がなくなり欲望の解像度の格差が暴かれるという現実も、裏返して見れば遺伝子や環境の呪いを受けずに生きてきた健康な人がいくらAIをしっかり握っていても決して真似できない、人生を丸ごと捧げた人だけが背負う、重くて貴重な幸福な不幸の物語なのだ。ここが面白いんです。
+
+<span class="paragraph-timestamp" data-ts="42:43">42:43</span> だからプロンプトを入力して、もっともらしい答えが出た瞬間「わあ、すごい！」と無邪気に喜んだあとスマートフォンを閉じられるその解放感もまた、それなりにこの上なく健康的で愛らしい幸福なのかもしれない。
+
+<span class="paragraph-timestamp" data-ts="42:56">42:56</span> ここでちょっとクスッと笑ったんですよ。だからちょっとニュアンスがあります。
+
+<span class="paragraph-timestamp" data-ts="43:01">43:01</span> **パク・ジョンヒョン** 私も似たことを考えたんですがAstraが出て、そのAstraをちょっと使いまくってみて、何がすごくうまくいくのかはわかります。
+
+![創作ボトルネック移行の2段図。左の「過去のボトルネック」（技術・時間・実行コスト）から矢印で右の「現在のボトルネック」（想像力・欲望の解像度・物語の整合性）へ移る対比を示す。](/episodes/ep129/v16_08_bottleneck_shift.jpg)
+
+<span class="paragraph-timestamp" data-ts="43:12">43:12</span> ああ、これがビジュアル理解もよくできて、オーディオもよくて、自分に道具が与えられたけど、これで何を作ろうと思ったとき、創造的な何かをしたいのに想像力が足りなくて何を作ればいいかわからないんです。つまり私の頭がボトルネックなんです。つまり想像力が足りないんです。
+
+<span class="paragraph-timestamp" data-ts="43:34">43:34</span> 昨日、LLMで必要なことをいくつか走らせておいて、長めに本を読みました。本を読んだんですが、ただ小説という創作物を読んだんです。想像力がすごくてですね。AIがなかった時代に、過去に書かれたものなのに私が読みながら、ああ、こういうのが創作なんだなと。自分がAIを持っているからといって、これをやれるだろうか、そんなことを思ったんです。
+
+<span class="paragraph-timestamp" data-ts="43:57">43:57</span> でも逆に、やってみたくもなったんです。これはむしろ、できないだろうなと思うものを探しに行くようになるんですが逃亡者もそういう表現じゃないですか。それでどう思ったかというと、これは逃避でもあるけれど、逃避というよりは挑戦でもあるような気がする。
+
+<span class="paragraph-timestamp" data-ts="44:13">44:13</span> つまりAIができないことが本当に難しい問題だったんだな、そっちのほうが難しい問題だったんだなとわかった気がします。
+
+<span class="paragraph-timestamp" data-ts="44:21">44:21</span> さっきそのストーリーの説得力、そういう話もしてくださいましたがそのストーリーの説得力、LLMは思ったよりかなり苦手なんですよ。これが長くなると、ああ、それは本当に思ったよりずっと難しいことだったんだな、なんて思うようになって、はい、とにかくそういう挑戦をしてみよう、そんなことを私も考えています。
+
+<span class="paragraph-timestamp" data-ts="44:38">44:38</span> **チェ・スンジュン** そうですね。最近私もよく感じるのがただワンクリックでできるとしても、実際には心理的な壁があって野心的なプロンプトを入れないときがあるんですよ。「できないだろう」と。
+
+<span class="paragraph-timestamp" data-ts="44:49">44:49</span> **パク・ジョンヒョン** それはどういう意味ですか？野心的なプロンプト？
+
+<span class="paragraph-timestamp" data-ts="44:51">44:51</span> **チェ・スンジュン** つまり、これが私の中ではむしろちょっと、この前私たちが紹介したxQcを見ると、とんでもないものをとにかく、できようができまいが、とにかく要求したりするじゃないですか。だからむしろ知らないほうが野心的に要求できるんですが少し知っていると、できないだろうと思って要求しない場合もあるんですよ。
+
+
+## Playdateと疲れないリズム    *45:10*
+
+![Panic Playdate超小型携帯ゲーム機の実物写真とスペックカード。左側に手のひらサイズの黄色い本体・モノクロ1-bit画面・側面折りたたみクランクの写真、右側にハードウェア仕様（2.7インチ400×240反射型LCD・86g）とLua・C公式SDK情報を並べる。](/episodes/ep129/v18_fc03_playdate.jpg)
+
+<span class="paragraph-timestamp" data-ts="45:10">45:10</span> **チェ・スンジュン** 私個人としては、今週末ではなく先週末に収録が終わってからカフェで、その、私がPlaydateという、ああ、ここに持っているんですがこういうデバイスがあるんです。これがデバイスなんですが、すごく面白いミニマルなゲームを作れるんです。SDKもあったりするんですよ。
+
+<ResourceLink url="https://play.date/" title="Playdate 公式サイト（Panic × Teenage Engineering）" domain="play.date" description="クランク入力・1-bitモノクロ液晶の携帯ゲーム機と無料Lua/C SDK" />
+
+<span class="paragraph-timestamp" data-ts="45:28">45:28</span> それで当然AIを使って、そのSDKに接続してゲームを作ってみようというのを先延ばしにしていたんですが、その日カフェでこれがただウェブClaudeでできるかなと言ったら、できるんです。それで、これをただUSBで移せばいいバイナリまで、専用のファイルフォーマットがあるにはあるんですが、そこまでできるんです。シミュレーターもインストールして、全部ただウェブでできたんですよ、つまり自分のコンテナの中で。
+
+<span class="paragraph-timestamp" data-ts="45:58">45:58</span> でもそれを、私はこれまで構えてやらなければならないと思っていたんです。そしてそれが心理的な壁として働いて、やらずにいたわけです。でも、ただ注文すれば済む話なのに。
+
+<span class="paragraph-timestamp" data-ts="46:09">46:09</span> だから、そこに一つちょっとした気づきがあって、もう一つは直感を、後で僕が文章にまとめたものも読み上げますけど直感を先に働かせます。「できるだろうけど、わざわざやる必要ある？」って。
+
+<span class="paragraph-timestamp" data-ts="46:20">46:20</span> **パク・ジョンヒョン** そうですよね。そういう考え、本当によく浮かびます。できそうに思えるものは、ついやらなくなるんですよ。どうせできるだろうって。
+
+<span class="paragraph-timestamp" data-ts="46:28">46:28</span> **チェ・スンジュン** とにかく僕の気持ちを引き締めてくれたのが、さっきも触れたあの Kevin Ngo で、Kevin Ngo がものすごく、実はこれを全部自分で試せもしないようなものを吐き出していて。fal にいます。fal にいるんですけど、とんでもないものを毎日のように吐き出していて。ここで説明しているものも上手く作っているし。
+
+<ResourceLink url="https://github.com/anthropics/rattle/blob/main/antt/README.md" title="Anthropic Rattle / AnTT 形式検証リポジトリ（GitHub）" domain="github.com" description="Kevin Ngoらが公開したAI活用型理論・形式検証ツールプロジェクト" />
+
+<span class="paragraph-timestamp" data-ts="46:49">46:49</span> それから Ricardo Cabello は three.js を作った人ですけどこの人はちょっと古株で、でもこの人も最近 AI で相変わらずたくさんやっています。疲れないんですよ。
+
+<span class="paragraph-timestamp" data-ts="46:59">46:59</span> だから僕は、この疲れないリズムにちょっと羨ましさを感じてこの人たちは心が折れないんだなと思ったんですけど、まあ創作意欲そのものが削がれるような心の苦労があって、でももう一度気持ちを立て直すことが、たとえスロップでもそういうリズムを保つことが、だからむしろちょっと大事かもしれない。あまり比べすぎずに。それでもやってみるべきだ、と。
+
+<span class="paragraph-timestamp" data-ts="47:26">47:26</span> でもどうせタイムラインに見えるものは、この人たちにもスランプがあるかもしれないけど、他の人がその席を埋めるじゃないですか。いつも満ちているように見えるんですよ、超接続時代は。
+
+<span class="paragraph-timestamp" data-ts="47:36">47:36</span> ジョンヒョンさんが休暇期間に本を手に取ったように僕も勉強したいことをまた選び直して勉強してそういうもののリズムを続けていかなきゃなという考え、実際に実践しなきゃなという考えを持ったんですけど、その学び直しの一つとしてformal verification のトレンドを理解してみようと思います。
+
+
+## 形式検証の復権とゲームデモ    *47:56*
+
+<span class="paragraph-timestamp" data-ts="47:56">47:56</span> **チェ・スンジュン** そこで最近 Rattle という言語、前回の回で少し触れましたけど一週間またかなり話題になりましたし。問題も多く話題になりましたし。その Rattle に使われている Anthropic Type Theory というのがあって、AnTT。
+
+<span class="paragraph-timestamp" data-ts="48:11">48:11</span> だからそういうものがなぜ今話題になっているのか。ある意味しばらく何と言いますか、開発方法論で TDD ではなく SDD と言ってspec-driven development が話題になった時期があったじゃないですか、今年だけでも。今年の初めだった気がしますけど。
+
+<span class="paragraph-timestamp" data-ts="48:29">48:29</span> でもそこからもう少し上がっていって仕様を書くときに数学的に証明可能な形に変えるレイヤーが新しく生まれたという感じがします。
+
+<span class="paragraph-timestamp" data-ts="48:41">48:41</span> だからそういうものをまた勉強してみようということで型としての命題、まあ Philip Wadler という人が面白くその歴史をたどってくれたものがあります。数学で起きたことが、コンピュータ科学の側でどんなインスピレーションとして働いてそれが全部対応するという話があって。
+
+<span class="paragraph-timestamp" data-ts="49:05">49:05</span> だから Haskell という言語を、言語名を付けるのにも参考になった Haskell Curry、そして Howard、まあ、代表的には数学の命題と証明が結局プログラムの型とそのアルゴリズムやプログラム、そういうものと同じように対応するということが知られてきた歴史があるんですよ。かなり面白いです。難しいですけど面白いんですよ。
+
+<span class="paragraph-timestamp" data-ts="49:31">49:31</span> **パク・ジョンヒョン** 僕もこれに興味はあるんですけど、難しすぎて見られないのが、僕がすごく信頼している友達が一人いてすごく賢い友達がいるんですよ。
+
+<span class="paragraph-timestamp" data-ts="49:42">49:42</span> でも LLM が出てくる前、ちょうどその前の時代にこの話をすごくしてました。型理論を学ばなきゃいけない、って。
+
+<span class="paragraph-timestamp" data-ts="49:49">49:49</span> **チェ・スンジュン** そうですよね。見ると、何でしたっけ？圏論とか、まあとにかく型理論とか全部つながるんですよ。
+
+<span class="paragraph-timestamp" data-ts="49:55">49:55</span> **パク・ジョンヒョン** 全く別のきっかけですけど、今になって LLM が、ああ、LLM はこういうものがあれば翼を得て、はるかにうまくできるんだな、あのとき見ておけばよかった、と最近思っているんですけど。はい、一生懸命勉強して私に教えを授けてください。
+
+<span class="paragraph-timestamp" data-ts="50:12">50:12</span> **チェ・スンジュン** これ、Philip Wadler もこれをスライドで見せているんですけどこれ、普段数学にも使われてコーディングにも使われる記号たち。
+
+<span class="paragraph-timestamp" data-ts="50:21">50:21</span> だから面白いのが、命題を話すときは量化子と言ってA を逆さにした all が使えて、次に存在量化子と言ってちょっと E をこう反転させた、exist を反転させたものが使えるじゃないですか。
+
+<span class="paragraph-timestamp" data-ts="50:35">50:35</span> でも数学は無限を扱えるじゃないですか。コーディングではそれが本当に難しいんですけど全部同じものを論理的に扱うものとか、そういうものが入ってきて、強力に今テストを置き換えています。
+
+![AIコーディングにおける形式検証（Formal Verification）3段階ループ図。1. LLM仮説・コード生成→2. Lean 4・Rocq・AnTT機械的形式検証→3. 通過＝数学的保証（失敗時は1へ戻る）の流れと、下段にRattle・LanyonおよびRocq（旧Coq）改称の補足を配置する。](/episodes/ep129/v19_09_formal_verification.jpg)
+
+<span class="paragraph-timestamp" data-ts="50:52">50:52</span> TDD のテストドリブンでできたかなりの部分を、全部とはいかないけどかなりの部分を、この formal verification に移行している昨今だと感じます。そしてそれができるとある論理を証明可能な形で成立させればそれが検証されるまでモデルがアルゴリズムみたいなものを仮説を作り続けて、証明されるまで繰り返せるんですよ。
+
+<span class="paragraph-timestamp" data-ts="51:22">51:22</span> だから今、これはビッグテックがすでに今年多くやってきたことで一般的なプログラマーもそろそろ Lean 4 を使ってとにかくそういった形式検証のツールを使って自分のプロジェクトに組み込む作業を始めました、今年の下半期。早い人たちは上半期にやっていましたし。
+
+<span class="paragraph-timestamp" data-ts="51:44">51:44</span> **パク・ジョンヒョン** はい、静的に検証できるからLLM が一度にはるかに遠くまで進みやすいようですね。
+
+<span class="paragraph-timestamp" data-ts="51:51">51:51</span> **チェ・スンジュン** そうですよね、そうですよね。でも結局、これが何に依存するかというとLLM の仮説生成能力なんですよ。それをすごく最大化できるアプローチだなと感じていてもっとその歴史も掘りつつ、実際に何かやってみようという話ですけど。
+
+<span class="paragraph-timestamp" data-ts="52:09">52:09</span> それと関連して、僕が最近元々やっていた仕事に関して面白いものをいくつか作ったんですけどこれもちょっとお見せするとだからこれもパウダー方式で、パウダーって何ですか？パウダーゲームといって、ああいうのがちょっとセルラーオートマタをシミュレーションしないといけないものなんです。だから隣に何か材料があればそれが連鎖反応を起こしてそういうことができるシミュレーションなんですけど、それを使ってそれをゲーム化した Noita という有名なゲームがあります。
+
+<span class="paragraph-timestamp" data-ts="52:45">52:45</span> だからそういうもののアイデアを得てこれでいけるだろうと思ってやってみたら、うまくいったんですよ。
+
+<span class="paragraph-timestamp" data-ts="52:51">52:51</span> だからそれをプレイできるゲームみたいなものを作ってみたんですけどあまりにも簡単にうまくいって、この動画編集自体もモデルたちがやったんですよ。ゲームをプレイしながら動画を作って、トレーラーを作ってみたんですよ。
+
+<span class="paragraph-timestamp" data-ts="53:08">53:08</span> だからそういうものを作って、その他にブロックコーディングでできるものも一つ作ったのがあってサンタトラッカーという有名な Google の子ども向けプロジェクトがあります。そこに入るとコード実験室というのがあって、ブロックコーディングができるようになっているんです。あのブロックコーディングみたいなものも、今はもう簡単すぎるんですよ。モデルたちがすぐに作ってしまうんですよ。
+
+<span class="paragraph-timestamp" data-ts="53:30">53:30</span> でもここを見ると、僕がちょっと試したのがただこうするとあまりにも商用プログラムみたいだから子どもたちが描いた絵を使ってちょっとモデリングしてみようと思ってだから今ちょっとお見せするとこれが普通、モデラーみたいなものを作るときただ、ああいうふうに既存の商用ツールがよくやるんですよ。
+
+<span class="paragraph-timestamp" data-ts="53:53">53:53</span> でも僕はこれをちょっとクアッドメッシュ、クアッドが、四角形がきれいに広がることにちょっとこだわっていてそういうものを今、モデラーを作ってみたんですよ。
+
+<span class="paragraph-timestamp" data-ts="54:06">54:06</span> だからまずモデラーを作って、次に3月に苦労したのがこれ、ツリー方式のときは比較的簡単なんですけどグラフのようにループが生じるときジーナスみたいなもの、穴みたいなものができるのをモデラーを作るのが少し難しかったんですが、最近のモデルたち、つまり6.3 AstraやOpus 5.6くらいではこういうのをもう難なくやってのけるんですよ。
+
+<span class="paragraph-timestamp" data-ts="54:36">54:36</span> 見ると、子どもたちが描いた絵をTripoとかを使わずに、LLMが、LLMで開発したモデラーを使って作って、それを作る過程を映像として編集できるようにする、というのをやってみたんです。
+
+<span class="paragraph-timestamp" data-ts="54:55">54:55</span> それで、さっきのゲームに出てきた、あのさまざまなモデル、あの子どもの絵のような、子どもの絵をもとに3Dモデルをこの方式で作ってみたんですが面白かったです。そうですよね。
+
+<span class="paragraph-timestamp" data-ts="55:11">55:11</span> **パク・ジョンヒョン** 子どもたちが絵を描いて、それでこういう3Dキャラクターが作られて、それをまた、コーディングするシステムに入っていくわけです。
+
+<span class="paragraph-timestamp" data-ts="55:20">55:20</span> **チェ・スンジュン** ええ、だからこういうのを実は今年の下半期はあまりやっていなかったんです。でも、なぜかというとこれってそんなに珍しいことなのかな、という自己矛盾に陥るわけです。
+
+<span class="paragraph-timestamp" data-ts="55:34">55:34</span> でも今、また気持ちを立て直しているのは、それでもやろう、ということです。なぜなら、ずっと続くことですから。ロさんがいつもおっしゃっているのは赤の女王の話ですよね。赤の女王の速度で背景が過ぎていくときは、背景と一緒に少し走らないといけない、と言うんですがしばらくの間、モデルの能力がすごく高くて、それに、それを活用する人たちがタイムラインに上げるものがすごすぎて、萎縮してしまっていたんですが今はまた少し気を引き締め直さなければ、と思っているところです。
+
+<span class="paragraph-timestamp" data-ts="56:06">56:06</span> 子どもたちが楽しみながら知ろうとして、自分でやってみる経験、自分の経験を持つというのは、実は奪われにくいものですからそういうものから、むしろ私も良いエネルギーを得て、やってみようという考えです。
+
+
+## 2026年の締めくくりと来年の抱負    *56:26*
+
+<span class="paragraph-timestamp" data-ts="56:25">56:25</span> **チェ・スンジュン** 今日は年末で、これが2026年の最後のエピソードなんですがそのタイトルに話を戻すと私だけでなく、多くの方々もそうだと思います。ジョンヒョンさんもさっきある程度共感してくださっていましたし。
+
+<span class="paragraph-timestamp" data-ts="56:41">56:41</span> 誰もが自分の無価値さと戦っている。
+
+<span class="paragraph-timestamp" data-ts="56:44">56:44</span> **パク・ジョンヒョン** そうなんですよ。何に価値があるのかが過去の基準と大きく変わってしまって、過去に自分に価値があったと考えたポイントが無価値に感じられることが、あまりにも多い気がします。
+
+<span class="paragraph-timestamp" data-ts="56:58">56:58</span> **チェ・スンジュン** 実は、圧倒されている状態なんです。それで、さっきちらっと言いましたが、職業的にもすでに起きてしまっています。
+
+<span class="paragraph-timestamp" data-ts="57:08">57:08</span> そしてそういう形で、みんなが自営業へ押し出されてしまったら、この世界はどうなるのか、そういうところも少し憂鬱なポイントなんです。
+
+<span class="paragraph-timestamp" data-ts="57:17">57:17</span> **パク・ジョンヒョン** でも、みんなが自営業に押し出されるわけではないんじゃないでしょうか？
+
+<span class="paragraph-timestamp" data-ts="57:21">57:21</span> **チェ・スンジュン** そうならないべきですよね、ならないべきですよね。
+
+<span class="paragraph-timestamp" data-ts="57:22">57:22</span> **パク・ジョンヒョン** なぜならそれでもやることは、まあ、まだ世の中にはやることがめちゃくちゃたくさんある、そんなふうに思うんです。それに、そういうものを解くための新しい会社がたくさん生まれるでしょうし、そこにまた人が必要になるだろうし、そうなるんじゃないかと思います。
+
+<span class="paragraph-timestamp" data-ts="57:40">57:40</span> **チェ・スンジュン** そうですね。まあ、そうやって世の中が突然大きくアポカリプスに向かうことはないでしょうけれど、2026年は心の軸を保ってこのままではきっとまた揺らぐとは思うんですが、モデル7級や8級のものは、出さないと言っていても何らかの形で、彼らがその世界を侵食していく過程でずっと副産物として出してくるでしょうから。そのときに精神的ショックをあまり受けずに済めばいいな、と思います。
+
+<span class="paragraph-timestamp" data-ts="58:11">58:11</span> **パク・ジョンヒョン** はい、では来年の目標は、背景が走る速度に合わせて走ってみる、みたいな感じですか？
+
+<span class="paragraph-timestamp" data-ts="58:16">58:16</span> **チェ・スンジュン** そこまでではなくて。
+
+<span class="paragraph-timestamp" data-ts="58:18">58:18</span> もちろん、ニュース程度は背景の速度で進むのを、これからも私たちのチャンネルを通じてやっていけたらいいなという願いを持っていますし、一方ではこれをいつまで追いかけられるだろうかという心配も、すでにしているんです。
+
+<span class="paragraph-timestamp" data-ts="58:33">58:33</span> もう2023年5月にロさんと始めて、年数でいうと来年で5年になるんですがこれをずっと学び続けられるためには心が折れず、疲れないことが必要だと思うんです。
+
+<span class="paragraph-timestamp" data-ts="58:47">58:47</span> とにかくそういう、年末にまた少し幸せなコメントで締めくくらないといけないのにまた憂鬱なコメントで締めくくっているみたいですね。タイトル自体を今日こうやって選んだわけですから。
+
+<span class="paragraph-timestamp" data-ts="58:57">58:57</span> **パク・ジョンヒョン** はい、私は自分なりに来年の目標をですね今のこの世界を考えてみると、あのビッグテックが主導する、フロンティアラボが主導するこの渦があってこの渦がもう全世界にこう、何か影響を及ぼしていて、多くの人々がそこで怖がって巻き込まれていっている、そんな感じだと思うんですが、私はこの渦にできるだけ近く、一歩でも二歩でも中に入っていくのが目標ではあります。
+
+<span class="paragraph-timestamp" data-ts="59:27">59:27</span> **チェ・スンジュン** 私はまあ耐えて、大きく戦うわけではないですが、ただ自分自身と少し戦わないといけない、そういう部分があるんだなと思います。
+
+<span class="paragraph-timestamp" data-ts="59:37">59:37</span> とにかく2026年を良い形で締めくくってください、また、チャンネル登録者の方や見てくださる方々も良い形で締めくくってください、良いお年をお迎えください。ジョンヒョンさんも良いお年をお迎えください。
+
+<span class="paragraph-timestamp" data-ts="59:48">59:48</span> **パク・ジョンヒョン** はいはい、良いお年をお迎えください。はい。
+
+<span class="paragraph-timestamp" data-ts="59:50">59:50</span> **チェ・スンジュン** はい、でもまたドーパミンが出る2027年になるでしょうね。それは間違いないと思います。はい、ここで締めくくります。ありがとうございました。
+
+<span class="paragraph-timestamp" data-ts="1:00:00">1:00:00</span> **パク・ジョンヒョン** はい、ありがとうございました。
