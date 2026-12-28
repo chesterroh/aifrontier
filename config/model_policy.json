@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy_version": "2026-12-05.4",
+  "policy_version": "2026-12-26.1",
   "active_profiles": {
     "subtitle_translation": "subtitle_translation",
     "subtitle_correction": "subtitle_correction",
@@ -21,13 +21,35 @@
     }
   },
   "profiles": {
+    "revisit_local": {
+      "harness": "ollama",
+      "provider": "local",
+      "model": "gemma4:e4b",
+      "note": "사용자 대화의 관심사 발굴과 비공개 재방문. 로컬 설치본 전용, 외부 폴백 금지."
+    },
+    "revisit_wander": {
+      "harness": "agy",
+      "provider": "google",
+      "model": "gemini-helium-high",
+      "effort": "high",
+      "status": "active",
+      "note": "2026-12-22 사용자 지정: revisit wander 교차 도메인 랜덤 자율 탐색 기본 1순위(agy Helium High). 2순위 pi_astra_review(pi gpt-6.3-astra), 3순위 pi_deepseek_editorial(pi deepseek-v4.1-flash) 폴백 체인."
+    },
+    "revisit_wander_deep": {
+      "harness": "agy",
+      "provider": "google",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "status": "active",
+      "note": "2026-12-23 사용자 지정: revisit wander deep(🔍 더 파고들기) 광범위 인접 문헌 탐색·반례 분석 1순위(agy Neon High). 2순위 pi_astra_review, 3순위 pi_deepseek_editorial 폴백."
+    },
     "pi_deepseek_editorial": {
       "harness": "pi",
       "provider": "opencode-go",
       "model": "deepseek-v4.1-flash",
       "effort": "high",
       "status": "experimental",
-      "note": "2026-11-08 사용자: 구독 재개(11/6)로 retired→experimental. 쪼갠 워커 단위(판정·구조 변환) 시험용, 역할은 EP122 표본 비교 후 결정(chalna 6eaaf9ad). 오케스트레이터 금지 — DeepSeek에 편집을 맡긴 회차 결과가 나빴음"
+      "note": "2026-11-08 사용자: 구독 재개(11/6)로 retired→experimental. 쪼갠 워커 단위(판정·구조 변환) 시험용, 역할은 EP122 표본 비교 후 결정(chalna 6eaaf9ad). 오케스트레이터 금지 — DeepSeek에 편집을 맡긴 회차 결과가 나빴음(2026-11-08 기준. 2026-12-26부터 오케스트레이터 재평가는 podcast_edit_kickoff_deepseek 실험 프로파일로만 한다)"
     },
     "pi_deepseek_structured": {
       "harness": "pi",
@@ -35,7 +57,7 @@
       "model": "deepseek-v4.1-flash",
       "effort": "low",
       "status": "experimental",
-      "note": "2026-11-08 사용자: 구독 재개(11/6)로 retired→experimental. 쪼갠 워커 단위(판정·구조 변환) 시험용, 역할은 EP122 표본 비교 후 결정(chalna 6eaaf9ad). 오케스트레이터 금지 — DeepSeek에 편집을 맡긴 회차 결과가 나빴음"
+      "note": "2026-11-08 사용자: 구독 재개(11/6)로 retired→experimental. 쪼갠 워커 단위(판정·구조 변환) 시험용, 역할은 EP122 표본 비교 후 결정(chalna 6eaaf9ad). 오케스트레이터 금지 — DeepSeek에 편집을 맡긴 회차 결과가 나빴음(2026-11-08 기준. 2026-12-26부터 오케스트레이터 재평가는 podcast_edit_kickoff_deepseek 실험 프로파일로만 한다)"
     },
     "pi_glm_editorial": {
       "harness": "pi",
@@ -115,6 +137,38 @@
       "status": "experimental",
       "note": "2026-12-03 사용자 지정: 'Carbon에게 주고 조언 요청'은 pi가 아니라 agy -p로 호출(agy 모델 ID는 model-effort 결합, agy models에서 확인)."
     },
+    "agy_carbon_review": {
+      "harness": "agy",
+      "provider": "google",
+      "model": "gemini-4-carbon-medium",
+      "effort": "medium",
+      "status": "active",
+      "note": "2026-12-18 사용자 지정: dev-pipeline에서 Anthropic·OpenAI 리뷰어가 쿼터 소진 등으로 불가할 때 쓰는 독립 세션 시니어 동료 리뷰 폴백(agy -p 읽기 전용) 및 워커 산출물 독립 세션 리뷰."
+    },
+    "dream_cron_tier1": {
+      "harness": "agy",
+      "provider": "google",
+      "model": "gemini-4-carbon-high",
+      "effort": "high",
+      "status": "active",
+      "note": "2026-12-15 사용자 지정: Termux 주 2회 dream 초안 1순위(agy gemini-weekly 잔량 >= 20%)."
+    },
+    "dream_cron_tier2": {
+      "harness": "agy",
+      "provider": "google",
+      "model": "gemini-4-neon-xhigh",
+      "effort": "xhigh",
+      "status": "active",
+      "note": "2026-12-15 사용자 지정: Termux 주 2회 dream 초안 2순위(agy gemini-weekly 잔량 10% 이상 20% 미만 또는 1순위 폴백)."
+    },
+    "dream_cron_tier3": {
+      "harness": "pi",
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "effort": "high",
+      "status": "active",
+      "note": "2026-12-15 사용자 지정: Termux 주 2회 dream 초안 최종 폴백(agy wk < 10%, 5h < 10%, 또는 agy 호출 실패 시). 패킷 노이즈 필터링·2묶음 요약 전용."
+    },
     "pi_layout_visual": {
       "harness": "pi",
       "provider": "google",
@@ -150,10 +204,10 @@
     "pi_astra_review": {
       "harness": "pi",
       "provider": "openai",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "effort": "medium",
       "status": "active",
-      "note": "2026-12-05 사용자 지정: dev-pipeline 시니어 동료·교차 리뷰용 Astra(pi OpenAI OAuth 경유). 기본 effort는 medium(2026-12-04 wiki 규칙, high는 명시 요청 시만), 할당량 부족 시 pi_sol_review 하향 또는 생략"
+      "note": "2026-12-12 사용자 지정: gpt-6.3-astra로 갱신(이전 gpt-6.2-astra). 2026-12-05 사용자 지정: dev-pipeline 시니어 동료·교차 리뷰용 Astra(pi OpenAI OAuth 경유). 기본 effort는 medium(2026-12-04 wiki 규칙, high는 명시 요청 시만), 할당량 부족 시 pi_sol_review 하향 또는 생략"
     },
     "pi_sol_review": {
       "harness": "pi",
@@ -163,15 +217,23 @@
       "status": "active",
       "note": "2026-12-05 사용자 지정: dev-pipeline에서 Astra 할당량 부족·절약 시 한 단계 낮춰 리뷰하는 Sol 프로파일(pi OpenAI OAuth 경유, 최신 gpt-6.2-sol)"
     },
+    "dev_pipeline_worker": {
+      "harness": "pi",
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "effort": "high",
+      "status": "active",
+      "note": "2026-12-17 사용자 정정: dev-pipeline 기본 구현·수정 워커(pi opencode-go/deepseek-v4.1-flash, high). 별도 지정이 없으면 계속 기본 유지(Opus 명시 시만 claude_editorial_batch 사용)."
+    },
     "general_automation": {
       "model": "gpt-6.2-sol",
       "effort": "medium",
       "note": "2026-12-05 사용자 지정: 최신 GPT-6.2 Sol로 갱신(이전 gpt-6.1-sol, 2026-10-13 승격). codex <0.162는 gpt-6-* 거부 — CLI 갱신 필요"
     },
     "frontier_batch": {
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "effort": "high",
-      "note": "2026-12-01 사용자 지정: 최신 GPT-6.2 Astra로 갱신(이전 gpt-6-astra). 최상위 판단·조사 배치용. Sol 대비 품질 지수 소폭 우위, 사용량 약 5배. 정확도가 중요한 조사·리뷰에 명시적으로 고른다"
+      "note": "2026-12-12 사용자 지정: 최신 GPT-6.3 Astra로 갱신(이전 gpt-6.2-astra). 최상위 판단·조사 배치용. Sol 대비 품질 지수 소폭 우위, 사용량 약 5배. 정확도가 중요한 조사·리뷰에 명시적으로 고른다"
     },
     "structured_transform": {
       "model": "gpt-6-luna",
@@ -183,6 +245,14 @@
       "effort": "high",
       "status": "active",
       "note": "2026-09-27 사용자 지정: GPT-6 Sol high; 2026-10-13 사용자: 결과 양호, gpt-6.1-sol 전환 없이 유지"
+    },
+    "pi_deepseek_translation": {
+      "harness": "pi",
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "effort": "high",
+      "status": "active",
+      "note": "2026-12-20 사용자 지정: Gemini·Codex 한도 소진 대응 EP128 다국어 SRT 번역·검수·srt2md 메타데이터 생성(pi 경유 DeepSeek high). 기본 정책은 subtitle_translation 유지, 한도 복구 시 프로파일 지정만 해제"
     },
     "subtitle_correction": {
       "model": "gpt-5.6-sol",
@@ -205,7 +275,7 @@
     "deep_editorial_review": {
       "model": "gpt-6.2-sol",
       "effort": "high",
-      "note": "2026-12-05 사용자 지정: 최신 GPT-6.2 Sol로 갱신(이전 gpt-6.1-sol). 더 어려운 판단은 gpt-6.2-astra 검토"
+      "note": "2026-12-05 사용자 지정: 최신 GPT-6.2 Sol로 갱신(이전 gpt-6.1-sol). 더 어려운 판단은 gpt-6.3-astra 검토"
     },
     "pre_push_review": {
       "model": "gpt-6.1-terra",
@@ -232,6 +302,13 @@
       "model": "claude-opus-5-5",
       "effort": "high"
     },
+    "claude_opus_worker": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-6",
+      "effort": "low",
+      "status": "active",
+      "note": "2026-12-27 사용자 확정(2026-12-25 low 지정 기반): Orca 일반 워커 기본 프로파일(Claude Opus 5.6 low, DeepSeek 대비 빠른 과업 완료). Claude 쿼터가 빠듯할 때만 pi DeepSeek high로 폴백."
+    },
     "claude_bulk_review": {
       "provider": "anthropic",
       "model": "claude-sonnet-5-5",
@@ -251,10 +328,20 @@
       "note": "2026-11-02 최신 Sonnet으로 갱신(이전 claude-sonnet-5)"
     },
     "podcast_edit_kickoff": {
-      "provider": "anthropic",
-      "model": "claude-opus-5-5",
+      "harness": "agy",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "effort": "medium",
+      "status": "active",
+      "note": "2026-12-26 사용자 지정: 토요일 녹화 완료 후 Orca 자동 착수 편집 세션(riverside_recording_watch.py)을 Antigravity Neon Medium으로 전환(이전 claude-opus-5-5 high, 2026-11-28~). Orca에는 --agent antigravity --model gemini-4-neon --effort medium으로 전달(orca agent models --agent antigravity로 확인)."
+    },
+    "podcast_edit_kickoff_deepseek": {
+      "harness": "pi",
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash",
       "effort": "high",
-      "note": "2026-11-28 사용자: 토요일 녹화 완료 후 Orca 자동 착수 편집 세션(riverside_recording_watch.py)"
+      "status": "experimental",
+      "note": "2026-12-26 사용자 지정: 장기 작업 추종 능력 재시험용 편집 오케스트레이터(riverside_recording_watch.py wait --launch-agent --profile podcast_edit_kickoff_deepseek). 기본값은 podcast_edit_kickoff 유지."
     },
     "mail_unattended_session": {
       "provider": "anthropic",
@@ -270,9 +357,9 @@
     },
     "voice_reconstruction": {
       "provider": "codex",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "effort": "medium",
-      "note": "2026-12-01 사용자 지정: 최신 GPT-6.2 Astra로 갱신(이전 gpt-6-astra)"
+      "note": "2026-12-12 사용자 지정: 최신 GPT-6.3 Astra로 갱신(이전 gpt-6.2-astra)"
     },
     "voice_judgment": {
       "provider": "anthropic",
@@ -296,7 +383,45 @@
       "provider": "xai",
       "model": "grok-4.7",
       "status": "experimental"
+    },
+    "local_stt": {
+      "harness": "handy",
+      "provider": "local-gguf",
+      "model": "handy-computer/cohere-transcribe-2.0-gguf/cohere-transcribe-2.0-Q8_0.gguf",
+      "status": "active",
+      "note": "2026-12-19 사용자: 단일·보조 전사는 특별한 사유가 없으면 로컬 Cohere Transcribe 2.0(Handy GGUF, transcribe-cpp로 단어 시각; 4화자 5분 비교에서 2.0이 Nano 대비 고유명사·용어 35:7 우세). 숫자를 한글로 쓰는 경우가 있어 자막·행정 문서용은 수치 정리 필요. 2026-12-25 갱신: 로컬 다화자 합본은 local_stt + local_diarize(scripts/local_stt.py --diarize), 비GPU 기기·외부 API 허용 파이프라인은 Deepgram 폴백."
+    },
+    "local_diarize": {
+      "harness": "transcribe-cpp",
+      "provider": "local-gguf",
+      "model": "handy-computer/Nemotron-3-Diarization-gguf/Nemotron-3-Diarization-F16.gguf",
+      "preset": "very_high_latency",
+      "status": "active",
+      "note": "2026-12-25 사용자 확정: 로컬 다화자 합본 화자 분류 정본(transcribe-cpp DiarizeSession, preset=very_high_latency 오프라인 최고 정확도). 55분 회의 실전 검증 완료. scripts/local_stt.py --diarize가 local_stt와 2-패스로 결합해 단어 타임스탬프와 화자 구간을 정렬."
     }
+  },
+  "reviewer_selection": {
+    "anthropic_default_profile": "voice_judgment",
+    "anthropic_fallback_profile": "claude_editorial_batch",
+    "anthropic_weekly_fable_pct": 80,
+    "anthropic_session_pct": 85,
+    "worker_default_profile": "dev_pipeline_worker",
+    "opus_impl_profile": "claude_opus_worker",
+    "openai_default_profile": "pi_astra_review",
+    "openai_fallback_profile": "pi_sol_review",
+    "openai_downgrade_pct": 70,
+    "openai_skip_pct": 95,
+    "agy_fallback_profile": "agy_carbon_review",
+    "night_window_kst_end_hour": 5
+  },
+  "dream_cron": {
+    "tier1_profile": "dream_cron_tier1",
+    "tier2_profile": "dream_cron_tier2",
+    "tier3_profile": "dream_cron_tier3",
+    "wk_tier1_min_pct": 20,
+    "wk_tier2_min_pct": 10,
+    "five_hour_min_pct": 10,
+    "quota_stale_minutes": 60
   },
   "legacy": {
     "allow_generic_env_overrides": false,
